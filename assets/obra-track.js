@@ -1,5 +1,6 @@
 /* Obra Digital: avisa cuando alguien abre un demo.
    Uso: <script src="../assets/obra-track.js" data-demo="t-miller" data-name="T. Miller Construction" data-page="wrapper" defer></script>
+   Con ?prueba=1 la visita se marca como prueba y no cuenta en el resumen.
    Abre cualquier demo con ?yo=1 una vez para que tus visitas no cuenten en ese navegador (?yo=0 lo quita). */
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbyIUvRR1l4k5IlVVgFW4C2TjQ7ZUOY2uCIbwUJ5Yhzqxjw1iZiSq3EOK-CNOBirIC_1/exec';
@@ -36,7 +37,9 @@
   var lang = (q && q.get('lang')) === 'es' ? 'es' : 'en';
   var dev = window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'm' : 'd';
 
-  var url = EXEC + '?' + new URLSearchParams({ d: demo, n: name, p: page, v: vid, dev: dev, l: lang, r: ref }).toString();
+  var params = { d: demo, n: name, p: page, v: vid, dev: dev, l: lang, r: ref };
+  if (q && q.get('prueba') === '1') params.test = '1';
+  var url = EXEC + '?' + new URLSearchParams(params).toString();
   try {
     fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () { new Image().src = url; });
   } catch (e) {
