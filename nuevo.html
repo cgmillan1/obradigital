@@ -17,7 +17,7 @@
 :root{--obra:#1C1C1E;--obra2:#26262a;--or:#F26B1D;--or-ink:#b8490a;--paper:#F7F5F2;--soft:#EFEBE6;--line:#E2DED8;--muted:#5b5752;--ink:#141414}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bgvid{display:none}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -55,7 +55,9 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 @media(max-width:420px){nav.top .cta{display:none}}
 
 /* hero */
-.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden}
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden;position:relative;isolation:isolate}
+.hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,28,30,.96) 0%,rgba(28,28,30,.82) 45%,rgba(28,28,30,.55) 100%),linear-gradient(0deg,rgba(28,28,30,1) 0%,rgba(28,28,30,0) 30%)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero h1{font:900 clamp(42px,6.2vw,80px)/.98 Archivo,sans-serif;letter-spacing:-.02em;color:#fff}
 .hero h1 em{font-style:normal;color:var(--or)}
@@ -313,6 +315,7 @@ footer img{height:22px;width:auto}
 </nav>
 
 <header class="band dark hero" id="top">
+  <video class="bgvid" src="https://d8j0ntlcm91z4.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/hf_20261201_165753_319c8f9b-5711-44ec-a560-46dacd71dfea.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="wrap">
     <div>
       <p class="label"><i></i><span lang="en">Obra Digital · Eagle Mountain, Utah</span><span lang="es">Obra Digital · Eagle Mountain, Utah</span></p>
@@ -509,7 +512,7 @@ footer img{height:22px;width:auto}
     {id:'roof',dot:'#f2b134',c1:'#0f2a43',c2:'#f2b134',name:'Ridgecrest Roofing Co.',url:'ridgecrestroofing.example',
      en:{trade:'Roofing',h:'Roofs built for Utah winters.',p:'Replacements, repairs and storm damage. Free inspection, photos of every step.',b1:'Free inspection',b2:'Call now',trust:['Licensed and insured','Storm damage help','Se habla español'],work:'Recent roofs',q:'Request an inspection',f:['Your name','Address','What do you need?'],send:'Send request',feat:['Inspection request form','Storm damage page for insurance claims','Before and after gallery','Click to call on every page']},
      es:{trade:'Techos',h:'Techos hechos para el invierno de Utah.',p:'Reemplazos, reparaciones y daño por tormenta. Inspección gratis, fotos de cada paso.',b1:'Inspección gratis',b2:'Llamar',trust:['Licencia y seguro','Ayuda con daño por tormenta','We speak English'],work:'Techos recientes',q:'Pide una inspección',f:['Tu nombre','Dirección','¿Qué necesitas?'],send:'Enviar',feat:['Formulario de inspección','Página de daño por tormenta para el seguro','Galería antes y después','Botón de llamar en todas las páginas']},
-     hero:'1635424709845-3a85ad5e1f5e',hero2:'1635424824849-1b09bdcc55b1',g:['1635424824849-1b09bdcc55b1','1763665814538-8ba04597286c','1633759593085-1eaeb724fc88']},
+     video:'https://d8j0ntlcm91z4.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/hf_20261201_165751_1052be78-1644-430d-ab7c-2230f31217fb.mp4',hero:'1635424709845-3a85ad5e1f5e',hero2:'1635424824849-1b09bdcc55b1',g:['1635424824849-1b09bdcc55b1','1763665814538-8ba04597286c','1633759593085-1eaeb724fc88']},
     {id:'land',dot:'#7fb069',c1:'#1f3d2b',c2:'#c8e08a',name:'Juniper & Stone Landscape',url:'juniperandstone.example',
      en:{trade:'Landscaping',h:'Yards you want to live in.',p:'Design, sod, sprinklers, pavers and water-wise Utah landscaping.',b1:'Free yard plan',b2:'Call now',trust:['Water-wise designs','Sprinkler repair','Se habla español'],work:'Recent yards',q:'Get a yard plan',f:['Your name','Address','Front, back or both?'],send:'Send request',feat:['Upload a photo of your yard','Seasonal services page','Project gallery by city','Maintenance plan sign-up']},
      es:{trade:'Landscaping',h:'Patios donde dan ganas de vivir.',p:'Diseño, pasto, aspersores, pavers y jardines que ahorran agua.',b1:'Plan gratis',b2:'Llamar',trust:['Diseños que ahorran agua','Reparación de aspersores','We speak English'],work:'Patios recientes',q:'Pide tu plan',f:['Tu nombre','Dirección','¿Frente, atrás o ambos?'],send:'Enviar',feat:['Sube una foto de tu patio','Página de servicios por temporada','Galería por ciudad','Registro a plan de mantenimiento']},
