@@ -61,6 +61,18 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero h1{font:900 clamp(42px,6.2vw,80px)/.98 Archivo,sans-serif;letter-spacing:-.02em;color:#fff}
 .hero h1 em{font-style:normal;color:var(--or)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rot{display:inline-grid;max-width:100%;vertical-align:top}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(.25em);transition:opacity .45s,transform .45s}
+.rot>span.on{opacity:1;transform:none}
+.btn.glow{position:relative;overflow:hidden;isolation:isolate}
+.btn.glow::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-2;background:conic-gradient(transparent 72%,#F26B1D,#fff);animation:girar 4s linear infinite}
+.btn.glow::after{content:"";position:absolute;inset:2px;border-radius:8px;background:var(--or);z-index:-1}
+@keyframes girar{to{transform:rotate(360deg)}}
+.ghost{position:absolute;left:0;top:0;z-index:6;width:22px;height:28px;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .3s}
+.ghost.on{opacity:1}
+.ghost.tap{animation:tap .25s}
+@keyframes tap{50%{scale:.8}}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:#B5B0AA}
 .hero .chips li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--or);margin-right:8px;vertical-align:1px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -319,10 +331,10 @@ footer img{height:22px;width:auto}
   <div class="wrap">
     <div>
       <p class="label"><i></i><span lang="en">Obra Digital · Eagle Mountain, Utah</span><span lang="es">Obra Digital · Eagle Mountain, Utah</span></p>
-      <h1><span lang="en">Websites and job apps <em>built for contractors.</em></span><span lang="es">Páginas web y apps <em>para contratistas.</em></span></h1>
+      <h1><span lang="en">Websites and job apps <em><span class="sr">built for contractors.</span><span class="rot" aria-hidden="true"><span class="on">built for contractors.</span><span>that win estimates.</span><span>clients actually open.</span></span></em></span><span lang="es">Páginas web y apps <em><span class="sr">para contratistas.</span><span class="rot" aria-hidden="true"><span class="on">para contratistas.</span><span>que cotizan por ti.</span><span>que sí se usan.</span></span></em></span></h1>
       <p class="lead"><span lang="en">Roofing, landscaping, decks, HVAC, painting, basements and remodels. A site that looks great on a phone, speaks English and Spanish, and turns visits into estimate requests. Plus an app your clients use to follow their project.</span><span lang="es">Techos, landscaping, decks, HVAC, pintura, basements y remodelaciones. Un sitio que se ve bien en el teléfono, habla inglés y español, y convierte visitas en pedidos de cotización. Más una app para que tus clientes sigan su proyecto.</span></p>
       <div class="ctas">
-        <a class="btn or" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Get a free concept for your business</span><span lang="es">Pide un concepto gratis de tu negocio</span></a>
+        <a class="btn or glow" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Get a free concept for your business</span><span lang="es">Pide un concepto gratis de tu negocio</span></a>
         <a class="btn gh" href="#concepts"><span lang="en">See examples</span><span lang="es">Ver ejemplos</span></a>
       </div>
       <ul class="chips">
@@ -631,6 +643,29 @@ footer img{height:22px;width:auto}
     renderTrades();renderConcept(false);renderHero();japp();dash();$('baNew').innerHTML=site(C[0],true).replace('class="fictional"','class="fictional" style="top:52px"')}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
   setLang(LANG);startHero();
+
+  /* rotating headline (pulido-de-apps-prueba: titular que cambia) */
+  (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var k=0;setInterval(function(){k=(k+1)%3;document.querySelectorAll('.hero .rot').forEach(function(r){[].forEach.call(r.children,function(s,i){s.classList.toggle('on',i===k)})})},3200)})();
+
+  /* ghost cursor demo in the job app (pulido-de-apps-prueba: cursor fantasma) */
+  (function(){
+    var box=$('japp'),scr=box.parentNode,stop=false,ran=false;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+    var g=document.createElement('div');g.className='ghost';g.setAttribute('aria-hidden','true');
+    g.innerHTML='<svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2l17 13-8 1.5 4.5 9-3 1.5-4.5-9L2 24z" fill="#1C1C1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    scr.appendChild(g);
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    function moveTo(sel){var el=box.querySelector(sel);if(!el)return Promise.resolve(null);var a=scr.getBoundingClientRect(),b=el.getBoundingClientRect();
+      g.style.transform='translate('+(b.left-a.left+b.width*.6)+'px,'+(b.top-a.top+b.height*.5)+'px)';return wait(950).then(function(){return el})}
+    function tap(el){if(stop||!el)return wait(0);g.classList.remove('tap');void g.offsetWidth;g.classList.add('tap');return wait(220).then(function(){if(!stop)el.click()}).then(function(){return wait(900)})}
+    box.addEventListener('pointerdown',function(e){if(e.isTrusted){stop=true;g.classList.remove('on')}});
+    function run(){if(ran)return;ran=true;g.style.transition='none';g.style.transform='translate(190px,420px)';void g.offsetWidth;g.style.transition='';g.classList.add('on');
+      wait(400).then(function(){return moveTo('[data-approve]')}).then(tap)
+      .then(function(){return stop?null:moveTo('[data-v="team"]')}).then(tap)
+      .then(function(){return stop?null:moveTo('[data-photo]')}).then(tap)
+      .then(function(){return wait(1600)}).then(function(){g.classList.remove('on');if(!stop){view='client';approved=false;japp()}})}
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(run,700)}},{threshold:.6});o.observe(scr);
+  })();
 
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
