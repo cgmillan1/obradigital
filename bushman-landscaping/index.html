@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bushman Landscaping | Website concept</title>
+<meta name="description" content="A new website and job app concept for Bushman Landscaping, prepared by Obra Digital.">
+<meta property="og:title" content="Bushman Landscaping | New website concept">
+<meta property="og:description" content="Your waterfalls, pergolas and patios, rebuilt for phones. Prepared by Obra Digital.">
+<meta property="og:image" content="https://obradigitalutah.com/bushman-landscaping/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/obra-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--ink:#111;--soft:#f4f2ef;--line:#e2ded8;--muted:#5b5752;--oak:#b7763b;--oak-ink:#8a5424;--obra:#1C1C1E;--orange:#F26B1D;--ok:#2E7D4F;--warn:#B3261E;--paper:#F7F5F2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
+h2{font:900 clamp(30px,4vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.01em}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:17px}
+.label{font:500 13px Inter,sans-serif;color:var(--muted);margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.label i{display:inline-block;width:22px;height:4px;background:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;font:500 16px Inter,sans-serif;border:1.5px solid var(--obra);background:var(--obra);color:#fff;text-decoration:none;cursor:pointer}
+.btn.or{background:var(--orange);border-color:var(--orange);color:#1C1C1E}
+.btn.gh{background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.obra{background:var(--obra);color:#E8E4DE;font-size:14px;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.obra img{height:24px;width:auto}
+.obra b{color:#fff;font-weight:500}
+.top{background:var(--obra);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,16px) 0;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;right:-6%;top:0;bottom:0;width:38%;background:repeating-linear-gradient(-55deg,transparent 0 34px,rgba(242,107,29,.16) 34px 52px);pointer-events:none}
+.top h1{font:900 clamp(40px,6.4vw,84px)/.98 Archivo,sans-serif;letter-spacing:-.015em;max-width:15ch;position:relative}
+.top h1 span{color:var(--orange)}
+.top p{color:#C9C4BD;max-width:58ch;font-size:18px;margin:18px 0 22px;position:relative}
+.acts{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.top .btn.gh{color:#fff;border-color:#5c5c60}
+.devices{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,40px);align-items:end;margin-top:clamp(30px,4vw,52px)}
+.browser{background:#2A2A2D;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.4)}
+.chrome{display:flex;gap:8px;align-items:center;padding:10px 14px;color:#B5B0AA;font-size:13px}
+.chrome span{width:10px;height:10px;border-radius:50%;background:#4a4a4e}
+.chrome .url{flex:1;background:#1C1C1E;border-radius:6px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scaler{position:relative;overflow:hidden;background:#fff}
+.scaler iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.phone{background:#000;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 -10px 60px rgba(0,0,0,.45)}
+.phone .scaler{border-radius:32px 32px 0 0}
+.phone,.browser{position:relative}
+.hint{position:absolute;left:50%;top:230px;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:grid;justify-items:center;gap:10px;transition:opacity .4s}
+.hint.gone{opacity:0}
+.hint .hand{width:62px;height:62px;position:relative;animation:swipe 2.2s cubic-bezier(.4,0,.2,1) infinite}
+.hint .hand svg{width:100%;height:100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.hint .ring{position:absolute;left:21px;top:2px;width:22px;height:22px;border-radius:50%;border:3px solid #F26B1D;animation:tap 2.2s ease-out infinite}
+.hint .tip{background:#F26B1D;color:#1C1C1E;font:600 14px Inter,sans-serif;padding:7px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.browser .hint{top:200px}
+@keyframes swipe{0%{transform:translateY(34px);opacity:0}15%{opacity:1}60%{transform:translateY(-34px);opacity:1}80%,100%{transform:translateY(-34px);opacity:0}}
+@keyframes tap{0%,10%{transform:scale(.4);opacity:0}18%{opacity:1}60%{transform:scale(1.8);opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hint .hand,.hint .ring{animation:none}}
+.cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8A8580;font-size:13px;padding:14px 0 18px;position:relative}
+.cap a{color:#F58A4B}
+.app{background:var(--obra);color:#F7F5F2}
+.app h2{color:#fff}
+.app .lead{color:#B5B0AA}
+.app .label{color:#B5B0AA}
+.screens{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:30px;align-items:start}
+.dash{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;font-family:Inter,sans-serif;font-size:14px}
+.dash header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.dash header img{height:30px;width:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 18px}
+.kpi{background:var(--soft);border-radius:8px;padding:12px}
+.kpi small{color:var(--muted);display:block}
+.kpi b{font:600 22px Inter,sans-serif}
+.dash table{width:100%;border-collapse:collapse}
+.dash th{font-weight:500;color:var(--muted);text-align:left;padding:8px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.dash td{padding:10px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dash td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#ebe7e1;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.over{background:var(--warn)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#e6f2ea;color:var(--ok);white-space:nowrap}
+.pill.w{background:#fbe9e7;color:var(--warn)}
+.exp{padding:14px 18px;display:grid;gap:8px}
+.exp h4{margin:0 0 4px;font:500 14px Inter,sans-serif;color:var(--muted)}
+.exp div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.phone{background:#000;border-radius:36px;padding:10px;max-width:330px;margin:0 auto;width:100%}
+.ph{background:#fff;color:var(--ink);border-radius:28px;overflow:hidden;font-family:Inter,sans-serif;font-size:14px}
+.ph .top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.ph .top img{height:26px;width:auto;margin-bottom:10px}
+.ph .top b{font:800 24px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block}
+.ring{display:flex;gap:14px;align-items:center;padding:14px 16px}
+.ring svg{width:70px;height:70px;flex:none}
+.tl{padding:0 16px 10px;display:grid;gap:8px}
+.tl div{display:flex;gap:10px;align-items:center}
+.tl i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.tl .d i{background:var(--ink)}
+.tl .c i{background:var(--oak);border-color:var(--oak)}
+.tl .f{color:var(--muted)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 16px 12px}
+.thumbs img{aspect-ratio:1;object-fit:cover;border-radius:6px}
+.pay{margin:0 16px 16px;background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:6px}
+.pay div{display:flex;justify-content:space-between}
+.note{font:13px Inter,sans-serif;color:#8a8580;margin-top:14px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.feat div{border-top:2px solid var(--orange);padding-top:12px;font-family:Inter,sans-serif;font-size:15px;color:#d9d4cd}
+.feat b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
+
+.cp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cp .browser{border-radius:12px;box-shadow:0 30px 70px -30px rgba(0,0,0,.45)}
+.cp ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.cp li{display:flex;gap:10px}.cp li::before{content:"";width:8px;height:8px;margin-top:9px;background:var(--orange);flex:none}
+.fix{background:#fff}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.fixes div{background:var(--paper);border:1px solid #DDD8D1;border-radius:8px;padding:18px}
+.fixes b{display:block;font-weight:500;margin-bottom:6px}
+.fixes span{color:#5E5A56;font-size:15px}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.more div{border-top:3px solid var(--obra);padding-top:12px}
+.more b{display:block;font-weight:500}
+.more span{color:var(--muted);font-size:15px}
+.close{background:var(--obra);color:#E8E4DE}
+.close h2{color:#fff;font-size:clamp(32px,4.4vw,54px)}
+.sig{display:flex;gap:16px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.sig img{height:30px;width:auto}
+.sig div{border-left:3px solid var(--orange);padding-left:14px;font-size:15px}
+.sig b{color:#fff;font-weight:500}
+.foot{font-size:13px;color:#8A8580;margin-top:26px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .devices{grid-template-columns:1fr}.devices .phone{max-width:300px;margin:0 auto;width:100%}
+ .devices .browser{display:none}
+ .cp,.screens{grid-template-columns:1fr}
+ .fixes,.feat{grid-template-columns:1fr}
+ .more{grid-template-columns:1fr 1fr}
+ .kpis{grid-template-columns:1fr 1fr 1fr}
+}
+@media(max-width:600px){.more{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.dash .hide{display:none}}
+</style>
+
+</head>
+<body>
+<div class="obra"><img src="../assets/obra-horizontal-dark.svg" alt="Obra Digital"><span>Website concept for <b>Bushman Landscaping</b> · <a href="https://obradigitalutah.com/book/?from=bushman-landscaping&amp;n=Bushman%20Landscaping" target="_blank" rel="noopener" style="color:#F58A4B;display:inline-block;padding:13px 6px;margin:-13px -6px">Book a call</a></span></div>
+
+<section class="top">
+ <div class="wrap">
+  <h1>Joseph, here's your <span>new website.</span></h1>
+  <p>Built from your own photos and your own words, made to load fast and work great on a phone, in English and Spanish. Scroll inside it, switch it to Spanish, try the estimate form.</p>
+  <div class="acts"><a class="btn or" href="site.html" target="_blank" rel="noopener">Open the full site</a><a class="btn gh" href="https://obradigitalutah.com/book/?from=bushman-landscaping&amp;n=Bushman%20Landscaping" target="_blank" rel="noopener">Book a 15 minute call</a><a class="btn gh" href="site.html?lang=es" target="_blank" rel="noopener">See it in Spanish</a></div>
+  <div class="devices">
+   <div class="browser"><div class="chrome"><span></span><span></span><span></span><div class="url">bushmanlandscaping.com</div></div><div class="hint" aria-hidden="true"><div class="hand"><span class="ring"></span><svg viewBox="0 0 64 64"><path d="M26 30V10a5 5 0 0 1 10 0v16l2-1a5 5 0 0 1 6 3l1-.5a5 5 0 0 1 6 3.5l.3 1a5 5 0 0 1 6.7 4.7V46c0 9-7 16-16 16h-6c-6 0-10-3-13-8l-8-13a5 5 0 0 1 8-6z" fill="#fff" stroke="#1C1C1E" stroke-width="2.5" stroke-linejoin="round"/></svg></div><span class="tip">Scroll inside the site</span></div><div class="scaler" data-w="1280" data-h="820"><iframe src="site.html" title="Desktop preview of the new Bushman Landscaping website" loading="eager"></iframe></div></div>
+   <div class="phone"><div class="hint" aria-hidden="true"><div class="hand"><span class="ring"></span><svg viewBox="0 0 64 64"><path d="M26 30V10a5 5 0 0 1 10 0v16l2-1a5 5 0 0 1 6 3l1-.5a5 5 0 0 1 6 3.5l.3 1a5 5 0 0 1 6.7 4.7V46c0 9-7 16-16 16h-6c-6 0-10-3-13-8l-8-13a5 5 0 0 1 8-6z" fill="#fff" stroke="#1C1C1E" stroke-width="2.5" stroke-linejoin="round"/></svg></div><span class="tip">Scroll me</span></div><div class="scaler" data-w="390" data-h="760"><iframe src="site.html" title="Phone preview of the new Bushman Landscaping website" loading="eager"></iframe></div></div>
+  </div>
+ </div>
+</section>
+<div class="obra" style="justify-content:flex-start;color:#8A8580;font-size:13px">Concept only. Not published, and nothing changes on your current site unless you want it to.</div>
+
+<section class="band app">
+ <div class="wrap">
+  <p class="label"><i></i>Part 2 · Your job app</p>
+  <h2>Your job app: track every dollar, and let clients follow their yard</h2>
+  <p class="lead">Built into the same site. You see budgets, materials and crews per job. Your homeowner gets a private link with progress, photos and payments, never your internal costs.</p>
+  <div class="screens">
+   <div class="dash" aria-label="Owner dashboard mockup">
+    <header><img src="https://bushmanlandscaping.com/wp-content/uploads/2020/10/LogoEdit.png" alt="Bushman Landscaping"><span style="color:var(--muted)">Jobs dashboard</span></header>
+    <div class="kpis">
+     <div class="kpi"><small>Active jobs</small><b>5</b></div>
+     <div class="kpi"><small>Spent this month</small><b>$27,180</b></div>
+     <div class="kpi"><small>Waiting on payment</small><b>$9,400</b></div>
+    </div>
+    <table>
+     <thead><tr><th>Job</th><th class="hide">Stage</th><th style="text-align:right">Spent / budget</th></tr></thead>
+     <tbody id="jobs"></tbody>
+    </table>
+    <div class="exp">
+     <h4>Latest expenses, Pratt patio</h4>
+     <div><span>Pavers and base gravel, supplier</span><span class="n">$2,860</span></div><div><span>Sprinkler parts and timer</span><span class="n">$740</span></div><div><span>Sod, 2,400 sq ft</span><span class="n">$1,320</span></div>
+     <div><span>Receipt photo added from phone</span><span class="pill">Logged</span></div>
+    </div>
+   </div>
+   <div class="phone" aria-label="Homeowner portal mockup">
+    <div class="ph">
+     <div class="top"><img src="https://bushmanlandscaping.com/wp-content/uploads/2020/10/LogoEdit.png" alt=""><b>Your project</b><span style="color:var(--muted)">Taylor family, Saratoga Springs</span></div>
+     <div class="ring">
+      <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="29" fill="none" stroke="#ebe7e1" stroke-width="8"/><circle cx="35" cy="35" r="29" fill="none" stroke="#111" stroke-width="8" stroke-dasharray="124 183" transform="rotate(-90 35 35)" stroke-linecap="round"/><text x="35" y="40" text-anchor="middle" font-family="Inter" font-size="15" font-weight="600">68%</text></svg>
+      <div><b>Sprinklers this week</b><br><span style="color:var(--muted)">Next: pavers on Monday</span></div>
+     </div>
+     <div class="tl"><div class="d"><i></i>Design approved</div><div class="d"><i></i>Grading and drainage</div><div class="c"><i></i><b>Sprinkler lines</b></div><div class="f"><i></i>Pavers and walls</div><div class="f"><i></i>Sod, plants and cleanup</div></div>
+     <div class="thumbs"><img src="https://bushmanlandscaping.com/wp-content/uploads/2020/10/Waterfalls-2-1.jpg" alt=""><img src="https://bushmanlandscaping.com/wp-content/uploads/2020/10/Pergola-1.jpg" alt=""><img src="https://bushmanlandscaping.com/wp-content/uploads/2020/10/Fences-1.jpg" alt=""></div>
+     <div class="pay">
+      <div><span>Deposit</span><span class="pill">Paid</span></div>
+      <div><span>Grading complete</span><span class="pill">Paid</span></div>
+      <div><span>Pavers complete</span><span class="pill w">Due Dec 12</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p class="note">Sample jobs, names and amounts for the demo. Photos are your own published project photos.</p>
+  <div class="feat"><div><b>Expenses per job</b>Snap a receipt, pick the job, done. Budget bars turn red before a job goes over.</div><div><b>Crew view</b>Crews see the day&#x27;s jobs, addresses and notes, with no dollar amounts.</div><div><b>Homeowner link</b>Progress, photos and payment schedule in English or Spanish. Fewer &quot;how&#x27;s it going?&quot; calls.</div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap cp">
+  <div class="browser rv"><div class="chrome"><span></span><span></span><span></span><div class="url">C Plus LLC</div></div><div class="scaler" data-w="1280" data-h="800"><iframe src="https://cgmillan1.github.io/cplus/" title="C Plus LLC website" loading="lazy"></iframe></div></div>
+  <div class="rv">
+   <p class="label"><i></i>Part 3 · Recent work</p>
+   <h2>C Plus LLC, a Utah contractor</h2>
+   <p class="lead">Website and job app built for another local contractor. It is live, so scroll around in it.</p>
+   <ul><li>Every project photo opens as a 3D scene</li><li>Full English and Spanish versions</li><li>Owner, project manager and crew logins, each seeing only their part</li><li>Clients follow their job, payments and photos from their phone</li></ul>
+   <a class="btn" href="https://cgmillan1.github.io/cplus/" target="_blank" rel="noopener">Visit the C Plus site</a>
+  </div>
+ </div>
+</section>
+
+<section class="band fix">
+ <div class="wrap">
+  <h2 class="rv">What we&#x27;d fix right away on your current site</h2>
+  <p class="lead">Found while checking bushmanlandscaping.com on December 1, 2026.</p>
+  <div class="fixes"><div class="rv"><b>The footer still says © 2020</b><span>Next to &quot;Internet Marketing and SEO by ReviewTube&quot;. Homeowners read an old date as a business that is not active.</span></div><div class="rv"><b>No Spanish version</b><span>Your Angi profile lists you as bilingual, but the website is English only, so Spanish speaking homeowners never see it.</span></div><div class="rv"><b>Photos named like camera files</b><span>Images are titled things like &quot;P6120058&quot;, so Google can&#x27;t tell they show waterfalls and pergolas in Utah County.</span></div></div>
+  <div class="more"><div class="rv"><b>Shows up on Google</b><span>Local search setup for landscaping in Saratoga Springs.</span></div><div class="rv"><b>English and Spanish</b><span>Reach more homeowners, one click to switch.</span></div><div class="rv"><b>Quote requests to your phone</b><span>Every form lands as a text and an email.</span></div><div class="rv"><b>We keep it running</b><span>Updates, new photos and fixes handled for you.</span></div></div>
+ </div>
+</section>
+
+<section class="band close">
+ <div class="wrap">
+  <h2>Want this to be your site?</h2>
+  <p class="lead" style="color:#B5B0AA">A 15 minute phone call is enough to see if it fits. Pick a time that works for you, or just reply to the message this link came in.</p>
+  <p style="margin-top:22px"><a class="btn or" href="https://obradigitalutah.com/book/?from=bushman-landscaping&amp;n=Bushman%20Landscaping" target="_blank" rel="noopener">Book a 15 minute call</a></p>
+  <div class="sig"><img src="../assets/obra-horizontal-dark.svg" alt="Obra Digital"><div><b>Cristian Millan</b><br>Obra Digital · Websites and job apps for Utah contractors</div></div>
+  <p class="foot">This concept was made for Bushman Landscaping from your public website. Photos and logo belong to Bushman Landscaping.</p>
+ </div>
+</section>
+
+<script>
+{
+ const jobs=[["Taylor backyard", "Saratoga Springs", "Sprinklers", 9200, 18500], ["Ruiz front yard", "Lehi", "Sod", 6100, 8400], ["Pratt patio", "Eagle Mountain", "Pavers", 11800, 11000], ["Lowe retaining wall", "Highland", "Grading", 4300, 15600]];
+ const f=n=>"$"+n.toLocaleString("en-US");
+ document.getElementById("jobs").innerHTML=jobs.map(([n,c,s,sp,b])=>{const p=Math.min(100,Math.round(sp/b*100));const over=sp>b;return `<tr><td><b style="font-weight:500">${n}</b><br><span style="color:var(--muted);font-size:13px">${c}</span><div class="bar"><i class="${over?'over':''}" style="width:${p}%"></i></div></td><td class="hide">${s} ${over?'<span class="pill w">Over</span>':''}</td><td class="n">${f(sp)} / ${f(b)}</td></tr>`}).join("");
+ const fit=()=>document.querySelectorAll(".scaler").forEach(s=>{const w=+s.dataset.w,h=+s.dataset.h,k=s.clientWidth/w,fr=s.querySelector("iframe");fr.style.width=w+"px";fr.style.height=h+"px";fr.style.transform="scale("+k+")";s.style.height=Math.round(h*k)+"px"});
+ const ro=new ResizeObserver(fit);document.querySelectorAll(".scaler").forEach(s=>ro.observe(s));fit();
+ document.querySelectorAll(".phone,.top .browser").forEach(d=>{const h=d.querySelector(".hint");if(!h)return;const off=()=>h.classList.add("gone");["mouseenter","touchstart","pointerdown","wheel"].forEach(ev=>d.addEventListener(ev,off,{passive:true,once:true}));d.querySelector("iframe").addEventListener("mouseenter",off,{once:true})});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
+</script>
+
+<script data-goatcounter="https://obradigitalutah.goatcounter.com/count" data-goatcounter-settings='{"path":"bushman-landscaping"}' async src="https://gc.zgo.at/count.js"></script>
+<script src="../assets/obra-track.js" data-demo="bushman-landscaping" data-name="Bushman Landscaping" data-page="wrapper" defer></script>
+</body>
+</html>
