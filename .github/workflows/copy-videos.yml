@@ -1,0 +1,37 @@
+name: Copy Higgsfield videos into repo
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and rewrite
+        run: |
+          set -euo pipefail
+          BASE="https://d8j0ntlcm91z4.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt"
+          mkdir -p assets/video
+          while read -r name file; do
+            curl -fsSL --retry 3 "$BASE/$file" -o "assets/video/$name.mp4"
+            size=$(stat -c%s "assets/video/$name.mp4")
+            echo "$name $size bytes"
+            test "$size" -gt 100000
+            head -c 12 "assets/video/$name.mp4" | grep -q ftyp
+            sed -i "s#$BASE/$file#assets/video/$name.mp4#g" index.html
+          done <<'LIST'
+          hero hf_20261201_165753_319c8f9b-5711-44ec-a560-46dacd71dfea.mp4
+          roof hf_20261201_165751_1052be78-1644-430d-ab7c-2230f31217fb.mp4
+          landscape hf_20261201_174909_75758aeb-0081-4f4c-9f37-2805b22286f4.mp4
+          deck hf_20261201_174910_65b344d3-da98-4510-b37c-94fa1c526527.mp4
+          hvac hf_20261201_180238_b5ca7a8d-6a82-40ce-8d7b-5ba2b0bc35d5.mp4
+          paint hf_20261201_174910_501e7930-9aad-4b23-a3d9-793b913ca8c0.mp4
+          LIST
+          ! grep -q cloudfront.net index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/video index.html
+          git commit -m "Host Higgsfield videos in the repo"
+          git push
