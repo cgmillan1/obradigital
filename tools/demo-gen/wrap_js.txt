@@ -1,0 +1,12 @@
+<script>
+{
+ const jobs=[["Miller basement","Lehi","Drywall",24100,39000],["Ortiz kitchen","Saratoga Springs","Cabinets",15800,27500],["Nguyen bath","Eagle Mountain","Tile",7900,14200],["Hall floors","Vineyard","LVP",3100,9800]];
+ const f=n=>"$"+n.toLocaleString("en-US");
+ document.getElementById("jobs").innerHTML=jobs.map(([n,c,s,sp,b])=>{const p=Math.min(100,Math.round(sp/b*100));const over=sp>b;return `<tr><td><b style="font-weight:500">${n}</b><br><span style="color:var(--muted);font-size:13px">${c}</span><div class="bar"><i class="${over?'over':''}" style="width:${p}%"></i></div></td><td class="hide">${s} ${over?'<span class="pill w">Over</span>':''}</td><td class="n">${f(sp)} / ${f(b)}</td></tr>`}).join("");
+ const fit=()=>document.querySelectorAll(".scaler").forEach(s=>{const w=+s.dataset.w,h=+s.dataset.h,k=s.clientWidth/w,fr=s.querySelector("iframe");fr.style.width=w+"px";fr.style.height=h+"px";fr.style.transform="scale("+k+")";s.style.height=Math.round(h*k)+"px"});
+ const ro=new ResizeObserver(fit);document.querySelectorAll(".scaler").forEach(s=>ro.observe(s));fit();
+ document.querySelectorAll(".phone,.top .browser").forEach(d=>{const h=d.querySelector(".hint");if(!h)return;const off=()=>h.classList.add("gone");["mouseenter","touchstart","pointerdown","wheel"].forEach(ev=>d.addEventListener(ev,off,{passive:true,once:true}));d.querySelector("iframe").addEventListener("mouseenter",off,{once:true})});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}
+</script>

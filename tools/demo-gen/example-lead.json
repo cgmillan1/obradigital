@@ -1,0 +1,371 @@
+{
+ "slug": "example-landscaping",
+ "name": "Canyon Ridge Landscaping",
+ "short": "Canyon Ridge Landscaping",
+ "owner": "Alex",
+ "domain": "example.com",
+ "phone": "801-555-0100",
+ "phone_digits": "8015550100",
+ "email": "info@example.com",
+ "logo": "",
+ "accent": "#6fa34a",
+ "accent_ink": "#3f6d22",
+ "kick_color": "#c9e3a5",
+ "site": {
+  "title": "Landscaping, Pergolas and Water Features in Saratoga Springs",
+  "kick": [
+   "Design, hardscape, pergolas and water features",
+   "Diseño, hardscape, pérgolas y cascadas"
+  ],
+  "h1": [
+   [
+    "Your backyard,",
+    "Tu patio,"
+   ],
+   [
+    "built",
+    "hecho"
+   ],
+   [
+    "to enjoy.",
+    "para disfrutar."
+   ]
+  ],
+  "lead": [
+   "From Saratoga Springs, we design and build patios, pergolas, fences, fire pits, plantings and waterfalls across Utah County and the Salt Lake valley.",
+   "Desde Saratoga Springs diseñamos y construimos patios, pérgolas, cercas, fogatas, jardines y cascadas en Utah County y el valle de Salt Lake."
+  ],
+  "cta": [
+   "Get my free estimate",
+   "Cotiza gratis"
+  ],
+  "cta_short": [
+   "Free estimate",
+   "Cotización"
+  ],
+  "badges": [
+   [
+    "Free estimates",
+    "Cotización gratis"
+   ],
+   [
+    "Design to install",
+    "Del diseño a la instalación"
+   ],
+   [
+    "Se habla español",
+    "We speak English"
+   ]
+  ],
+  "marquee": [
+   "LANDSCAPE DESIGN",
+   "WATERFALLS",
+   "PERGOLAS",
+   "PATIOS",
+   "FENCES",
+   "FIRE PITS",
+   "PLANTINGS"
+  ],
+  "hero": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=70&auto=format&fit=crop",
+  "hero_alt": "Backyard waterfall built by Canyon Ridge Landscaping",
+  "about_h": [
+   "Outdoor spaces made to last.",
+   "Espacios afuera que duran."
+  ],
+  "about_p": [
+   "Canyon Ridge Landscaping is run by the owner. We handle the whole job, from the first design to the last plant, and we build the details that make a yard feel finished: water features, pergolas, fire pits and patios.",
+   "Canyon Ridge Landscaping lo dirige the owner. Hacemos todo el trabajo, del primer diseño a la última planta, y construimos los detalles que hacen que un patio se sienta terminado: cascadas, pérgolas, fogatas y patios."
+  ],
+  "facts": [
+   [
+    "Free",
+    "Gratis",
+    "Estimates",
+    "Cotización"
+   ],
+   [
+    "Mon to Sat",
+    "Lun a sáb",
+    "8am to 7pm",
+    "8am a 7pm"
+   ],
+   [
+    "Saratoga",
+    "Saratoga",
+    "Home base",
+    "Nuestra base"
+   ]
+  ],
+  "about_img": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=70&auto=format&fit=crop",
+  "about_alt": "Pergola over a backyard patio",
+  "gal_h": [
+   "Recent projects",
+   "Proyectos recientes"
+  ],
+  "gallery": [
+   [
+    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1400&q=70&auto=format&fit=crop",
+    "Water feature",
+    "Waterfall and stream",
+    "Cascada",
+    "Cascada y arroyo"
+   ],
+   [
+    "https://images.unsplash.com/photo-1598902108854-10e335adac99?w=1400&q=70&auto=format&fit=crop",
+    "Pergola",
+    "Shade for the patio",
+    "Pérgola",
+    "Sombra para el patio"
+   ],
+   [
+    "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?w=1400&q=70&auto=format&fit=crop",
+    "Fence",
+    "Privacy and style",
+    "Cerca",
+    "Privacidad y estilo"
+   ],
+   [
+    "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1400&q=70&auto=format&fit=crop",
+    "Patio and plantings",
+    "Highland",
+    "Patio y jardín",
+    "Highland"
+   ]
+  ],
+  "proc_h": [
+   "We design, we build, you enjoy",
+   "Diseñamos, construimos, disfrutas"
+  ],
+  "steps": [
+   [
+    "Free visit",
+    "Visita gratis",
+    "We walk the yard and listen.",
+    "Vemos el patio y te escuchamos."
+   ],
+   [
+    "Design",
+    "Diseño",
+    "A plan and a clear estimate.",
+    "Un plan y un precio claro."
+   ],
+   [
+    "Grading",
+    "Nivelación",
+    "Dirt work, drainage and prep.",
+    "Tierra, drenaje y preparación."
+   ],
+   [
+    "Build",
+    "Construcción",
+    "Sprinklers, hardscape and planting.",
+    "Aspersores, hardscape y plantas."
+   ],
+   [
+    "Walkthrough",
+    "Entrega",
+    "We walk it with you before we leave.",
+    "Lo revisamos contigo antes de irnos."
+   ]
+  ],
+  "quote_list": [
+   [
+    "Free estimate",
+    "Cotización gratis"
+   ],
+   [
+    "One team from design to install",
+    "Un equipo del diseño a la instalación"
+   ],
+   [
+    "Mon to Sat, 8am to 7pm",
+    "Lunes a sábado, 8am a 7pm"
+   ]
+  ],
+  "q1": [
+   "What are we building?",
+   "¿Qué construimos?"
+  ],
+  "cards": [
+   [
+    "Full yard",
+    "Patio completo",
+    "Design and install",
+    "Diseño e instalación"
+   ],
+   [
+    "Hardscape",
+    "Hardscape",
+    "Pavers, walls, patios",
+    "Pavers, muros, patios"
+   ],
+   [
+    "Sprinklers or sod",
+    "Aspersores o pasto",
+    "Repair or new",
+    "Reparar o nuevo"
+   ]
+  ],
+  "cities": [
+   "Saratoga Springs",
+   "Eagle Mountain",
+   "Lehi",
+   "American Fork",
+   "Highland",
+   "Orem",
+   "Provo",
+   "Spanish Fork",
+   "Highland",
+   "Alpine",
+   "Draper",
+   "Sandy"
+  ],
+  "foot": [
+   "Landscaping, hardscape and water features from Saratoga Springs, Utah.",
+   "Landscaping, hardscape y cascadas desde Saratoga Springs, Utah."
+  ],
+  "area": "Utah County and the Salt Lake valley"
+ },
+ "wrap": {
+  "og_desc": "Your waterfalls, pergolas and patios, rebuilt for phones. Prepared by Obra Digital.",
+  "intro": "Built from your own photos and your own words, made to load fast and work great on a phone, in English and Spanish. Scroll inside it, switch it to Spanish, try the estimate form.",
+  "app_h": "Your job app: track every dollar, and let clients follow their yard",
+  "app_p": "Built into the same site. You see budgets, materials and crews per job. Your homeowner gets a private link with progress, photos and payments, never your internal costs.",
+  "kpis": [
+   "5",
+   "$27,180",
+   "$9,400"
+  ],
+  "jobs": [
+   [
+    "Taylor backyard",
+    "Saratoga Springs",
+    "Sprinklers",
+    9200,
+    18500
+   ],
+   [
+    "Ruiz front yard",
+    "Lehi",
+    "Sod",
+    6100,
+    8400
+   ],
+   [
+    "Pratt patio",
+    "Eagle Mountain",
+    "Pavers",
+    11800,
+    11000
+   ],
+   [
+    "Lowe retaining wall",
+    "Highland",
+    "Grading",
+    4300,
+    15600
+   ]
+  ],
+  "exp_h": "Latest expenses, Pratt patio",
+  "expenses": [
+   [
+    "Pavers and base gravel, supplier",
+    "$2,860"
+   ],
+   [
+    "Sprinkler parts and timer",
+    "$740"
+   ],
+   [
+    "Sod, 2,400 sq ft",
+    "$1,320"
+   ]
+  ],
+  "client": "Taylor family, Saratoga Springs",
+  "now": [
+   "Sprinklers this week",
+   "Next: pavers on Monday"
+  ],
+  "stages": [
+   [
+    "d",
+    "Design approved"
+   ],
+   [
+    "d",
+    "Grading and drainage"
+   ],
+   [
+    "c",
+    "Sprinkler lines"
+   ],
+   [
+    "f",
+    "Pavers and walls"
+   ],
+   [
+    "f",
+    "Sod, plants and cleanup"
+   ]
+  ],
+  "thumbs": [
+   "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=70&auto=format&fit=crop",
+   "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=70&auto=format&fit=crop",
+   "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1400&q=70&auto=format&fit=crop"
+  ],
+  "pay": [
+   "Grading complete",
+   "Pavers complete"
+  ],
+  "feat": [
+   [
+    "Expenses per job",
+    "Snap a receipt, pick the job, done. Budget bars turn red before a job goes over."
+   ],
+   [
+    "Crew view",
+    "Crews see the day's jobs, addresses and notes, with no dollar amounts."
+   ],
+   [
+    "Homeowner link",
+    "Progress, photos and payment schedule in English or Spanish. Fewer \"how's it going?\" calls."
+   ]
+  ],
+  "fix_h": "What we'd fix right away on your current site",
+  "fix_sub": "Found while checking example.com on December 1, 2026.",
+  "fixes": [
+   [
+    "The footer still says © 2020",
+    "Next to \"Internet Marketing and SEO by an old agency\". Homeowners read an old date as a business that is not active."
+   ],
+   [
+    "No Spanish version",
+    "Your Angi profile lists you as bilingual, but the website is English only, so Spanish speaking homeowners never see it."
+   ],
+   [
+    "Photos named like camera files",
+    "Images are titled things like \"P6120058\", so Google can't tell they show waterfalls and pergolas in Utah County."
+   ]
+  ],
+  "more": [
+   [
+    "Shows up on Google",
+    "Local search setup for landscaping in Saratoga Springs."
+   ],
+   [
+    "English and Spanish",
+    "Reach more homeowners, one click to switch."
+   ],
+   [
+    "Quote requests to your phone",
+    "Every form lands as a text and an email."
+   ],
+   [
+    "We keep it running",
+    "Updates, new photos and fixes handled for you."
+   ]
+  ],
+  "credit": "This concept was made for Canyon Ridge Landscaping from your public website. Photos and logo belong to Canyon Ridge Landscaping."
+ },
+ "stock": true
+}
