@@ -215,6 +215,57 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 .feat p{margin:0;font-size:14px;color:#B5B0AA}
 @media(max-width:900px){.app{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
 
+
+/* dashboard */
+.dash{margin-top:34px;display:grid;grid-template-columns:210px 1fr;min-height:470px;background:#fff;color:#141414;border-radius:12px;overflow:hidden}
+.dash aside{background:#1C1C1E;color:#cfcac3;padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.dash aside .who{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;color:#fff;font:800 14px Archivo}
+.dash aside .who i{width:22px;height:22px;border-radius:6px;background:var(--or)}
+.dash aside button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;font:500 14px Inter;text-align:left;padding:10px 10px;border-radius:8px;cursor:pointer}
+.dash aside button[aria-selected=true]{background:#2f2f34;color:#fff}
+.dash aside button b{font:700 11px Inter;background:var(--or);color:#1C1C1E;border-radius:999px;padding:1px 7px}
+.dash main{padding:20px 22px;overflow:auto;background:#f6f4f1}
+.dash h4{margin:0 0 4px;font:800 22px Archivo}
+.dash .sub{color:#666;font-size:13px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpis div{background:#fff;border:1px solid #e6e2dc;border-radius:10px;padding:12px}
+.kpis small{color:#777;font-size:11.5px;display:block}
+.kpis b{font:800 24px Archivo}
+.kpis em{font-style:normal;font-size:11.5px;color:#1d7a44;display:block}
+.tbl{background:#fff;border:1px solid #e6e2dc;border-radius:10px;overflow:hidden;font-size:13px}
+.tbl .r{display:grid;grid-template-columns:1.4fr 1fr .9fr .8fr;gap:8px;padding:10px 12px;border-top:1px solid #f0ede8;align-items:center}
+.tbl .r:first-child{border-top:0;background:#faf8f5;color:#777;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.tbl .src{font-size:11px;color:#555;background:#eee9e2;border-radius:999px;padding:2px 8px;justify-self:start}
+.st{font:700 11px Inter;padding:3px 9px;border-radius:999px;justify-self:start}
+.st.n{background:#e8eefc;color:#2747a8}.st.q{background:#fff1e6;color:#a4470b}.st.w{background:#e3f1e8;color:#1d5e36}.st.l{background:#f1e4e4;color:#8a2a2a}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kan .col{background:#ece8e2;border-radius:10px;padding:8px}
+.kan .col>small{display:block;font:700 11px Inter;color:#555;text-transform:uppercase;letter-spacing:.05em;margin:2px 4px 8px}
+.kan .cd{background:#fff;border-radius:8px;padding:9px;margin-bottom:7px;font-size:12.5px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kan .cd span{display:block;color:#777;font-size:11px}
+.kan .cd i{display:block;height:5px;border-radius:5px;background:#eee;margin-top:6px;overflow:hidden}
+.kan .cd i::after{content:"";display:block;height:100%;width:var(--p);background:var(--or)}
+.cal{display:grid;grid-template-columns:70px repeat(5,1fr);gap:6px;font-size:12px}
+.cal>div{background:#fff;border-radius:6px;padding:6px;min-height:46px}
+.cal .hd{background:none;font-weight:700;color:#555;min-height:auto;text-align:center}
+.cal .cr{background:none;font-weight:600;color:#333;display:flex;align-items:center}
+.cal .j{background:#fff1e6;border-left:3px solid var(--or)}
+.cal .j2{background:#e8eefc;border-left:3px solid #2747a8}
+.cal .j3{background:#e3f1e8;border-left:3px solid #1d7a44}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;background:#fff;border:1px solid #e6e2dc;border-radius:10px;padding:14px 14px 26px;position:relative}
+.bars div{flex:1;background:var(--or);border-radius:5px 5px 0 0;position:relative;min-height:4px}
+.bars div.p{background:#2a2a2e}
+.bars div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:#777}
+.dnote{font-size:12px;color:#777;margin-top:10px}
+.dashwrap .browser .screen{height:auto}
+@media(max-width:900px){.dash{grid-template-columns:1fr;height:auto}.dash aside{flex-direction:row;overflow-x:auto;padding:8px}.dash aside .who{display:none}.dash aside button{white-space:nowrap;gap:8px;flex:none;padding:9px 12px}.kpis{grid-template-columns:1fr 1fr}.kan{grid-template-columns:1fr 1fr}.tbl .r{grid-template-columns:1.3fr 1fr .9fr}.tbl .r>:nth-child(2){display:none}.cal{grid-template-columns:52px repeat(5,1fr);font-size:10.5px}.dash main{min-height:520px}}
+.dash-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.dash-points div{background:#2a2a2e;border:1px solid #3a3a40;border-radius:14px;padding:16px}
+.dash-points b{display:block;color:#fff;margin-bottom:4px}
+.dash-points p{margin:0;font-size:14px;color:#B5B0AA}
+@media(max-width:800px){.dash-points{grid-template-columns:1fr}}
+.s-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 /* steps */
 .steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;counter-reset:s}
 .steps4 div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
@@ -250,6 +301,7 @@ footer img{height:22px;width:auto}
       <a href="#concepts"><span lang="en">Concepts</span><span lang="es">Conceptos</span></a>
       <a href="#work"><span lang="en">Real work</span><span lang="es">Trabajo real</span></a>
       <a href="#app"><span lang="en">Job app</span><span lang="es">App de obras</span></a>
+      <a href="#dashboard"><span lang="en">Dashboard</span><span lang="es">Panel</span></a>
       <a href="#how"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
@@ -392,6 +444,24 @@ footer img{height:22px;width:auto}
   </div>
 </section>
 
+
+<section class="band dark" id="dashboard" style="border-top:1px solid #2c2c30">
+  <div class="wrap dashwrap">
+    <p class="label"><i></i><span lang="en">Your back office</span><span lang="es">Tu oficina detrás del sitio</span></p>
+    <h2 style="color:#fff"><span lang="en">A dashboard that runs your business.</span><span lang="es">Un panel que maneja tu negocio.</span></h2>
+    <p class="lead"><span lang="en">Every estimate request from your site lands here, in English or Spanish. Track jobs from lead to final payment, schedule crews and see what is working. Click around, it works.</span><span lang="es">Cada pedido de cotización de tu sitio llega aquí, en inglés o español. Sigue cada obra desde el primer contacto hasta el último pago, organiza a tus cuadrillas y mira qué funciona. Haz clic, funciona.</span></p>
+    <div class="browser reveal" style="margin-top:30px"><div class="bar"><i></i><i></i><i></i><span>admin · your-business.com</span></div>
+      <div class="dash" style="margin:0;border-radius:0" id="dash"><aside role="tablist" aria-label="Dashboard" id="dashNav"></aside><main id="dashMain" role="tabpanel"></main></div>
+    </div>
+    <div class="dash-points">
+      <div><b><span lang="en">Never lose a lead</span><span lang="es">No pierdes ningún cliente</span></b><p><span lang="en">Website forms, calls and texts in one list, with who to call back today.</span><span lang="es">Formularios, llamadas y mensajes en una lista, con a quién llamar hoy.</span></p></div>
+      <div><b><span lang="en">Built around how you work</span><span lang="es">Hecho a tu manera</span></b><p><span lang="en">Your steps, your crews, your services. Not a generic app you have to adapt to.</span><span lang="es">Tus etapas, tus cuadrillas, tus servicios. No una app genérica a la que tienes que adaptarte.</span></p></div>
+      <div><b><span lang="en">No monthly software stack</span><span lang="es">Sin pagar varias apps al mes</span></b><p><span lang="en">Leads, jobs, photos, signatures and payments together, connected to your website.</span><span lang="es">Clientes, obras, fotos, firmas y pagos juntos, conectados a tu sitio.</span></p></div>
+    </div>
+    <p class="dnote" style="color:#8d8882"><span lang="en">Example data. Already running in production for Grupo Sonec and Caccer Motorsports.</span><span lang="es">Datos de ejemplo. Ya funciona en uso real para Grupo Sonec y Caccer Motorsports.</span></p>
+  </div>
+</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <p class="label"><i></i><span lang="en">How it works</span><span lang="es">Cómo funciona</span></p>
@@ -464,7 +534,7 @@ footer img{height:22px;width:auto}
     var t=c[LANG];
     return '<div class="site" style="--c1:'+c.c1+';--c2:'+c.c2+'">'+
       '<div class="s-nav"><span class="lg"><i></i>'+esc(c.name)+'</span><span class="menu"><span>'+(LANG==='es'?'Servicios':'Services')+'</span><span>'+(LANG==='es'?'Proyectos':'Projects')+'</span><span>'+(LANG==='es'?'Opiniones':'Reviews')+'</span><span>ES | EN</span></span><span class="call">'+esc(t.b2)+'</span></div>'+
-      '<div class="s-hero"><img src="'+ph(wide?c.hero2||c.hero:c.hero,wide?1200:700)+'" alt="" loading="lazy"><div><h4>'+esc(t.h)+'</h4><p>'+esc(t.p)+'</p><div class="s-btns"><span>'+esc(t.b1)+'</span><span>'+esc(t.b2)+'</span></div></div></div>'+
+      '<div class="s-hero">'+(c.video?'<video src="'+c.video+(wide?'':'#t=0.1')+'" poster="'+ph(c.hero,wide?1200:700)+'" autoplay muted loop playsinline aria-hidden="true"></video>':'<img src="'+ph(wide?c.hero2||c.hero:c.hero,wide?1200:700)+'" alt="" loading="lazy">')+'<div><h4>'+esc(t.h)+'</h4><p>'+esc(t.p)+'</p><div class="s-btns"><span>'+esc(t.b1)+'</span><span>'+esc(t.b2)+'</span></div></div></div>'+
       '<div class="s-trust">'+t.trust.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>'+
       '<div class="s-body"><div class="s-sec"><b>'+esc(t.work)+'</b><div class="s-grid">'+c.g.map(function(g){return'<img src="'+ph(g,400)+'" alt="" loading="lazy">'}).join('')+'</div></div>'+
       '<div class="s-quote"><b>'+esc(t.q)+'</b>'+t.f.map(function(f){return'<i>'+esc(f)+'</i>'}).join('')+'<em>'+esc(t.send)+'</em></div></div></div>'+
@@ -517,11 +587,45 @@ footer img{height:22px;width:auto}
   }
   $('japp').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.dataset.v){view=t.dataset.v}else if(t.dataset.approve){approved=true}else if(t.dataset.photo){t.textContent=LANG==='es'?'Fotos enviadas ✓':'Photos sent ✓';return}japp()});
 
+
+  /* dashboard */
+  var dtab='leads';
+  function dash(){
+    var es=LANG==='es';
+    var tabs=[['leads',es?'Clientes nuevos':'New leads','6'],['jobs',es?'Obras':'Jobs',''],['crew',es?'Cuadrillas':'Crew schedule',''],['site',es?'Tu sitio':'Website stats','']];
+    $('dashNav').innerHTML='<div class="who"><i></i>'+(es?'Tu negocio':'Your business')+'</div>'+tabs.map(function(t){return'<button type="button" role="tab" aria-selected="'+(dtab===t[0])+'" data-t="'+t[0]+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('');
+    var m='';
+    if(dtab==='leads'){
+      m='<h4>'+(es?'Clientes nuevos':'New leads')+'</h4><p class="sub">'+(es?'Llegan solos desde tu sitio, en el idioma del cliente.':'They arrive on their own from your site, in the client\'s language.')+'</p>'+
+      '<div class="kpis"><div><small>'+(es?'Esta semana':'This week')+'</small><b>6</b><em>+2 '+(es?'vs semana pasada':'vs last week')+'</em></div><div><small>'+(es?'Llamar hoy':'Call back today')+'</small><b>3</b></div><div><small>'+(es?'Cotizaciones enviadas':'Estimates sent')+'</small><b>4</b></div><div><small>'+(es?'Ganadas este mes':'Won this month')+'</small><b>5</b></div></div>'+
+      '<div class="tbl"><div class="r"><span>'+(es?'Cliente':'Client')+'</span><span>'+(es?'Trabajo':'Job')+'</span><span>'+(es?'Origen':'Source')+'</span><span>'+(es?'Estado':'Status')+'</span></div>'+
+      [['M. Rivera · Lehi',es?'Techo nuevo':'Roof replacement','Web · ES','n',es?'Nuevo':'New'],['J. Thompson · Saratoga',es?'Deck composite':'Composite deck','Web · EN','q',es?'Cotizando':'Quoting'],['A. López · Eagle Mtn',es?'Terminar basement':'Basement finish','Google','n',es?'Nuevo':'New'],['K. Smith · Orem',es?'Patio y pavers':'Patio and pavers','Web · EN','w',es?'Ganado':'Won'],['R. Gómez · Provo',es?'Pintura exterior':'Exterior paint','Web · ES','q',es?'Cotizando':'Quoting'],['D. Hall · Lindon','HVAC','Referral','l',es?'Perdido':'Lost']].map(function(r){return'<div class="r"><span><b>'+r[0]+'</b></span><span>'+r[1]+'</span><span class="src">'+r[2]+'</span><span class="st '+r[3]+'">'+r[4]+'</span></div>'}).join('')+'</div>';
+    } else if(dtab==='jobs'){
+      var cols=es?['Cotización','Agendado','En obra','Terminado']:['Estimate','Scheduled','In progress','Done'];
+      var cards=[[[es?'Deck composite':'Composite deck','Saratoga',10],[es?'Pintura exterior':'Exterior paint','Provo',5]],[[es?'Patio y pavers':'Patio and pavers','Orem',20]],[[es?'Terminar basement':'Basement finish','Eagle Mtn',62],[es?'Techo nuevo':'Roof replacement','Lehi',35]],[[es?'Cerca de madera':'Wood fence','American Fork',100]]];
+      m='<h4>'+(es?'Obras':'Jobs')+'</h4><p class="sub">'+(es?'Del primer contacto al último pago, en una vista.':'From first call to final payment, in one view.')+'</p><div class="kan">'+cols.map(function(c,i){return'<div class="col"><small>'+c+' · '+cards[i].length+'</small>'+cards[i].map(function(x){return'<div class="cd"><b>'+x[0]+'</b><span>'+x[1]+'</span><i style="--p:'+x[2]+'%"></i></div>'}).join('')+'</div>'}).join('')+'</div>';
+    } else if(dtab==='crew'){
+      var d=es?['Lun','Mar','Mié','Jue','Vie']:['Mon','Tue','Wed','Thu','Fri'];
+      m='<h4>'+(es?'Cuadrillas':'Crew schedule')+'</h4><p class="sub">'+(es?'Quién va a qué obra cada día. Tu equipo lo ve en su teléfono.':'Who goes to which job each day. Your crew sees it on their phone.')+'</p><div class="cal"><div class="hd"></div>'+d.map(function(x){return'<div class="hd">'+x+'</div>'}).join('')+
+      '<div class="cr">'+(es?'Equipo A':'Crew A')+'</div><div class="j">Basement</div><div class="j">Basement</div><div class="j">Basement</div><div></div><div class="j2">'+(es?'Techo':'Roof')+'</div>'+
+      '<div class="cr">'+(es?'Equipo B':'Crew B')+'</div><div class="j2">'+(es?'Techo':'Roof')+'</div><div class="j2">'+(es?'Techo':'Roof')+'</div><div></div><div class="j3">Patio</div><div class="j3">Patio</div>'+
+      '<div class="cr">'+(es?'Visitas':'Estimates')+'</div><div class="j3">Saratoga 9am</div><div></div><div class="j3">Provo 4pm</div><div class="j3">Lehi 10am</div><div></div></div>';
+    } else {
+      var w=es?['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6']:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],v=[28,35,31,48,52,61],q=[2,3,2,5,4,6];
+      m='<h4>'+(es?'Tu sitio':'Website stats')+'</h4><p class="sub">'+(es?'Visitas y pedidos de cotización por semana. Sabes qué funciona.':'Visits and estimate requests per week. You know what is working.')+'</p>'+
+      '<div class="kpis"><div><small>'+(es?'Visitas (6 sem)':'Visits (6 wks)')+'</small><b>255</b></div><div><small>'+(es?'Pedidos':'Requests')+'</small><b>22</b></div><div><small>'+(es?'En español':'In Spanish')+'</small><b>41%</b></div><div><small>'+(es?'Desde el teléfono':'From a phone')+'</small><b>78%</b></div></div>'+
+      '<div class="bars">'+v.map(function(x,i){return'<div style="height:'+(x/61*100)+'%" title="'+x+'"><span>'+w[i]+'</span></div>'}).join('')+'</div>'+
+      '<p class="dnote">'+(es?'Barras naranjas: visitas por semana.':'Orange bars: visits per week.')+'</p>';
+    }
+    $('dashMain').innerHTML=m;
+  }
+  $('dashNav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dtab=b.dataset.t;dash()});
+
   /* language */
   function setLang(l){LANG=l;document.documentElement.lang=l;try{localStorage.setItem('obraLang',l)}catch(e){}
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
     document.title=l==='es'?'Obra Digital | Páginas web y apps para contratistas en Utah':'Obra Digital | Websites and job apps for Utah contractors';
-    renderTrades();renderConcept(false);renderHero();japp();$('baNew').innerHTML=site(C[0],true).replace('class="fictional"','class="fictional" style="top:52px"')}
+    renderTrades();renderConcept(false);renderHero();japp();dash();$('baNew').innerHTML=site(C[0],true).replace('class="fictional"','class="fictional" style="top:52px"')}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
   setLang(LANG);startHero();
 
