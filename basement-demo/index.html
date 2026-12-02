@@ -54,7 +54,7 @@ p{margin:0}
 @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
 
 /* story */
-.story{height:620vh;position:relative}
+.story{height:540vh;position:relative}
 .stick{position:sticky;top:var(--bh,60px);height:calc(100svh - var(--bh,60px));display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(16px,3vw,48px);align-items:center;padding:12px max(4vw,16px) 18px;max-width:1300px;margin:0 auto}
 .scene{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .stage{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -62,7 +62,10 @@ p{margin:0}
 .stage .what{font:900 clamp(26px,3.4vw,44px)/1 Archivo,sans-serif;letter-spacing:-.01em}
 .rail{height:4px;background:#2c2c30;border-radius:4px;margin-top:12px;overflow:hidden}
 .rail i{display:block;height:100%;width:0;background:var(--or)}
-#iso{width:100%;height:100%;overflow:visible}
+#photos{position:relative;align-self:center;width:100%;max-height:100%;aspect-ratio:16/9;margin:14px 0;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+#photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);will-change:clip-path,transform}
+#photos img:first-child{clip-path:none}
+.wipe{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 24px rgba(242,107,29,.9),0 0 4px #fff;left:0;opacity:0;pointer-events:none}
 .ticks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;font-size:12px;color:#6f6b66}
 .ticks span{border-top:2px solid #2c2c30;padding-top:6px;transition:color .3s,border-color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ticks span.on{color:#F7F5F2;border-color:var(--or)}
@@ -80,7 +83,7 @@ p{margin:0}
 .pr b{font:700 16px Barlow}
 .pr span{color:#6a645c;font-size:13px}
 .shot{margin:0 16px;border-radius:12px;overflow:hidden;background:#E9E4DB;position:relative;aspect-ratio:16/10}
-.shot svg{width:100%;height:100%}
+.shot img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 .shot em{position:absolute;left:8px;top:8px;background:rgba(29,36,40,.82);color:#fff;font:600 11px Barlow;font-style:normal;padding:3px 8px;border-radius:99px;display:flex;gap:6px;align-items:center}
 .shot em::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -105,12 +108,12 @@ p{margin:0}
 .toast .ok{background:var(--ok)}
 
 @media(max-width:900px){
- .story{height:640vh}
+ .story{height:560vh}
  .stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);padding:8px 12px 10px}
  .phone{position:absolute;right:10px;bottom:10px;transform:scale(var(--ps,.58));transform-origin:100% 100%;z-index:5}
  .scene{grid-template-rows:auto auto 1fr}
  .stage .what{font-size:26px}
- #iso{height:auto;aspect-ratio:600/490;margin-top:6px}
+ #photos{margin-top:10px;border-radius:10px}
  .ticks{display:none}
  .mnote{display:block!important}
 }
@@ -243,19 +246,17 @@ tr.pulse td{animation:rowp 1.6s ease}
  <div class="cue" aria-hidden="true"><i></i><span lang="en">Scroll</span><span lang="es">Desliza</span></div>
 </header>
 
-<section class="story" id="story" aria-label="Animated basement build">
+<section class="story" id="story" aria-label="Basement build, stage by stage">
  <div class="stick">
   <div class="scene">
    <div>
     <div class="stage"><span class="when" id="when">Day 1</span><span class="what" id="what">Bare concrete</span></div>
     <div class="rail"><i id="rail"></i></div>
    </div>
-   <svg id="iso" viewBox="-290 -190 600 490" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A basement being finished step by step"><defs>
-    <pattern id="blk" width="34" height="17" patternUnits="userSpaceOnUse"><rect width="34" height="17" fill="#A9A59D"/><path d="M0 16.5H34M17 0V8.5M0 8.5H34M0 8.5V17M34 8.5V17" stroke="#8F8B84" stroke-width="1"/></pattern>
-    <pattern id="ins" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F2A7B4"/><path d="M0 8L8 0M-2 2L2 -2M6 10L10 6" stroke="#E58C9C" stroke-width="1.5"/></pattern>
-    <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
-    <linearGradient id="tvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FA8"/><stop offset=".5" stop-color="#E57B3A"/><stop offset="1" stop-color="#1D2428"/></linearGradient>
-   </defs><g id="room"></g></svg>
+   <div class="photos" id="photos" role="img" aria-label="The same basement at each stage of the build">
+    <img src="img/s1.webp" alt="" class="on"><img src="img/s2.webp" alt=""><img src="img/s3.webp" alt=""><img src="img/s4.webp" alt=""><img src="img/s5.webp" alt=""><img src="img/s6.webp" alt="">
+    <i class="wipe" id="wipe"></i>
+   </div>
    <div class="ticks" id="ticks"></div>
   </div>
   <p class="mnote"><b><span lang="en">Your client sees every step</span><span lang="es">Tu cliente ve cada paso</span></b><span lang="en">Photos, progress and payments on their phone. Fewer "how's it going?" calls.</span><span lang="es">Fotos, avance y pagos en su celular. Menos llamadas de "¿cómo va?".</span><svg style="display:block" viewBox="0 0 44 20" fill="none" stroke="#F26B1D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h38M32 3l8 7-8 7"/></svg></p>
@@ -264,7 +265,7 @@ tr.pulse td{animation:rowp 1.6s ease}
     <div class="toast" id="toast"><div class="ic" id="tic">✓</div><div><b id="tb"></b><span id="ts"></span></div></div>
     <div class="ah"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#B8693A"/><path d="M8 31h24M8 31v-6h8v-6h8v-6h8v18" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><div><small>CEDAR &amp; SLATE</small><b>Basement · Lehi</b></div></div>
     <div class="pr"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="#E7E1D7" stroke-width="6"/><circle id="ring" cx="28" cy="28" r="23" fill="none" stroke="#B8693A" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" transform="rotate(-90 28 28)"/><text id="pct" x="28" y="33" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="15" fill="#1D2428">0%</text></svg><div><b id="day">Day 1 of 38</b><br><span id="sched"></span></div></div>
-    <div class="shot"><svg viewBox="-290 -190 600 490" preserveAspectRatio="xMidYMid slice"><use href="#room"/></svg><em><span lang="en">Today's photo</span><span lang="es">Foto de hoy</span></em></div>
+    <div class="shot"><img id="shotimg" src="img/s1-s.webp" alt=""><em><span lang="en">Today's photo</span><span lang="es">Foto de hoy</span></em></div>
     <div class="list" id="plist"></div>
     <div class="paid"><div class="r"><span><span lang="en">Paid</span><span lang="es">Pagado</span></span><span><b id="paid">$0</b> / $48,500</span></div><div class="bar"><i id="paidb"></i></div></div>
    </div>
@@ -354,7 +355,7 @@ tr.pulse td{animation:rowp 1.6s ease}
    <a class="btn gh" href="tel:+18017194237"><span lang="en">Call or text</span><span lang="es">Llama o escribe</span> 801-719-4237</a>
   </div>
   <div class="sig rv"><img src="../assets/obra-horizontal-dark.svg" alt="" style="height:22px;width:auto"><span><b>Cristian Millan</b> · Eagle Mountain, Utah · <a href="https://obradigitalutah.com/">obradigitalutah.com</a></span></div>
-  <p class="fine"><span lang="en">Cedar &amp; Slate Basements is a fictional business made to show what Obra Digital builds. Names and numbers are examples. Website photos from Unsplash.</span><span lang="es">Cedar &amp; Slate Basements es un negocio ficticio hecho para mostrar lo que construye Obra Digital. Los nombres y números son de ejemplo. Fotos del sitio de Unsplash.</span></p>
+  <p class="fine"><span lang="en">Cedar &amp; Slate Basements is a fictional business made to show what Obra Digital builds. Names and numbers are examples. Basement stage images were generated for this example; other photos from Unsplash.</span><span lang="es">Cedar &amp; Slate Basements es un negocio ficticio hecho para mostrar lo que construye Obra Digital. Los nombres y números son de ejemplo. Las imágenes de las etapas del basement se generaron para este ejemplo; las demás fotos son de Unsplash.</span></p>
  </div>
 </section>
 
@@ -371,139 +372,25 @@ tr.pulse td{animation:rowp 1.6s ease}
  function T(en,es){return LANG==='es'?es:en}
  function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
 
- /* ---------- isometric engine ---------- */
- var S=30,C=0.866,H=4.2,room=document.getElementById('room'),NS='http://www.w3.org/2000/svg';
- function P(x,y,z){return [((x-y)*C*S).toFixed(1),((x+y)*0.5*S-z*S).toFixed(1)].join(',')}
- function pts(a){return a.map(function(p){return P(p[0],p[1],p[2])}).join(' ')}
- var ANIM=[];
- function el(tag,attrs,parent,anim){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||room).appendChild(e);if(anim){e._a=anim;ANIM.push(e)}return e}
- function grp(anim,parent){return el('g',{},parent,anim)}
- function poly(p,fill,parent,anim,extra){var a={points:pts(p),fill:fill};if(extra)for(var k in extra)a[k]=extra[k];return el('polygon',a,parent,anim)}
- function box(x,y,z,dx,dy,dz,c,parent,anim){var g=grp(anim,parent);
-  poly([[x,y,z+dz],[x+dx,y,z+dz],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]],c[0],g);
-  poly([[x+dx,y,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x+dx,y,z+dz]],c[1],g);
-  poly([[x,y+dy,z],[x+dx,y+dy,z],[x+dx,y+dy,z+dz],[x,y+dy,z+dz]],c[2],g);return g}
- function A(a,b,type,o){var r={a:a,b:b,t:type||'fade'};if(o)for(var k in o)r[k]=o[k];return r}
-
- /* timeline (p from 0 to 1) */
+ /* ---------- photo stages ---------- */
  var ST=[
-  {p:0,   en:['Day 1','Bare concrete'],es:['Día 1','Concreto sin terminar'],day:1},
-  {p:.08, en:['Week 1','Framing'],es:['Semana 1','Estructura'],day:3},
-  {p:.24, en:['Week 2','Electrical and plumbing'],es:['Semana 2','Electricidad y plomería'],day:10},
-  {p:.38, en:['Week 3','Insulation and drywall'],es:['Semana 3','Aislante y drywall'],day:16},
-  {p:.55, en:['Week 5','Paint and floors'],es:['Semana 5','Pintura y pisos'],day:25},
-  {p:.72, en:['Week 6','Trim, lights, done'],es:['Semana 6','Acabados y luces'],day:31},
-  {p:.92, en:['Day 38','Finished'],es:['Día 38','Terminado'],day:38}
+  {p:0,   en:['Day 1','Bare concrete'],es:['Día 1','Concreto sin terminar']},
+  {p:.08, en:['Week 1','Framing'],es:['Semana 1','Estructura']},
+  {p:.24, en:['Week 2','Electrical and plumbing'],es:['Semana 2','Electricidad y plomería']},
+  {p:.38, en:['Week 3','Insulation and drywall'],es:['Semana 3','Aislante y drywall']},
+  {p:.55, en:['Week 5','Paint and floors'],es:['Semana 5','Pintura y pisos']},
+  {p:.72, en:['Week 6','Trim, lights, done'],es:['Semana 6','Acabados y luces']},
+  {p:.92, en:['Day 38','Finished'],es:['Día 38','Terminado']}
  ];
-
- /* slab */
- box(0,0,-.45,10,8,.45,['#B7B3AB','#8C8880','#7E7A73']);
- poly([[0,0,0],[10,0,0],[10,8,0],[0,8,0]],'#ABA79F');
- el('path',{d:'M'+P(2,5,0)+' L'+P(3.4,4.1,0)+' L'+P(3.9,4.6,0)+' L'+P(5.6,3.2,0),stroke:'#8E8A83','stroke-width':1.2,fill:'none'});
- el('path',{d:'M'+P(7,6,0)+' L'+P(8.3,7.2,0)+' L'+P(8.1,7.9,0),stroke:'#8E8A83','stroke-width':1.2,fill:'none'});
- // floor planks
- var floorG=grp();
- for(var i=0;i<16;i++){var y0=i*.5;poly([[0,y0,0.005],[10,y0,0.005],[10,y0+.5,0.005],[0,y0+.5,0.005]],i%2?'#B98A5E':'#C49467',floorG,A(.58+i*.008,.62+i*.008,'fade'),{stroke:'#A87A50','stroke-width':.6});
-  for(var j=0;j<4;j++){var xx=((i*3.7+j*2.6)%10);el('path',{d:'M'+P(xx,y0,0.006)+' L'+P(xx,y0+.5,0.006),stroke:'#A07048','stroke-width':.7},floorG,A(.58+i*.008,.62+i*.008,'fade'))}}
-
- /* back walls as thick boxes */
- box(0,-.35,0,10,.35,H,['#C9C5BD','#A9A59D','url(#blk)']);   // wall A (y=0), inner face is +y
- box(-.35,-.35,0,.35,8.35,H,['#C9C5BD','url(#blk)','#9B978F']); // wall B (x=0), inner face is +x
- // window on wall A
- poly([[5.3,0,2.85],[6.5,0,2.85],[6.5,0,3.7],[5.3,0,3.7]],'#9CC3D8',null,null,{stroke:'#6f6b66','stroke-width':1.5});
- // water heater + furnace (stay, get enclosed visually)
- 
- /* insulation layer */
- var insG=grp(A(.39,.44,'fade',{out:[.5,.54]}));
- poly([[0,0.02,0.2],[10,0.02,0.2],[10,0.02,H-.1],[0,0.02,H-.1]],'url(#ins)',insG);
- poly([[0.02,0,0.2],[0.02,8,0.2],[0.02,8,H-.1],[0.02,0,H-.1]],'url(#ins)',insG);
-
- /* studs on wall A and wall B */
- var wood=['#E2B878','#C99A58','#D4A867'];
- for(var k=0;k<13;k++){var x=.2+k*.8;if(x>9.95)break;box(x,.04,0,.12,.25,H-.05,wood,null,A(.09+k*.008,.12+k*.008,'grow',{out:[.54,.56]}))}
- for(var k=0;k<10;k++){var y=.2+k*.8;if(y>7.95)break;box(.04,y,0,.25,.12,H-.05,wood,null,A(.13+k*.008,.16+k*.008,'grow',{out:[.54,.56]}))}
- box(.04,.04,H-.18,9.9,.25,.14,wood,null,A(.18,.21,'fade',{out:[.54,.56]}));
- box(.04,.04,H-.18,.25,7.9,.14,wood,null,A(.19,.22,'fade',{out:[.54,.56]}));
-
- /* wires and pipes */
- var wG=grp();
- function wire(d,c,a,b,w){el('path',{d:d,stroke:c,'stroke-width':w||2.2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},wG,A(a,b,'draw'))}
- wire('M'+P(0.5,0.32,H-.3)+' L'+P(0.5,0.32,1.2)+' L'+P(9.6,0.32,1.2),'#F2C94C',.25,.31);
- wire('M'+P(0.32,7.6,H-.3)+' L'+P(0.32,7.6,1.2)+' L'+P(0.32,0.5,1.2),'#F2C94C',.27,.33);
- wire('M'+P(4,0.32,H-.3)+' L'+P(4,0.32,2.1),'#F27E3C',.29,.33);
- wire('M'+P(0.32,1.2,0.1)+' L'+P(0.32,1.2,1.0)+' L'+P(0.32,3.2,1.0),'#3E8ED0',.3,.35,3);
- wire('M'+P(0.32,1.4,0.1)+' L'+P(0.32,1.4,.8)+' L'+P(0.32,3.0,.8),'#D9534F',.31,.36,3);
- [[1.6,.32],[3.2,.32],[6,.32],[8.2,.32]].forEach(function(o,i){box(o[0],o[1],1.1,.2,.06,.28,['#3a6fb0','#2d5a91','#3a6fb0'],null,A(.31+i*.01,.33+i*.01,'pop'))});
- [[.32,2.5],[.32,5.2]].forEach(function(o,i){box(o[0],o[1],1.1,.06,.2,.28,['#3a6fb0','#2d5a91','#3a6fb0'],null,A(.33+i*.01,.35+i*.01,'pop'))});
-
- /* drywall panels */
- var dwA=['#E9E6E0','#E3E0D9'];
- for(var k=0;k<5;k++)poly([[k*2,.3,0],[k*2+2,.3,0],[k*2+2,.3,H-.02],[k*2,.3,H-.02]],dwA[k%2],null,A(.44+k*.014,.47+k*.014,'fade'),{stroke:'#d8d4cc','stroke-width':.8});
- for(var k=0;k<4;k++)poly([[.3,k*2,0],[.3,k*2+2,0],[.3,k*2+2,H-.02],[.3,k*2,H-.02]],dwA[(k+1)%2],null,A(.47+k*.014,.5+k*.014,'fade'),{stroke:'#d8d4cc','stroke-width':.8});
- // paint
- poly([[0,.31,0],[10,.31,0],[10,.31,H-.02],[0,.31,H-.02]],'#D9CFC2',null,A(.56,.62,'fade'));
- poly([[.31,0,0],[.31,8,0],[.31,8,H-.02],[.31,0,H-.02]],'#CFC4B6',null,A(.57,.63,'fade'));
- poly([[2.2,.32,0],[5.8,.32,0],[5.8,.32,H-.02],[2.2,.32,H-.02]],'#33414A',null,A(.6,.66,'fade')); // accent TV wall
- // window trim
- poly([[5.25,.33,2.8],[6.55,.33,2.8],[6.55,.33,3.75],[5.25,.33,3.75]],'#F4F1EA',null,A(.72,.75,'fade'));
- poly([[5.35,.34,2.9],[6.45,.34,2.9],[6.45,.34,3.65],[5.35,.34,3.65]],'#A9D3EA',null,A(.72,.75,'fade'));
- // baseboards
- poly([[0,.33,0],[10,.33,0],[10,.33,.18],[0,.33,.18]],'#F4F1EA',null,A(.73,.76,'fade'));
- poly([[.33,0,0],[.33,8,0],[.33,8,.18],[.33,0,.18]],'#ECE8E0',null,A(.73,.76,'fade'));
-
- /* tools during construction */
- var tools=grp(A(.08,.12,'fade',{out:[.7,.74]}));
- box(6.2,5.6,0,2.4,.7,.25,wood,tools);box(6.3,5.65,.25,2.2,.6,.22,['#E8C185','#CFA05E','#DCAF6E'],tools);
- box(2.4,6.6,0,.5,.12,.9,['#D07A2E','#A85E1E','#B86A26'],tools);box(3.9,6.6,0,.5,.12,.9,['#D07A2E','#A85E1E','#B86A26'],tools);box(2.3,6.58,.9,2.2,.16,.12,['#E2B878','#C99A58','#D4A867'],tools);
- var bucket=grp(A(.4,.44,'fade',{out:[.7,.74]}));box(4.6,4.3,0,.45,.45,.55,['#F2F0EA','#D8D5CE','#E4E1DA'],bucket);box(5.3,4.4,0,1.6,1.1,.12,['#EDEAE3','#CFCBC3','#DCD8D0'],bucket);box(5.3,4.4,.12,1.6,1.1,.12,['#EDEAE3','#CFCBC3','#DCD8D0'],bucket);
- // work light (cool) overlay rect drawn later
-
- /* wet bar on wall B */
- var bar=grp(A(.74,.79,'drop'));
- box(.32,.9,0,.75,2.6,1.0,['#2E3A40','#24302F','#2A363C'],bar);
- box(.32,.9,1.0,.8,2.6,.08,['#E9E3D8','#CFC8BB','#DCD5C9'],bar);
- box(.32,1.1,2.2,.35,2.2,.08,['#B98A5E','#9C7048','#A97C53'],bar);
- [[1.5,1.4],[1.5,2.4]].forEach(function(o){var s=grp(A(.8,.84,'drop'));box(o[0],o[1],0,.08,.08,.75,['#222','#111','#1a1a1a'],s);box(o[0]-.12,o[1]-.12,.75,.32,.32,.08,['#B8693A','#8E4C24','#A35A2E'],s)});
- // TV + console
- var tv=grp(A(.76,.8,'drop'));box(2.6,.33,0,3.0,.42,.45,['#3a2f27','#2b221c','#33291f'],tv);
- var tvs=poly([[2.85,.33,1.45],[5.35,.33,1.45],[5.35,.33,2.85],[2.85,.33,2.85]],'#0f1214',null,A(.76,.8,'fade'),{stroke:'#000','stroke-width':2});
- var tvOn=poly([[2.92,.34,1.52],[5.28,.34,1.52],[5.28,.34,2.78],[2.92,.34,2.78]],'url(#tvg)',null,A(.86,.9,'fade'));
-
- /* rug, table */
- poly([[2.4,2.4,.01],[6.4,2.4,.01],[6.4,5.4,.01],[2.4,5.4,.01]],'#E4DCCD',null,A(.78,.82,'fade'),{stroke:'#cfc5b3','stroke-width':1});
- box(3.6,3.4,0,1.6,.9,.42,['#B98A5E','#9C7048','#A97C53'],null,A(.8,.84,'drop'));
-
- /* bedroom partitions (cut at 2.6) */
- var PH=2.6;
- function part(c,anim){var g=grp(anim);box(6.8,.3,0,.22,3.6,PH,c,g);return g}
- part(wood,A(.15,.21,'grow'));
- part(['#F0EEE9','#DCD9D2','#E4E1DA'],A(.48,.53,'fade'));
- part(['#F3F0EA','#D4CABD','#DED5C9'],A(.6,.66,'fade'));
- // bed in bedroom
- var bed=grp(A(.82,.86,'drop'));box(7.6,.5,0,2.0,2.4,.45,['#F3F0EA','#D9D3C9','#E6E1D8'],bed);box(7.6,.5,.45,2.0,.5,.4,['#5E6E63','#4B594F','#55645A'],bed);box(7.8,1.1,.45,1.6,1.6,.12,['#7D8B74','#66735E','#728069'],bed);
- // door
- 
- /* stairs along wall B */
- var stairW=grp(),stairF=grp(A(.62,.68,'fade'));
- for(var k=9;k>=0;k--){var y0=8-.4*(k+1);box(.3,y0,0,1.45,.4,.4*(k+1),wood,stairW);box(.3,y0,0,1.45,.4,.4*(k+1),['#C49467','#E3DDD2','#F4F1EB'],stairF)}
- box(1.75,4,.9,.07,4,.07,['#1C1C1E','#111','#1a1a1a'],null,A(.74,.78,'fade'));
-
- /* support post */
- var post=grp();box(4.95,3.0,0,.14,.14,H,['#4a4a4a','#333','#3d3d3d'],post);
- box(4.85,2.9,0,.34,.34,H,['#EFECE6','#D8D4CC','#E3E0D9'],null,A(.5,.54,'fade'));
-
- /* sofa, plant */
- var sofa=grp(A(.84,.88,'drop'));box(2.5,5.6,0,3.8,1.0,.5,['#6B7B83','#55646B','#5F6E76'],sofa);box(2.5,6.3,.5,3.8,.32,.55,['#6B7B83','#55646B','#5F6E76'],sofa);box(2.5,5.6,.5,.3,.9,.3,['#6B7B83','#55646B','#5F6E76'],sofa);box(6.0,5.6,.5,.3,.9,.3,['#6B7B83','#55646B','#5F6E76'],sofa);
- box(3.0,5.75,.5,.7,.5,.4,['#E9B48C','#C98F64','#D9A178'],null,A(.88,.9,'drop'));
- var plant=grp(A(.86,.9,'drop'));box(9.1,6.9,0,.45,.45,.5,['#EDE8E0','#CFC8BB','#DCD5C9'],plant);
- el('circle',{cx:P(9.32,7.12,1.15).split(',')[0],cy:P(9.32,7.12,1.15).split(',')[1],r:17,fill:'#5E8A55'},plant);el('circle',{cx:+P(9.32,7.12,1.15).split(',')[0]-9,cy:+P(9.32,7.12,1.15).split(',')[1]+8,r:12,fill:'#4E7A46'},plant);
-
- /* light: cool work light, then warm pools */
- var work=grp(A(0,0,'none'));work.setAttribute('pointer-events','none');poly([[0,0,0],[10,0,0],[10,8,0],[0,8,0]],'#203040',work);poly([[0,0,0],[10,0,0],[10,0,H],[0,0,H]],'#203040',work);poly([[0,0,0],[0,8,0],[0,8,H],[0,0,H]],'#203040',work);
- var pools=grp(A(.9,.95,'fade'));
- [[3.2,2.6],[6,4.4],[2,6],[8.4,1.8],[1,2.2]].forEach(function(o){var c=P(o[0],o[1],0).split(',');el('ellipse',{cx:c[0],cy:c[1],rx:70,ry:38,fill:'url(#pool)'},pools)});
- // recessed light dots on wall tops (sconces)
- [[1.2,.34,3.4],[8.0,.34,3.3]].forEach(function(o){var c=P(o[0],o[1],o[2]).split(',');el('circle',{cx:c[0],cy:c[1],r:4,fill:'#FFE3B0'},null,A(.9,.93,'fade'))});
+ var PIMG=[].slice.call(document.querySelectorAll('#photos img')),wipe=document.getElementById('wipe'),shot=document.getElementById('shotimg');
+ var CUT=[.08,.24,.38,.55,.72],W=.07,lastShot=-1;
+ function photos(p){var cur=0,wk=-1;
+  for(var i=0;i<CUT.length;i++){var k=clamp((p-(CUT[i]-.03))/W);var img=PIMG[i+1];
+   img.style.clipPath=k>=1?'none':'inset(0 '+((1-k)*100).toFixed(2)+'% 0 0)';
+   if(k>0)cur=i+1;if(k>0&&k<1)wk=k}
+  wipe.style.opacity=wk<0?0:1;if(wk>=0)wipe.style.left='calc('+(wk*100).toFixed(2)+'% - 1px)';
+  var z=1.06-.06*clamp((p-.72)/.28);PIMG[5].style.transform='scale('+z.toFixed(4)+')';
+  var si=p<CUT[0]?0:cur;if(si!==lastShot){lastShot=si;shot.style.opacity=0;setTimeout(function(){shot.src='img/s'+(lastShot+1)+'-s.webp';shot.style.opacity=1},180)}}
 
  /* ---------- phone UI ---------- */
  var PL=[[.08,'Framing','Estructura'],[.24,'Electrical and plumbing','Electricidad y plomería'],[.36,'City inspection','Inspección de la ciudad'],[.38,'Insulation and drywall','Aislante y drywall'],[.55,'Paint and floors','Pintura y pisos'],[.72,'Trim and lights','Acabados y luces'],[.92,'Final walkthrough','Entrega final']];
@@ -528,15 +415,7 @@ tr.pulse td{animation:rowp 1.6s ease}
  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
  function progress(){var r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;return clamp(-r.top/(h||1))}
  function render(force){var p=progress();if(!force&&Math.abs(p-P0)<.0005)return;P0=p;
-  for(var i=0;i<ANIM.length;i++){var e=ANIM[i],a=e._a,k=ease(clamp((p-a.a)/((a.b-a.a)||.0001)));
-   if(a.out){k=k*(1-ease(clamp((p-a.out[0])/(a.out[1]-a.out[0]))))}
-   if(a.t==='fade'){e.style.opacity=k}
-   else if(a.t==='grow'){e.style.opacity=k>0?1:0;e.style.transformBox='fill-box';e.style.transformOrigin='50% 100%';e.style.transform='scaleY('+Math.max(k,.001)+')'}
-   else if(a.t==='drop'){e.style.opacity=k;e.style.transform='translateY('+((1-k)*-40)+'px)'}
-   else if(a.t==='pop'){e.style.opacity=k;e.style.transformBox='fill-box';e.style.transformOrigin='50% 50%';e.style.transform='scale('+(0.4+0.6*k)+')'}
-   else if(a.t==='draw'){e.setAttribute('stroke-dashoffset',1-k);e.style.opacity=k>0?(1-clamp((p-.44)/.06)):0}
-  }
-  work.setAttribute('opacity',(0.2*(1-clamp((p-.86)/.06))).toFixed(3));
+  photos(p);
   rail.style.width=(p*100)+'%';
   var si=0;for(var i=0;i<ST.length;i++)if(p>=ST[i].p)si=i;
   if(si!==lastStage||force){lastStage=si;var s=ST[si][LANG];whenE.textContent=s[0];whatE.textContent=s[1];
