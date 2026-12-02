@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claret: sales CRM dashboard (demo) | Obra Digital</title>
+<meta name="description" content="Live demo of a lead and sales CRM for a Utah remodeling company, built by Obra Digital. Sample data.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://obradigitalutah.com/dashboards/claret/">
+<style>
+@font-face{font-family:Fraunces;src:url(../fonts/Fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(../fonts/Manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+html[lang=en] [lang=es]:not(html),html[lang=es] [lang=en]:not(html){display:none!important}
+:root{--paper:#FBF6F4;--claret:#6E1B2E;--wine:#9E3149;--blush:#F3E2E5;--ink:#2B1419;--mute:#8B6E74;--line:rgba(110,27,46,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 100% 0,#F6E3E7 0,transparent 60%),radial-gradient(700px 500px at 0 100%,#F8ECE6 0,transparent 60%),var(--paper);color:var(--ink);font:500 15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;font-variant-numeric:tabular-nums lining-nums}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#7A2236,#3A0D18 75%);transition:opacity .6s,visibility .6s}#intro.out{opacity:0;visibility:hidden}
+#intro .lg{text-align:center;color:#F6DCE2;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}#intro .lg div{font:400 italic 54px/1 Fraunces}#intro p{margin:8px 0 0;font-weight:600;opacity:.75}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.92);filter:blur(6px)}}
+.top{display:flex;align-items:center;gap:26px;padding:18px clamp(16px,3vw,40px);border-bottom:1px solid var(--line);background:rgba(251,246,244,.7);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font:500 italic 26px/1 Fraunces;color:var(--claret)}.top nav{display:flex;gap:4px;flex:1}
+.top nav a{padding:9px 14px;border-radius:10px;color:var(--mute);font-weight:700;text-decoration:none}.top nav a[aria-current]{background:var(--claret);color:#fff}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--blush);color:var(--claret)}
+button:focus-visible,a:focus-visible,.lead:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+main{padding:30px clamp(16px,3vw,40px) 48px;max-width:1280px;margin:0 auto}
+.intro{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;align-items:stretch}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 20px 50px -34px rgba(110,27,46,.45);backdrop-filter:blur(10px)}
+.hero{background:linear-gradient(150deg,#7A2236,#4C1020);color:#F9E9EC;border:0;box-shadow:0 30px 60px -30px rgba(110,27,46,.7)}
+.hero h1{font:400 clamp(28px,3vw,38px)/1.1 Fraunces;margin:0 0 6px;letter-spacing:-.01em}.hero p{margin:0;opacity:.8}
+.hero .big{font:600 56px/1 Fraunces;margin-top:16px}
+.stat small{display:block;color:var(--mute);font-weight:700}.stat .n{font:600 40px/1.1 Fraunces;margin-top:8px;color:var(--claret)}.stat .d{font-size:13px;font-weight:700;color:#2F7D57}.stat .d.dn{color:var(--wine)}
+.spark{display:block;width:100%;height:56px;margin-top:14px}.spark path{fill:none;stroke:var(--wine);stroke-width:2.5}.spark .a{fill:url(#sg);stroke:none}
+.stat{transition:transform .25s,box-shadow .25s}.stat:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(110,27,46,.55)}
+h2{font:600 22px Fraunces;margin:0;color:var(--ink)}.hd{display:flex;justify-content:space-between;align-items:baseline;margin:34px 0 14px}.hd>span{color:var(--mute);font-weight:600;font-size:14px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col{background:rgba(243,226,229,.45);border:1px solid var(--line);border-radius:20px;padding:14px;min-height:260px}
+.col h3{display:flex;justify-content:space-between;font:700 14px Manrope;margin:2px 4px 12px;color:var(--claret)}.col h3 b{font:600 15px Fraunces;color:var(--mute)}
+.lead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.lead:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(110,27,46,.5)}.lead b{display:block}.lead span{font-size:13px;color:var(--mute)}.lead em{float:right;font:600 normal 15px Fraunces;color:var(--claret)}
+.src{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blush);color:var(--claret)}
+.lead.sel{box-shadow:0 0 0 2px var(--wine)}
+.row{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:16px;margin-top:16px}
+.donut{display:flex;gap:20px;align-items:center}.donut svg{width:150px;height:150px;flex:none}.donut .ring{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.donut .lbl b{font:600 34px Fraunces;color:var(--claret);display:block}
+.sb{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:12px 0;font-weight:700;font-size:14px}.sb .t{height:12px;border-radius:12px;background:var(--blush);overflow:hidden}.sb .t i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--wine),var(--claret));transition:width .7s cubic-bezier(.2,.8,.2,1)}.sb span:last-child{text-align:right;color:var(--mute)}
+.fu{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.fu:first-of-type{border-top:0}.fu i{width:40px;height:40px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:600 normal 15px Fraunces;color:var(--claret);flex:none}.fu b{display:block}.fu span{font-size:13px;color:var(--mute)}.fu a{margin-left:auto;font-weight:800;font-size:13px;color:var(--wine);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:10px}
+.foot{margin-top:28px;color:var(--mute);font-size:13px}.foot a{color:var(--wine)}
+@media (max-width:1000px){.intro{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.pipe{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+@media (max-width:560px){.pipe{grid-template-columns:1fr}.top nav{order:3;width:100%;overflow:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="intro" aria-hidden="true"><div class="lg"><div>Bonneville</div><p>Remodel CRM</p></div></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E3149" stop-opacity=".18"/><stop offset="1" stop-color="#9E3149" stop-opacity="0"/></linearGradient></defs></svg>
+<div class="top"><div class="logo">Bonneville</div>
+ <nav aria-label="Main"><a href="#" aria-current="page"><span lang="en">Pipeline</span><span lang="es">Embudo</span></a><a href="#"><span lang="en">Clients</span><span lang="es">Clientes</span></a><a href="#"><span lang="en">Quotes</span><span lang="es">Cotizaciones</span></a><a href="#"><span lang="en">Reports</span><span lang="es">Reportes</span></a></nav>
+ <div class="seg" role="tablist" aria-label="Period"><button role="tab" data-p="m" aria-selected="true"><span lang="en">Month</span><span lang="es">Mes</span></button><button role="tab" data-p="q" aria-selected="false"><span lang="en">Quarter</span><span lang="es">Trimestre</span></button><button role="tab" data-p="y" aria-selected="false"><span lang="en">Year</span><span lang="es">Año</span></button></div>
+ <div class="seg" aria-label="Language"><button data-setlang="en">EN</button><button data-setlang="es">ES</button></div></div>
+<main>
+ <section class="intro">
+  <div class="card hero"><h1><span lang="en">Signed work this month</span><span lang="es">Trabajo firmado este mes</span></h1><p><span lang="en">Kitchens, basements and baths across Utah County.</span><span lang="es">Cocinas, sótanos y baños en Utah County.</span></p><div class="big" id="k0">$0</div></div>
+  <div class="card stat"><small><span lang="en">New leads</span><span lang="es">Clientes nuevos</span></small><div class="n" id="k1">0</div><span class="d" id="d1"></span><svg class="spark" viewBox="0 0 140 50" preserveAspectRatio="none"><path class="a" d="M0,40 L20,34 L40,36 L60,26 L80,28 L100,18 L120,20 L140,10 L140,50 L0,50Z"/><path d="M0,40 L20,34 L40,36 L60,26 L80,28 L100,18 L120,20 L140,10"/></svg></div>
+  <div class="card stat"><small><span lang="en">Quotes sent</span><span lang="es">Cotizaciones enviadas</span></small><div class="n" id="k2">0</div><span class="d" id="d2"></span><svg class="spark" viewBox="0 0 140 50" preserveAspectRatio="none"><path class="a" d="M0,38 L20,36 L40,30 L60,32 L80,22 L100,24 L120,16 L140,14 L140,50 L0,50Z"/><path d="M0,38 L20,36 L40,30 L60,32 L80,22 L100,24 L120,16 L140,14"/></svg></div>
+  <div class="card stat"><small><span lang="en">Avg. reply time</span><span lang="es">Tiempo de respuesta</span></small><div class="n" id="k3">0</div><span class="d" id="d3"></span><svg class="spark" viewBox="0 0 140 50" preserveAspectRatio="none"><path class="a" d="M0,12 L20,16 L40,14 L60,22 L80,24 L100,30 L120,32 L140,38 L140,50 L0,50Z"/><path d="M0,12 L20,16 L40,14 L60,22 L80,24 L100,30 L120,32 L140,38"/></svg></div>
+ </section>
+ <div class="hd"><h2><span lang="en">Pipeline</span><span lang="es">Embudo de ventas</span></h2><span lang="en">Tap a lead to follow up</span><span lang="es">Toca un cliente para darle seguimiento</span></div>
+ <section class="pipe" id="pipe"></section>
+ <div class="row">
+  <section class="card"><h2><span lang="en">Win rate</span><span lang="es">Tasa de cierre</span></h2><div class="donut" style="margin-top:12px"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#F3E2E5" stroke-width="14"/><circle class="ring" id="ring" cx="60" cy="60" r="48" fill="none" stroke="#9E3149" stroke-width="14" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><div class="lbl"><b id="wr">0%</b><span lang="en">of quotes signed</span><span lang="es">de cotizaciones firmadas</span></div></div></section>
+  <section class="card"><h2><span lang="en">Where leads come from</span><span lang="es">De dónde llegan los clientes</span></h2><div id="srcs" style="margin-top:8px"></div></section>
+  <section class="card"><h2><span lang="en">Follow up today</span><span lang="es">Seguimiento hoy</span></h2><div id="fus" style="margin-top:6px"></div></section>
+ </div>
+ <p class="foot"><span lang="en">Demo with sample data, built by</span><span lang="es">Demo con datos de ejemplo, hecho por</span> <a href="/">Obra Digital</a>. <a href="/#dashboards"><span lang="en">See the other styles</span><span lang="es">Ver los otros estilos</span></a></p>
+</main>
+<script src="../kit.js"></script>
+<script>
+var D={m:{k:[184500,46,21,2.1],d:['+12','+5','40 min faster'],wr:38,src:[['Website',19],['Google',12],['Referral',9],['Facebook',6]]},
+ q:{k:[512300,131,64,2.6],d:['+30','+14','25 min faster'],wr:35,src:[['Website',52],['Google',38],['Referral',27],['Facebook',14]]},
+ y:{k:[1874000,498,236,3.0],d:['+96','+51','1 h faster'],wr:33,src:[['Website',190],['Google',150],['Referral',101],['Facebook',57]]}};
+var STAGES=[['New','Nuevos',[['Maria G.','Basement','Draper',48000,'Website'],['Tyler R.','Kitchen','Lehi',36800,'Google'],['Jenny P.','Bath','Orem',14200,'Referral']]],
+ ['Visit set','Visita agendada',[['Carlos M.','Basement','Saratoga Springs',52000,'Website'],['Amy L.','Deck','Herriman',22500,'Facebook']]],
+ ['Quote sent','Cotización enviada',[['Brent K.','Kitchen','American Fork',41000,'Google'],['Lucía V.','Basement','Eagle Mountain',39500,'Website']]],
+ ['Signed','Firmado',[['Hannah S.','Bath remodel','Provo',18900,'Referral'],['José R.','Kitchen','Pleasant Grove',33400,'Website']]]];
+var cur='m';
+function pipe(){var h='';STAGES.forEach(function(s){var sum=s[2].reduce(function(a,l){return a+l[3]},0);h+='<div class="col"><h3>'+KIT.tx(s[0],s[1])+' <b>'+KIT.money(sum)+'</b></h3>'+s[2].map(function(l){return '<div class="lead" tabindex="0"><em>'+KIT.money(l[3])+'</em><b>'+l[0]+'</b><span>'+l[1]+', '+l[2]+'</span><br><span class="src">'+l[4]+'</span></div>'}).join('')+'</div>'});
+ var p=document.getElementById('pipe');p.innerHTML=h;p.querySelectorAll('.lead').forEach(function(e){function s(){p.querySelectorAll('.lead').forEach(function(x){x.classList.remove('sel')});e.classList.add('sel')}e.addEventListener('click',s);e.addEventListener('keydown',function(ev){if(ev.key==='Enter')s()})})}
+function render(){var p=D[cur];KIT.count(document.getElementById('k0'),p.k[0],function(v){return KIT.money(v)});KIT.count(document.getElementById('k1'),p.k[1],function(v){return Math.round(v)});KIT.count(document.getElementById('k2'),p.k[2],function(v){return Math.round(v)});KIT.count(document.getElementById('k3'),p.k[3],function(v){return v.toFixed(1)+' h'});
+ document.getElementById('d1').textContent='↑ '+p.d[0];document.getElementById('d2').textContent='↑ '+p.d[1];document.getElementById('d3').textContent=KIT.tx(p.d[2],p.d[2].replace('faster','más rápido').replace('min','min'));
+ KIT.count(document.getElementById('wr'),p.wr,function(v){return Math.round(v)+'%'});document.getElementById('ring').style.strokeDashoffset=301.6*(1-p.wr/100);
+ var mx=p.src[0][1];document.getElementById('srcs').innerHTML=p.src.map(function(s){return '<div class="sb"><span>'+(s[0]=='Referral'?KIT.tx('Referral','Referido'):s[0]=='Website'?KIT.tx('Website','Sitio web'):s[0])+'</span><span class="t"><i style="width:0" data-w="'+(s[1]/mx*100)+'"></i></span><span>'+s[1]+'</span></div>'}).join('');
+ requestAnimationFrame(function(){document.querySelectorAll('#srcs i').forEach(function(i){i.style.width=i.dataset.w+'%'})});
+ var F=[['MG','Maria G.',KIT.tx('Asked for a quote yesterday','Pidió cotización ayer')],['BK','Brent K.',KIT.tx('Quote opened 3 times','Abrió la cotización 3 veces')],['AL','Amy L.',KIT.tx('Visit tomorrow 10:00','Visita mañana 10:00')]];
+ document.getElementById('fus').innerHTML=F.map(function(f){return '<div class="fu"><i>'+f[0]+'</i><div><b>'+f[1]+'</b><span>'+f[2]+'</span></div><a href="#">'+KIT.tx('Call','Llamar')+'</a></div>'}).join('');pipe()}
+KIT.onlang=render;KIT.tabs('[role=tab]',function(p){cur=p;render()});setTimeout(render,KIT.rm?0:1400);
+</script></body></html>

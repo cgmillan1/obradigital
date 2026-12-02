@@ -308,6 +308,13 @@ footer img{height:22px;width:auto}
 @media(max-width:700px){.stickycta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35)}body{padding-bottom:80px}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+.dgal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.dtile{display:block;text-decoration:none;color:inherit}
+.dtile .pv{position:relative;aspect-ratio:16/10.5;border-radius:18px;overflow:hidden;border:1px solid #2c2c30;box-shadow:0 30px 60px -34px rgba(0,0,0,.8);transition:transform .3s,box-shadow .3s;background:#16161a}
+.dtile .pv iframe{position:absolute;left:0;top:0;width:1440px;height:945px;border:0;transform-origin:0 0;pointer-events:none}
+.dtile:hover .pv,.dtile:focus-visible .pv{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+.dtile h3{color:#fff;font:800 22px Archivo,sans-serif;margin:18px 0 4px}.dtile p{color:#B5B0AA;margin:0}.dtile .go{display:inline-block;margin-top:10px;color:#F26B1D;font-weight:600}
+@media (max-width:900px){.dgal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -497,6 +504,20 @@ footer img{height:22px;width:auto}
       <div><b><span lang="en">No monthly software stack</span><span lang="es">Sin pagar varias apps al mes</span></b><p><span lang="en">Leads, jobs, photos, signatures and payments together, connected to your website.</span><span lang="es">Clientes, obras, fotos, firmas y pagos juntos, conectados a tu sitio.</span></p></div>
     </div>
     <p class="dnote" style="color:#8d8882"><span lang="en">Example data. Already running in production for Grupo Sonec and Caccer Motorsports.</span><span lang="es">Datos de ejemplo. Ya funciona en uso real para Grupo Sonec y Caccer Motorsports.</span></p>
+  </div>
+</section>
+
+
+<section class="band dark" id="dashboards" style="border-top:1px solid #2c2c30">
+  <div class="wrap">
+    <p class="label"><i></i><span lang="en">Dashboards</span><span lang="es">Paneles</span></p>
+    <h2 style="color:#fff"><span lang="en">Your numbers, in your colors.</span><span lang="es">Tus números, con tus colores.</span></h2>
+    <p class="lead"><span lang="en">Every business tracks something different. A landscaper watches crews and routes, a remodeler watches leads, a roofer watches profit per job. I design the dashboard around what you need to see each morning. Open one and click around: these are live demos.</span><span lang="es">Cada negocio mide algo distinto. Un jardinero sigue cuadrillas y rutas, un remodelador sigue clientes, un roofer sigue la ganancia por trabajo. Diseño el panel alrededor de lo que necesitas ver cada mañana. Abre uno y haz clic: son demos en vivo.</span></p>
+    <div class="dgal">
+      <a class="dtile" href="dashboards/grove/"><div class="pv"><iframe src="dashboards/grove/" title="Grove dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Grove</h3><p><span lang="en">Crew operations for a landscaping company: jobs, hours per crew and today's route.</span><span lang="es">Operación de cuadrillas para jardinería: trabajos, horas por cuadrilla y la ruta de hoy.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
+      <a class="dtile" href="dashboards/claret/"><div class="pv"><iframe src="dashboards/claret/" title="Claret dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Claret</h3><p><span lang="en">Sales for a remodeler: leads by stage, win rate and who to call today.</span><span lang="es">Ventas para un remodelador: clientes por etapa, tasa de cierre y a quién llamar hoy.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
+      <a class="dtile" href="dashboards/ledger/"><div class="pv"><iframe src="dashboards/ledger/" title="Ledger dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Ledger</h3><p><span lang="en">Money for a roofer: revenue against expenses, profit per job and taxes set aside.</span><span lang="es">Dinero para un roofer: ingresos contra gastos, ganancia por trabajo y apartado para impuestos.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
+    </div>
   </div>
 </section>
 
@@ -696,5 +717,6 @@ footer img{height:22px;width:auto}
 })();
 </script>
 <script src="assets/obra-track.js" data-demo="home" data-name="Obra Digital site" data-page="wrapper" defer></script>
+<script>(function(){function fit(){document.querySelectorAll('.dtile .pv').forEach(function(p){var f=p.querySelector('iframe');f.style.transform='scale('+(p.clientWidth/1440)+')'})}addEventListener('resize',fit);fit();})();</script>
 </body>
 </html>
