@@ -44,6 +44,19 @@ ol span{color:var(--muted);font-size:15px}
 .alt a{color:var(--orx);font-weight:600}
 .foot{text-align:center;color:#8A8580;font-size:13px;padding:10px 16px 34px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.cal iframe{height:900px}}
+.qf{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px)}
+.qf h2{font:900 26px/1.1 Archivo,sans-serif;margin:0 0 4px}.qf>p{color:var(--muted);margin:0 0 18px}
+.qf .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qf label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}.qf label small{color:var(--muted);font-weight:500}
+.qf input,.qf select{display:block;width:100%;margin-top:6px;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ch)}
+.qf input:focus,.qf select:focus{outline:2px solid var(--or);outline-offset:1px;border-color:transparent}
+.qf fieldset{border:0;padding:0;margin:0 0 14px}.qf legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.qf .ch{display:flex;flex-wrap:wrap;gap:8px}.qf .ch label{margin:0}.qf .ch input{position:absolute;opacity:0;width:1px;height:1px}
+.qf .ch span{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;font-weight:600;cursor:pointer;background:#fff}
+.qf .ch input:checked+span{background:var(--ch);color:#fff;border-color:var(--ch)}.qf .ch input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.qf .send{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.qf button{font:700 16px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:14px 20px;cursor:pointer}
+.qf .wa{background:#1F8A4C;color:#fff}.qf .tx{background:var(--ch);color:#fff}.qf .err{color:#B3261E;font-weight:600;min-height:1.4em;margin:8px 0 0}
+@media(max-width:600px){.qf .g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -59,15 +72,37 @@ ol span{color:var(--muted);font-size:15px}
    <li><div><b>Answer 4 quick questions</b><span>So I come prepared and don't waste your time.</span></div></li>
    <li><div><b>I call you</b><span>At the number you leave. You'll get an invite and a reminder.</span></div></li>
   </ol>
+  <p style="margin:22px 0 0"><a href="#qf" style="color:var(--orx);font-weight:700">Rather text? Answer 6 quick questions instead.</a></p>
   <p class="es"><b>¿Prefieres en español?</b> Agenda igual y dímelo en las preguntas. Hablamos español.</p>
  </section>
  <section>
   <div class="cal"><div class="bar"></div><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ww5-BiwAqsawAJhQWqK9Uz0pwiEdgS7Ail0T6v3_o8QhkHzbojyTpA2LEPJp51O6GQD77Whbi?gv=true" title="Book a 15 minute call with Obra Digital" loading="lazy"></iframe></div>
   <p class="alt">Calendar not loading? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ww5-BiwAqsawAJhQWqK9Uz0pwiEdgS7Ail0T6v3_o8QhkHzbojyTpA2LEPJp51O6GQD77Whbi" target="_blank" rel="noopener">Open it in a new tab</a> or email <a href="mailto:cristian@obradigitalutah.com">cristian@obradigitalutah.com</a></p>
+
+  <form class="qf" id="qf" novalidate>
+   <h2>Rather text than call?</h2>
+   <p>Answer these and send them to my phone. I reply the same day. <b>¿En español?</b> Escríbelo como quieras.</p>
+   <div class="g2"><label>Business name<input name="biz" autocomplete="organization" required></label><label>City<input name="city" autocomplete="address-level2" placeholder="Lehi, Orem, Draper..." required></label></div>
+   <label>Trade<select name="trade" required><option value="">Choose one</option><option>Roofing</option><option>Landscaping</option><option>Basements and remodels</option><option>Decks and fences</option><option>Concrete</option><option>Painting</option><option>HVAC, plumbing or electrical</option><option>Other</option></select></label>
+   <label>Current website <small>(leave empty if you don't have one)</small><input name="site" inputmode="url" placeholder="yourbusiness.com"></label>
+   <fieldset><legend>What do you need?</legend><div class="ch"><label><input type="radio" name="need" value="Website"><span>Website</span></label><label><input type="radio" name="need" value="Job app"><span>Job app</span></label><label><input type="radio" name="need" value="Website and job app"><span>Both</span></label><label><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+   <fieldset><legend>When do you want it?</legend><div class="ch"><label><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="when" value="In 1 to 3 months"><span>1 to 3 months</span></label><label><input type="radio" name="when" value="Just looking"><span>Just looking</span></label></div></fieldset>
+   <div class="g2"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
+   <div class="send"><button class="wa" type="submit" data-via="wa">Send by WhatsApp</button><button class="tx" type="submit" data-via="sms">Send by text</button></div>
+   <p class="err" id="qerr" role="alert"></p>
+  </form>
  </section>
 </main>
 <p class="foot">Obra Digital · Utah</p>
 <script data-goatcounter="https://obradigitalutah.goatcounter.com/count" data-goatcounter-settings='{"path":"book"}' async src="https://gc.zgo.at/count.js"></script>
 <script src="../assets/obra-track.js" data-page="book" defer></script>
+<script src="../assets/contact-bar.js" data-from="book" defer></script>
+<script>(function(){var f=document.getElementById('qf'),via='wa';f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via})});
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),need=['biz','city','trade','name','phone'].filter(function(k){return !String(d.get(k)||'').trim()});
+ if(need.length){document.getElementById('qerr').textContent='Please fill in: '+need.map(function(k){return {biz:'business name',city:'city',trade:'trade',name:'your name',phone:'phone'}[k]}).join(', ')+'.';f.querySelector('[name='+need[0]+']').focus();return}
+ document.getElementById('qerr').textContent='';
+ var m='Free concept request\nBusiness: '+d.get('biz')+'\nTrade: '+d.get('trade')+'\nCity: '+d.get('city')+'\nWebsite: '+(d.get('site')||'none')+'\nNeeds: '+(d.get('need')||'not sure')+'\nWhen: '+(d.get('when')||'not said')+'\nName: '+d.get('name')+'\nPhone: '+d.get('phone');
+ var u=via==='wa'?'https://wa.me/18017194237?text='+encodeURIComponent(m):'sms:+18017194237'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(m);
+ location.href=u})})();</script>
 </body>
 </html>
