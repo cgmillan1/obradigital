@@ -54,9 +54,10 @@ nav.top .links a:hover{color:#fff}
 .lang{display:flex;border:1px solid #4a4a50;border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:#B5B0AA;font:600 13px Inter;padding:7px 12px;cursor:pointer;min-height:36px}
 .lang button[aria-pressed=true]{background:#fff;color:#1C1C1E}
-nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+nav.top .btn{min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap;flex:none}
 @media(max-width:860px){nav.top .links{display:none}nav.top .wrap{gap:12px}nav.top .lang{margin-left:auto}}
-@media(max-width:420px){nav.top .cta{display:none}}
+@media(max-width:520px){nav.top .wrap{gap:8px}nav.top .btn{min-height:38px;padding:0 12px;font-size:13px}nav.top .lang button{padding:7px 10px}}
+@media(max-width:360px){nav.top .cta{display:none}}
 
 /* hero */
 .hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden;position:relative;isolation:isolate}
