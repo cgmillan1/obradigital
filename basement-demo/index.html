@@ -215,8 +215,44 @@ tr.pulse td{animation:rowp 1.6s ease}
 .save{margin-top:auto;background:var(--cedar);color:#fff;border-radius:12px;text-align:center;padding:13px;font:700 16px Barlow;transition:background .3s}
 .rscr.saved .save{background:var(--ok)}
 
+.jr{display:flex;gap:10px;align-items:center}.jr img{width:46px;height:34px;border-radius:5px;object-fit:cover;flex:none}.jr>div{flex:1}
+.po{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}.po b{font-weight:600}
+.cats{grid-template-columns:1fr 1fr 1fr!important}
+@media(max-width:1100px){.cats{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){.cats{grid-template-columns:1fr!important}}
+/* crew */
+.crew{background:var(--slate);}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,5vw,70px);align-items:center;margin-top:10px}
+.cl{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.cl li{display:flex;gap:12px}.cl li::before{content:"";width:8px;height:8px;margin-top:9px;background:var(--or);flex:none}
+.cl b{font-weight:500;color:#fff;display:block}.cl span{color:#B5B0AA}
+.sscr{border-radius:36px;overflow:hidden;height:600px;background:#FBF9F5;color:var(--slate);font-family:Barlow,Inter,sans-serif;font-size:14px;position:relative;display:flex;flex-direction:column}
+.sh{background:#1F2A30;color:#fff;padding:44px 16px 14px}
+.sh small{color:var(--cedar-l);font:600 10px Barlow;letter-spacing:.2em;display:block}
+.sh b{font:800 21px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;display:block;margin-top:3px}
+.sh .clk{display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;font-size:13px}
+.sh .clk b{font:700 18px Barlow;text-transform:none;margin:0;font-variant-numeric:tabular-nums}
+.sh .dot{width:8px;height:8px;border-radius:50%;background:#3ccf7a;display:inline-block;margin-right:6px;animation:blink 1.4s infinite}
+.tk{padding:12px 16px 4px;display:grid;gap:8px}
+.tk h5{margin:0;font:600 12px Barlow;color:#8a837a;letter-spacing:.1em;text-transform:uppercase}
+.tk div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E7E1D7;border-radius:10px;padding:9px 10px;transition:all .3s}
+.tk i{width:18px;height:18px;border-radius:5px;border:2px solid #c9c2b7;flex:none;display:grid;place-items:center;transition:all .3s}
+.tk div.d{color:#8a837a}.tk div.d span{text-decoration:line-through}
+.tk div.d i{background:var(--ok);border-color:var(--ok)}
+.tk div.d i::after{content:"";width:6px;height:3px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.up{margin:6px 16px;background:#fff;border:1px solid #E7E1D7;border-radius:12px;padding:8px;display:flex;gap:10px;align-items:center}
+.up img{width:70px;height:46px;border-radius:7px;object-fit:cover;flex:none}
+.up .b{height:5px;background:#EDE8E0;border-radius:5px;overflow:hidden;margin-top:6px}.up .b i{display:block;height:100%;width:0;background:var(--cedar);transition:width 1.4s ease}
+.up small{color:#6a645c;font-size:12px}
+.pay2{margin:auto 16px 16px;background:#1F2A30;color:#fff;border-radius:12px;padding:12px}
+.pay2 .r{display:flex;justify-content:space-between;font-size:13px;color:#cfc8bd}
+.pay2 b{color:#fff;font:700 17px Barlow}
+.cam2{position:absolute;bottom:92px;right:24px;width:54px;height:54px;border-radius:50%;background:var(--cedar);display:grid;place-items:center;box-shadow:0 8px 20px rgba(184,105,58,.5);transition:transform .2s}
+.cam2.tap{transform:scale(.85)}
+.cam2 svg{width:24px;height:24px}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
 /* gets */
-.gets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .gets div{border-top:2px solid var(--or);padding-top:12px;color:#d9d4cd;font-size:15px}
 .gets b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
 @media(max-width:900px){.gets{grid-template-columns:1fr 1fr}}
@@ -307,11 +343,16 @@ tr.pulse td{animation:rowp 1.6s ease}
     <div class="cats">
      <div><h4><span lang="en">Expenses by category</span><span lang="es">Gastos por categoría</span></h4><div id="cats"></div></div>
      <div><h4><span lang="en">Collected per month</span><span lang="es">Cobrado por mes</span></h4><div class="mm" id="mm"></div></div>
+     <div><h4><span lang="en">Subs and commissions · Lehi</span><span lang="es">Subs y comisiones · Lehi</span></h4>
+      <div class="po"><span><b>Miguel R.</b> · Drywall</span><span class="pill w" style="background:#FFF1E8;color:#A8430F"><span lang="en">$2,100 due</span><span lang="es">Debe $2,100</span></span></div>
+      <div class="po"><span><b>Ana T.</b> · <span lang="en">Electrical</span><span lang="es">Eléctrico</span></span><span class="pill"><span lang="en">Paid $3,600</span><span lang="es">Pagado $3,600</span></span></div>
+      <div class="po"><span><b>Luis M.</b> · <span lang="en">Partner 10%</span><span lang="es">Socio 10%</span></span><span class="pill g">$3,509</span></div>
+     </div>
     </div>
    </div>
    <div class="rv">
     <div class="rphone"><div class="rscr" id="rscr">
-     <div class="cam"><div class="receipt"><b>LUMBER &amp; SUPPLY CO.</b><div style="text-align:center">Store 214 · 12/02</div><br><div class="l"><span>2x4x8 STUD x60</span><span>$318.00</span></div><div class="l"><span>DRYWALL 4x8 x42</span><span>$611.94</span></div><div class="l"><span>SCREWS 5LB x4</span><span>$127.96</span></div><div class="l"><span>MUD 4.5GAL x6</span><span>$124.20</span></div><div class="l"><span>TAX</span><span>$102.40</span></div><div class="l t"><span>TOTAL</span><span>$1,284.50</span></div></div></div>
+     <div class="cam"><div class="receipt"><b>LUMBER &amp; SUPPLY CO.</b><div style="text-align:center">Store 214 · 12/02</div><br><div class="l"><span>2X4 STUD x60</span><span>$318.00</span></div><div class="l"><span>DRYWALL x42</span><span>$611.94</span></div><div class="l"><span>SCREWS 5LB x4</span><span>$127.96</span></div><div class="l"><span>MUD 4.5GAL x6</span><span>$124.20</span></div><div class="l"><span>TAX</span><span>$102.40</span></div><div class="l t"><span>TOTAL</span><span>$1,284.50</span></div></div></div>
      <div class="frame"></div><div class="scan"></div><div class="shutter"><i></i></div><div class="flashw"></div>
      <div class="form">
       <h4><span lang="en">New expense</span><span lang="es">Nuevo gasto</span></h4>
@@ -328,6 +369,37 @@ tr.pulse td{animation:rowp 1.6s ease}
  </div>
 </section>
 
+<section class="band crew" id="crew">
+ <div class="wrap cg">
+  <div>
+   <p class="label rv"><i></i><span lang="en">Part 3 · Your crew and subs</span><span lang="es">Parte 3 · Tu equipo y subcontratistas</span></p>
+   <h2 class="rv"><span lang="en">Your subs know what to do today. And what they get paid.</span><span lang="es">Tus subs saben qué hacer hoy. Y cuánto les vas a pagar.</span></h2>
+   <ul class="cl rv">
+    <li><div><b><span lang="en">Today's tasks per job</span><span lang="es">Tareas del día por obra</span></b><span lang="en">They check them off, you see it live. No more "did you finish the bedroom?" texts.</span><span lang="es">Las van marcando y tú lo ves al momento. Se acabaron los mensajes de "¿ya terminaste la recámara?".</span></span></div></li>
+    <li><div><b><span lang="en">Photos go to the right place</span><span lang="es">Las fotos llegan a donde deben</span></b><span lang="en">One photo from the sub shows up in your office and in the client's project link.</span><span lang="es">Una foto del sub aparece en tu oficina y en el link del cliente.</span></span></div></li>
+    <li><div><b><span lang="en">Clock in and out</span><span lang="es">Entrada y salida</span></b><span lang="en">Hours per job, so labor cost is real, not a guess.</span><span lang="es">Horas por obra, para que el costo de mano de obra sea real y no un cálculo al aire.</span></span></div></li>
+    <li><div><b><span lang="en">Their pay, clear</span><span lang="es">Su pago, claro</span></b><span lang="en">What the job pays, what is paid and what is pending. They only see their own numbers, never yours.</span><span lang="es">Lo que paga la obra, lo pagado y lo pendiente. Solo ven sus números, nunca los tuyos.</span></span></div></li>
+    <li><div><b><span lang="en">In their language</span><span lang="es">En su idioma</span></b><span lang="en">Each sub picks English or Spanish. Miguel sees his app in Spanish.</span><span lang="es">Cada sub escoge inglés o español. Miguel ve su app en español.</span></span></div></li>
+   </ul>
+  </div>
+  <div class="rv">
+   <div class="rphone"><div class="sscr" id="sscr">
+    <div class="toast" id="stoast"><div class="ic ok">✓</div><div><b>Foto enviada</b><span>A la oficina y al cliente de Lehi</span></div></div>
+    <div class="sh"><small>CEDAR &amp; SLATE · SUBS</small><b>Hola, Miguel</b><div class="clk"><span><span class="dot"></span>Basement · Lehi</span><b id="clk">6:12:08</b></div></div>
+    <div class="tk"><h5>Tareas de hoy</h5>
+     <div><i></i><span>Colgar drywall en la recámara</span></div>
+     <div><i></i><span>Cinta y pasta en la sala</span></div>
+     <div><i></i><span>Lijar y limpiar</span></div>
+     <div><i></i><span>Foto final del día</span></div>
+    </div>
+    <div class="up"><img src="img/s4-s.webp" alt=""><div style="flex:1"><b style="font-size:13px">sala_drywall.jpg</b><div class="b"><i id="upb"></i></div><small id="upt">Lista para subir</small></div></div>
+    <div class="cam2" id="cam2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg></div>
+    <div class="pay2"><div class="r"><span>Esta obra paga</span><b>$4,200</b></div><div class="r" style="margin-top:4px"><span>Pagado</span><span>$2,100</span></div><div class="r"><span>Pendiente</span><span style="color:#E9B48C">$2,100 · viernes</span></div></div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="gets">
  <div class="wrap">
   <p class="label rv"><i></i><span lang="en">What your business gets</span><span lang="es">Lo que recibe tu negocio</span></p>
@@ -340,6 +412,7 @@ tr.pulse td{animation:rowp 1.6s ease}
    <div><b><span lang="en">Profit per job</span><span lang="es">Ganancia por obra</span></b><span lang="en">Budget versus spent, before it is too late.</span><span lang="es">Presupuesto contra gastado, antes de que sea tarde.</span></div>
    <div><b><span lang="en">Partner commissions</span><span lang="es">Comisiones de socios</span></b><span lang="en">Calculated per job, no arguments.</span><span lang="es">Calculadas por obra, sin discusiones.</span></div>
    <div><b><span lang="en">Tax time export</span><span lang="es">Listo para impuestos</span></b><span lang="en">Expenses by category, ready for your accountant.</span><span lang="es">Gastos por categoría, listos para tu contador.</span></div>
+   <div><b><span lang="en">Sub and crew app</span><span lang="es">App para subs y equipo</span></b><span lang="en">Tasks, photos, hours and their pay.</span><span lang="es">Tareas, fotos, horas y su pago.</span></div>
    <div><b><span lang="en">You own it</span><span lang="es">Es tuyo</span></b><span lang="en">Your domain, your data, your brand.</span><span lang="es">Tu dominio, tus datos, tu marca.</span></div>
   </div>
  </div>
@@ -438,9 +511,9 @@ tr.pulse td{animation:rowp 1.6s ease}
  document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',function(){try{f.contentWindow.postMessage({obraLang:LANG},'*')}catch(e){}})});
 
  /* ---------- owner dashboard ---------- */
- var JOBS=[['Basement · Lehi','Basement · Lehi','Drywall','Drywall',21400,30400,0],['Theater room · Draper','Cine · Draper','Paint','Pintura',14900,19800,0],['Rental unit · Provo','Para rentar · Provo','Framing','Estructura',9800,36200,0],['Bed and bath · Saratoga','Recámara y baño · Saratoga','Tile','Azulejo',17300,16100,1],['Framing only · Eagle Mtn','Solo estructura · Eagle Mtn','Quote sent','Cotización enviada',0,6400,0]];
+ var JOBS=[['Basement · Lehi','Basement · Lehi','Drywall','Drywall',21400,30400,0,'s4'],['Theater room · Draper','Cine · Draper','Paint','Pintura',14900,19800,0,'s5'],['Rental unit · Provo','Para rentar · Provo','Framing','Estructura',9800,36200,0,'s2'],['Bed and bath · Saratoga','Recámara y baño · Saratoga','Tile','Azulejo',17300,16100,1,'s3'],['Framing only · Eagle Mtn','Solo estructura · Eagle Mtn','Quote sent','Cotización enviada',0,6400,0,'s1']];
  var jb=document.getElementById('jobs');
- function drawJobs(extra){jb.innerHTML=JOBS.map(function(j,i){var sp=j[4]+(i===0?extra:0),p=Math.min(100,Math.round(sp/j[5]*100)),over=sp>j[5];return '<tr'+(i===0&&extra?' class="pulse"':'')+'><td><b style="font-weight:500">'+T(j[0],j[1])+'</b><div class="bar"><i class="'+(over?'over':'')+'" style="width:'+(dashOn?p:0)+'%"></i></div></td><td class="hide">'+T(j[2],j[3])+' '+(over?'<span class="pill w">'+T('Over budget','Excedido')+'</span>':(sp===0?'<span class="pill g">'+T('New','Nuevo')+'</span>':'<span class="pill">'+T('On track','Bien')+'</span>'))+'</td><td class="n">'+money(sp)+' / '+money(j[5])+'</td></tr>'}).join('')}
+ function drawJobs(extra){jb.innerHTML=JOBS.map(function(j,i){var sp=j[4]+(i===0?extra:0),p=Math.min(100,Math.round(sp/j[5]*100)),over=sp>j[5];return '<tr'+(i===0&&extra?' class="pulse"':'')+'><td><div class="jr"><img src="img/'+j[7]+'-s.webp" alt=""><div><b style="font-weight:500">'+T(j[0],j[1])+'</b><div class="bar"><i class="'+(over?'over':'')+'" style="width:'+(dashOn?p:0)+'%"></i></div></div></div></td><td class="hide">'+T(j[2],j[3])+' '+(over?'<span class="pill w">'+T('Over budget','Excedido')+'</span>':(sp===0?'<span class="pill g">'+T('New','Nuevo')+'</span>':'<span class="pill">'+T('On track','Bien')+'</span>'))+'</td><td class="n">'+money(sp)+' / '+money(j[5])+'</td></tr>'}).join('')}
  var CATS=[['Lumber','Madera',9400],['Drywall','Drywall',6100],['Electrical','Eléctrico',4300],['Plumbing','Plomería',3200],['Flooring','Pisos',4310]],MM=[38,44,41,52,57,62];
  function drawCats(extra){var mx=12000;document.getElementById('cats').innerHTML=CATS.map(function(c,i){var v=c[2]+(i===0?extra*.6:0)+(i===1?extra*.4:0);return '<div class="cb"><span>'+T(c[0],c[1])+'</span><i style="width:'+(dashOn?v/mx*100:0)+'%"></i><b>'+money(v)+'</b></div>'}).join('')}
  var MN=[['Jul','Jul'],['Aug','Ago'],['Sep','Sep'],['Oct','Oct'],['Nov','Nov'],['Dec','Dic']];
@@ -468,6 +541,17 @@ tr.pulse td{animation:rowp 1.6s ease}
  var oio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target.classList.contains('dash')&&e.isIntersecting&&!dashOn){dashOn=true;document.querySelectorAll('.kpi b').forEach(function(b){countUp(b,+b.dataset.n,1400)});setTimeout(drawDash,60)}
   if(e.target===rs){if(e.isIntersecting&&!loopOn){loopOn=true;cycle()}else if(!e.isIntersecting&&loopOn){loopOn=false;timers.forEach(clearTimeout);timers=[]}}})},{threshold:.3});
  oio.observe(document.querySelector('.dash'));oio.observe(rs);
+
+ /* ---------- sub app loop ---------- */
+ var ss=document.getElementById('sscr'),tks=ss.querySelectorAll('.tk div'),upb=document.getElementById('upb'),upt=document.getElementById('upt'),cam2=document.getElementById('cam2'),stoast=document.getElementById('stoast'),clk=document.getElementById('clk'),sOn=false,sT=[],sec0=6*3600+12*60+8,clkI;
+ function sl(fn,ms){sT.push(setTimeout(fn,ms))}
+ function sCycle(){tks.forEach(function(t){t.className=''});upb.style.width='0';upt.textContent='Lista para subir';stoast.classList.remove('show');
+  [0,1,2].forEach(function(i){sl(function(){tks[i].className='d'},900+i*1100)});
+  sl(function(){cam2.classList.add('tap')},4300);sl(function(){cam2.classList.remove('tap');upt.textContent='Subiendo...';upb.style.width='100%'},4500);
+  sl(function(){upt.textContent='Subida ✓';tks[3].className='d';stoast.classList.add('show')},6100);
+  sl(function(){stoast.classList.remove('show')},8600);sl(sCycle,9800)}
+ var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!sOn){sOn=true;sCycle();clkI=setInterval(function(){sec0++;var h=Math.floor(sec0/3600),m=Math.floor(sec0%3600/60),x=sec0%60;clk.textContent=h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x},1000)}else if(!e.isIntersecting&&sOn){sOn=false;sT.forEach(clearTimeout);sT=[];clearInterval(clkI)}})},{threshold:.3});
+ sio.observe(ss);
 
  /* reveal */
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
