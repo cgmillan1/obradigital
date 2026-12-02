@@ -110,7 +110,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 .site .s-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .site .s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 70%)}
 .site .s-hero div{position:relative;z-index:1}
-.site .s-hero h4{margin:0;font:900 26px/1 Archivo,sans-serif}
+.site .s-hero .sh{margin:0;font:900 26px/1 Archivo,sans-serif}
 .site .s-hero p{margin:6px 0 10px;font-size:11px;opacity:.9;line-height:1.4}
 .site .s-btns{display:flex;gap:6px;flex-wrap:wrap}
 .site .s-btns span{background:var(--c2);color:#141414;border-radius:6px;padding:6px 10px;font:700 10px Inter}
@@ -130,7 +130,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
   .site .s-nav .menu{display:flex}
   .site .s-hero{height:260px;padding:28px 30px;align-items:center}
   .site .s-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1) 75%)}
-  .site .s-hero h4{font-size:36px;max-width:12ch}
+  .site .s-hero .sh{font-size:36px;max-width:12ch}
   .site .s-hero p{font-size:12px;max-width:40ch}
   .site .s-trust{padding:10px 30px}
   .site .s-body{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;padding:16px 30px}
@@ -242,7 +242,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 .dash aside button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;font:500 14px Inter;text-align:left;padding:10px 10px;border-radius:8px;cursor:pointer}
 .dash aside button[aria-selected=true]{background:#2f2f34;color:#fff}
 .dash aside button b{font:700 11px Inter;background:var(--or);color:#1C1C1E;border-radius:999px;padding:1px 7px}
-.dash main{padding:20px 22px;overflow:auto;background:#f6f4f1}
+.dash .dmain{padding:20px 22px;overflow:auto;background:#f6f4f1}
 .dash h4{margin:0 0 4px;font:800 22px Archivo}
 .dash .sub{color:#666;font-size:13px;margin:0 0 16px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -276,7 +276,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px}
 .bars div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:#777}
 .dnote{font-size:12px;color:#777;margin-top:10px}
 .dashwrap .browser .screen{height:auto}
-@media(max-width:900px){.dash{grid-template-columns:1fr;height:auto}.dash aside{flex-direction:row;overflow-x:auto;padding:8px}.dash aside .who{display:none}.dash aside button{white-space:nowrap;gap:8px;flex:none;padding:9px 12px}.kpis{grid-template-columns:1fr 1fr}.kan{grid-template-columns:1fr 1fr}.tbl .r{grid-template-columns:1.3fr 1fr .9fr}.tbl .r>:nth-child(2){display:none}.cal{grid-template-columns:52px repeat(5,1fr);font-size:10.5px}.dash main{min-height:520px}}
+@media(max-width:900px){.dash{grid-template-columns:1fr;height:auto}.dash aside{flex-direction:row;overflow-x:auto;padding:8px}.dash aside .who{display:none}.dash aside button{white-space:nowrap;gap:8px;flex:none;padding:9px 12px}.kpis{grid-template-columns:1fr 1fr}.kan{grid-template-columns:1fr 1fr}.tbl .r{grid-template-columns:1.3fr 1fr .9fr}.tbl .r>:nth-child(2){display:none}.cal{grid-template-columns:52px repeat(5,1fr);font-size:10.5px}.dash .dmain{min-height:520px}}
 .dash-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 .dash-points div{background:#2a2a2e;border:1px solid #3a3a40;border-radius:14px;padding:16px}
 .dash-points b{display:block;color:#fff;margin-bottom:4px}
@@ -496,7 +496,7 @@ footer img{height:22px;width:auto}
     <h2 style="color:#fff"><span lang="en">A dashboard that runs your business.</span><span lang="es">Un panel que maneja tu negocio.</span></h2>
     <p class="lead"><span lang="en">Every estimate request from your site lands here, in English or Spanish. Track jobs from lead to final payment, schedule crews and see what is working. Click around, it works.</span><span lang="es">Cada pedido de cotización de tu sitio llega aquí, en inglés o español. Sigue cada obra desde el primer contacto hasta el último pago, organiza a tus cuadrillas y mira qué funciona. Haz clic, funciona.</span></p>
     <div class="browser reveal" style="margin-top:30px"><div class="bar"><i></i><i></i><i></i><span>admin · your-business.com</span></div>
-      <div class="dash" style="margin:0;border-radius:0" id="dash"><aside role="tablist" aria-label="Dashboard" id="dashNav"></aside><main id="dashMain" role="tabpanel"></main></div>
+      <div class="dash" style="margin:0;border-radius:0" id="dash"><aside id="dashNav"></aside><div class="dmain" id="dashMain" role="tabpanel" aria-label="Dashboard"></div></div>
     </div>
     <div class="dash-points">
       <div><b><span lang="en">Never lose a lead</span><span lang="es">No pierdes ningún cliente</span></b><p><span lang="en">Website forms, calls and texts in one list, with who to call back today.</span><span lang="es">Formularios, llamadas y mensajes en una lista, con a quién llamar hoy.</span></p></div>
@@ -555,6 +555,7 @@ footer img{height:22px;width:auto}
     <img src="assets/obra-horizontal-dark.svg" alt="Obra Digital" width="146" height="22">
     <span>Cristian Millan · Eagle Mountain, Utah</span>
     <span><span lang="en">Websites for:</span><span lang="es">Sitios para:</span> <a href="websites-for/landscapers/"><span lang="en">Landscapers</span><span lang="es">Paisajistas</span></a> · <a href="websites-for/roofers/"><span lang="en">Roofers</span><span lang="es">Techadores</span></a> · <a href="websites-for/basement-finishing/"><span lang="en">Basement finishers</span><span lang="es">Sótanos</span></a> · <a href="websites-for/deck-builders/"><span lang="en">Decks and fences</span><span lang="es">Decks y cercos</span></a> · <a href="websites-for/concrete-contractors/"><span lang="en">Concrete</span><span lang="es">Concreto</span></a> · <a href="websites-for/painters/"><span lang="en">Painters</span><span lang="es">Pintores</span></a></span>
+    <span><span lang="en">Cities:</span><span lang="es">Ciudades:</span> <a href="websites-in/lehi/">Lehi</a> · <a href="websites-in/orem/">Orem</a> · <a href="websites-in/provo/">Provo</a> · <a href="websites-in/draper/">Draper</a> · <a href="websites-in/eagle-mountain/">Eagle Mountain</a></span>
     <span><span lang="en">Concept businesses on this page are fictional. Concept photos from Unsplash.</span><span lang="es">Los negocios de los conceptos son ficticios. Fotos de los conceptos de Unsplash.</span></span>
   </div>
 </footer>
@@ -594,7 +595,7 @@ footer img{height:22px;width:auto}
     var t=c[LANG];
     return '<div class="site" style="--c1:'+c.c1+';--c2:'+c.c2+'">'+
       '<div class="s-nav"><span class="lg"><i></i>'+esc(c.name)+'</span><span class="menu"><span>'+(LANG==='es'?'Servicios':'Services')+'</span><span>'+(LANG==='es'?'Proyectos':'Projects')+'</span><span>'+(LANG==='es'?'Opiniones':'Reviews')+'</span><span>ES | EN</span></span><span class="call">'+esc(t.b2)+'</span></div>'+
-      '<div class="s-hero">'+(c.video?'<video src="'+c.video+(wide?'':'#t=0.1')+'" poster="'+ph(c.hero,wide?1200:700)+'" autoplay muted loop playsinline aria-hidden="true"></video>':'<img src="'+ph(wide?c.hero2||c.hero:c.hero,wide?1200:700)+'" alt="" loading="lazy">')+'<div><h4>'+esc(t.h)+'</h4><p>'+esc(t.p)+'</p><div class="s-btns"><span>'+esc(t.b1)+'</span><span>'+esc(t.b2)+'</span></div></div></div>'+
+      '<div class="s-hero">'+(c.video&&wide?'<video src="'+c.video+'" poster="'+ph(c.hero,1200)+'" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>':'<img src="'+ph(wide?c.hero2||c.hero:c.hero,wide?1200:700)+'" alt="" loading="lazy">')+'<div><p class="sh">'+esc(t.h)+'</p><p>'+esc(t.p)+'</p><div class="s-btns"><span>'+esc(t.b1)+'</span><span>'+esc(t.b2)+'</span></div></div></div>'+
       '<div class="s-trust">'+t.trust.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>'+
       '<div class="s-body"><div class="s-sec"><b>'+esc(t.work)+'</b><div class="s-grid">'+c.g.map(function(g){return'<img src="'+ph(g,400)+'" alt="" loading="lazy">'}).join('')+'</div></div>'+
       '<div class="s-quote"><b>'+esc(t.q)+'</b>'+t.f.map(function(f){return'<i>'+esc(f)+'</i>'}).join('')+'<em>'+esc(t.send)+'</em></div></div></div>'+
@@ -653,7 +654,7 @@ footer img{height:22px;width:auto}
   function dash(){
     var es=LANG==='es';
     var tabs=[['leads',es?'Clientes nuevos':'New leads','6'],['jobs',es?'Obras':'Jobs',''],['crew',es?'Cuadrillas':'Crew schedule',''],['site',es?'Tu sitio':'Website stats','']];
-    $('dashNav').innerHTML='<div class="who"><i></i>'+(es?'Tu negocio':'Your business')+'</div>'+tabs.map(function(t){return'<button type="button" role="tab" aria-selected="'+(dtab===t[0])+'" data-t="'+t[0]+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('');
+    $('dashNav').innerHTML='<div class="who"><i></i>'+(es?'Tu negocio':'Your business')+'</div><div role="tablist" aria-label="Dashboard" style="display:contents">'+tabs.map(function(t){return'<button type="button" role="tab" aria-selected="'+(dtab===t[0])+'" data-t="'+t[0]+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('')+'</div>';
     var m='';
     if(dtab==='leads'){
       m='<h4>'+(es?'Clientes nuevos':'New leads')+'</h4><p class="sub">'+(es?'Llegan solos desde tu sitio, en el idioma del cliente.':'They arrive on their own from your site, in the client\'s language.')+'</p>'+
@@ -716,6 +717,7 @@ footer img{height:22px;width:auto}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
 })();
 </script>
+<script src="assets/contact-bar.js" data-from="home" defer></script>
 <script src="assets/obra-track.js" data-demo="home" data-name="Obra Digital site" data-page="wrapper" defer></script>
 <script>(function(){function fit(){document.querySelectorAll('.dtile .pv').forEach(function(p){var f=p.querySelector('iframe');f.style.transform='scale('+(p.clientWidth/1440)+')'})}addEventListener('resize',fit);fit();})();</script>
 </body>
