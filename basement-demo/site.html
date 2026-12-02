@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cedar &amp; Slate Basements | Concept site by Obra Digital</title>
+<meta name="description" content="Concept website for a fictional Utah basement finishing company, built by Obra Digital.">
+<link rel="icon" href="../assets/obra-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--slate:#1D2428;--slate2:#283238;--bone:#F4F0E9;--paper:#FBF9F5;--cedar:#B8693A;--cedar-d:#8E4C24;--cedar-l:#E9B48C;--sage:#7D8B74;--line:#DED7CC;--muted:#5F5A53;--ok:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html[lang=en] [lang=es]:not(html),html[lang=es] [lang=en]:not(html){display:none!important}
+body{margin:0;background:var(--paper);color:var(--slate);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:.94;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(40px,5.4vw,68px);font-weight:900}
+h3{font-size:26px;font-weight:800}
+p{margin:0}
+.band{padding:clamp(60px,8vw,120px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.kick{font:600 14px Barlow,sans-serif;letter-spacing:.14em;color:var(--cedar-d);margin:0 0 14px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:26px;height:3px;background:currentColor}
+.lead{color:var(--muted);max-width:60ch;margin-top:16px;font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:6px;font:600 17px Barlow,sans-serif;border:2px solid var(--cedar);background:var(--cedar);color:#fff;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--cedar-d);border-color:var(--cedar-d)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--cedar-l);outline-offset:3px}
+.ribbon{background:#111;color:#bdb6ac;font:500 13px Inter,sans-serif;text-align:center;padding:7px 12px}
+.ribbon a{color:#F58A4B}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:12px max(4vw,16px);background:rgba(29,36,40,.96);backdrop-filter:blur(10px);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo svg{width:38px;height:38px}
+.logo b{font:900 22px/0.9 "Barlow Condensed",sans-serif;letter-spacing:.04em;display:block}
+.logo small{font:600 11px Barlow,sans-serif;letter-spacing:.32em;color:var(--cedar-l);display:block;margin-top:3px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:500}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--cedar-l)}
+.lg{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:99px;overflow:hidden;flex:none}
+.lg button{background:none;border:0;color:#cfc8bd;font:600 13px Inter,sans-serif;padding:7px 11px;cursor:pointer;min-height:36px}
+.lg button[aria-pressed=true]{background:#fff;color:var(--slate)}
+nav .btn{min-height:42px;padding:0 18px;font-size:16px;white-space:nowrap}
+@media(max-width:980px){nav .links{display:none}.lg{margin-left:auto}}
+@media(max-width:520px){nav .btn{display:none}.logo b{font-size:19px}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--slate)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 16s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,25,28,.35) 0%,rgba(20,25,28,.15) 35%,rgba(20,25,28,.92) 100%),linear-gradient(90deg,rgba(20,25,28,.7),transparent 70%)}
+.hero .in{position:relative;z-index:2;padding:0 max(5vw,18px) clamp(36px,6vw,72px);max-width:1200px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(52px,8.4vw,112px);font-weight:900;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--cedar-l)}
+.hero p.sub{font-size:clamp(18px,2vw,21px);max-width:54ch;color:#e6e0d7;margin:20px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:clamp(30px,5vw,56px);border-radius:8px;overflow:hidden}
+.facts div{background:rgba(20,25,28,.72);backdrop-filter:blur(6px);padding:16px 18px}
+.facts b{font:800 26px/1 "Barlow Condensed",sans-serif;display:block;color:#fff}
+.facts span{font-size:14px;color:#cfc8bd}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+/* before after */
+.ba-band{background:var(--bone)}
+.ba-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ba{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#222;user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;width:56px;height:56px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ba .knob svg{width:28px;height:28px}
+.ba .tag{position:absolute;bottom:16px;font:700 15px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:4px;color:#fff;background:rgba(0,0,0,.55)}
+.ba .t1{left:16px}.ba .t2{right:16px;background:var(--cedar)}
+.ba-cap{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:15px}
+.ba-cap b{color:var(--slate)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(0,0,0,.35)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--bone)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tx{padding:20px 22px 24px;display:grid;gap:8px}
+.card p{color:var(--muted);font-size:16px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+
+/* portal */
+.portal{background:var(--slate);color:#fff;overflow:hidden}
+.portal .lead{color:#c9c2b8}
+.portal .kick{color:var(--cedar-l)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,80px);align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks i{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(233,180,140,.14);display:grid;place-items:center;color:var(--cedar-l)}
+.ticks i svg{width:17px;height:17px}
+.ticks b{display:block;font-weight:600}
+.ticks span{color:#bfb8ad;font-size:16px}
+.mphone{width:min(310px,100%);margin:0 auto;background:#0c0e10;border-radius:44px;padding:11px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 2px #2c3236;position:relative}
+.mphone .scr{background:var(--paper);color:var(--slate);border-radius:34px;overflow:hidden;font-size:14px}
+.mphone .nb{background:var(--slate2);color:#fff;padding:30px 18px 16px}
+.mphone .nb small{color:var(--cedar-l);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.mphone .nb b{display:block;font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
+.prog{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.prog svg{width:64px;height:64px;flex:none}
+.steps{padding:12px 18px;display:grid;gap:9px}
+.steps div{display:flex;align-items:center;gap:10px}
+.steps i{width:18px;height:18px;border-radius:50%;border:2px solid #bbb3a7;flex:none;display:grid;place-items:center}
+.steps .d i{background:var(--ok);border-color:var(--ok)}
+.steps .d i::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.steps .c i{border-color:var(--cedar);box-shadow:0 0 0 4px rgba(184,105,58,.18)}
+.steps .c{font-weight:600}
+.steps .f{color:#9a938a}
+.co{margin:6px 14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.co small{color:var(--muted)}
+.co .r{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.co button{background:var(--cedar);color:#fff;border:0;border-radius:8px;font:600 14px Barlow,sans-serif;padding:9px 14px;cursor:pointer}
+.co button.ok{background:var(--ok)}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:s}
+.proc div{border-top:3px solid var(--slate);padding-top:18px;counter-increment:s}
+.proc div::before{content:counter(s,decimal-leading-zero);font:900 54px/1 "Barlow Condensed",sans-serif;color:var(--cedar);display:block;margin-bottom:10px}
+.proc p{color:var(--muted);font-size:16px;margin-top:8px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proc{grid-template-columns:1fr}}
+
+/* gallery */
+.gal-band{background:var(--bone)}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;gap:12px;margin-top:34px}
+.gal figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#ddd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,25,28,.78);color:#fff;font:600 13px Barlow,sans-serif;padding:4px 10px;border-radius:4px}
+.g1{grid-column:span 4;grid-row:span 3}.g2{grid-column:span 2;grid-row:span 2}.g3{grid-column:span 2;grid-row:span 2}.g4{grid-column:span 2;grid-row:span 2}.g5{grid-column:span 2;grid-row:span 2}.g6{grid-column:span 2;grid-row:span 1}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal figure{grid-column:span 1!important;grid-row:span 1!important}.gal .g1{grid-column:span 2!important;grid-row:span 2!important}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.stars{color:#C8841F;letter-spacing:2px;font-size:18px}
+.rev p{font-size:17px}
+.rev footer{margin-top:auto;color:var(--muted);font-size:15px}
+.rev footer b{color:var(--slate);font-weight:600}
+.sample{font-size:13px;color:#8a837a;margin-top:14px}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* estimate */
+.est{background:var(--slate);color:#fff}
+.est .kick{color:var(--cedar-l)}
+.egrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.est .lead{color:#c9c2b8}
+form.q{background:#fff;color:var(--slate);border-radius:12px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.q fieldset{border:0;padding:0;margin:0}
+.q legend{font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:500;cursor:pointer;transition:all .2s}
+.chips input:checked+span{background:var(--slate);border-color:var(--slate);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--cedar-l);outline-offset:2px}
+.q .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.q input[type=text],.q input[type=tel]{font:400 17px Barlow,sans-serif;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:50px;width:100%}
+.q input:focus{border-color:var(--cedar);outline:none}
+.range{display:grid;gap:6px}
+.range output{font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--cedar-d)}
+.range input{accent-color:var(--cedar);width:100%}
+.done{display:none;text-align:center;padding:30px 10px}
+.done svg{width:64px;height:64px;margin:0 auto 12px}
+form.sent>*:not(.done){display:none}form.sent .done{display:block}
+@media(max-width:860px){.egrid{grid-template-columns:1fr}}
+@media(max-width:480px){.q .row{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:860px;margin:30px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font:700 21px Barlow,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--cedar);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:10px;max-width:70ch}
+
+footer.site{background:#141a1d;color:#bdb6ac;padding:48px max(5vw,18px) 110px;font-size:15px}
+footer.site .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer.site b{color:#fff;font-weight:600;display:block;margin-bottom:8px}
+footer.site .fine{grid-column:1/-1;border-top:1px solid #2c3438;padding-top:18px;font-size:13px;color:#8a837a}
+@media(max-width:760px){footer.site .wrap{grid-template-columns:1fr}}
+
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:none;gap:8px;background:rgba(29,36,40,.96);backdrop-filter:blur(8px);padding:8px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mbar a{flex:1;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;color:#fff;text-decoration:none;font-weight:600}
+.mbar a.c{background:#333d43}.mbar a.e{background:var(--cedar);flex:1.4}
+.mbar svg{width:18px;height:18px}
+@media(max-width:760px){.mbar{display:flex}}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rise{opacity:1;transform:none}.hero img.bg{transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span lang="en">Concept site for a <b>fictional</b> business, built by <a href="https://obradigitalutah.com/basement-demo/" target="_top">Obra Digital</a>. Images generated for this example and from Unsplash.</span><span lang="es">Sitio de ejemplo de un negocio <b>ficticio</b>, hecho por <a href="https://obradigitalutah.com/basement-demo/" target="_top">Obra Digital</a>. Imágenes generadas para este ejemplo y de Unsplash.</span></div>
+
+<nav>
+ <a class="logo" href="#top" aria-label="Cedar &amp; Slate Basements">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#B8693A"/><path d="M8 31h24M8 31v-6h8v-6h8v-6h8v18" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <span><b>CEDAR &amp; SLATE</b><small>BASEMENTS</small></span>
+ </a>
+ <div class="links">
+  <a href="#work"><span lang="en">Our work</span><span lang="es">Proyectos</span></a>
+  <a href="#services"><span lang="en">Services</span><span lang="es">Servicios</span></a>
+  <a href="#portal"><span lang="en">Project app</span><span lang="es">App del proyecto</span></a>
+  <a href="#process"><span lang="en">Process</span><span lang="es">Proceso</span></a>
+  <a href="#faq">FAQ</a>
+ </div>
+ <div class="lg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+ <a class="btn" href="#estimate"><span lang="en">Free estimate</span><span lang="es">Cotización gratis</span></a>
+</nav>
+
+<header class="hero" id="top">
+ <img class="bg" src="img/s6.webp" alt="" fetchpriority="high">
+ <div class="in">
+  <h1 class="rise"><span lang="en">Your basement, <em>finished right.</em></span><span lang="es">Tu basement, <em>bien terminado.</em></span></h1>
+  <p class="sub rise d1"><span lang="en">Bedrooms, bathrooms, theater rooms and rental apartments across Utah County and Salt Lake County. One fixed price, permits handled, and you follow every step from your phone.</span><span lang="es">Recámaras, baños, cuartos de cine y apartamentos para rentar en Utah County y Salt Lake County. Un precio fijo, permisos incluidos y sigues cada paso desde tu celular.</span></p>
+  <div class="acts rise d2">
+   <a class="btn" href="#estimate"><span lang="en">Get a free estimate</span><span lang="es">Pide tu cotización</span></a>
+   <a class="btn line" href="tel:+18015550142"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>801-555-0142</a>
+  </div>
+  <div class="facts rise d3">
+   <div><b><span lang="en">Fixed price</span><span lang="es">Precio fijo</span></b><span><span lang="en">No surprise bills</span><span lang="es">Sin sorpresas</span></span></div>
+   <div><b><span lang="en">6 to 8 weeks</span><span lang="es">6 a 8 semanas</span></b><span><span lang="en">Typical full finish</span><span lang="es">Basement completo</span></span></div>
+   <div><b><span lang="en">Permits handled</span><span lang="es">Permisos incluidos</span></b><span><span lang="en">Inspections included</span><span lang="es">Inspecciones incluidas</span></span></div>
+   <div><b>EN · ES</b><span><span lang="en">Se habla español</span><span lang="es">We speak English</span></span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band ba-band" id="work">
+ <div class="wrap">
+  <div class="ba-head rv">
+   <div><p class="kick"><span lang="en">Drag to see the change</span><span lang="es">Desliza para ver el cambio</span></p><h2><span lang="en">From storage to<br>the best room in the house</span><span lang="es">De bodega al mejor<br>cuarto de la casa</span></h2></div>
+  </div>
+  <div class="ba rv" id="ba" style="--p:50%" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+   <img src="img/s1.webp" alt="The basement before: bare concrete and exposed joists" loading="lazy">
+   <img class="after" src="img/s6.webp" alt="The same basement after: family room, wet bar and bedroom" loading="lazy">
+   <span class="tag t1"><span lang="en">Before</span><span lang="es">Antes</span></span><span class="tag t2"><span lang="en">After</span><span lang="es">Después</span></span>
+   <div class="handle"><div class="knob"><svg viewBox="0 0 28 28" fill="none" stroke="#1D2428" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8l-6 6 6 6M18 8l6 6-6 6"/></svg></div></div>
+  </div>
+  <div class="ba-cap rv"><span><b>Lehi</b> · 1,150 sq ft</span><span><b><span lang="en">7 weeks</span><span lang="es">7 semanas</span></b> <span lang="en">start to finish</span><span lang="es">de principio a fin</span></span><span><b><span lang="en">2 bedrooms, 1 bath</span><span lang="es">2 recámaras, 1 baño</span></b> <span lang="en">plus family room</span><span lang="es">más sala familiar</span></span></div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <p class="kick rv"><span lang="en">What we build</span><span lang="es">Lo que construimos</span></p>
+  <h2 class="rv"><span lang="en">One crew. The whole basement.</span><span lang="es">Un equipo. Todo el basement.</span></h2>
+  <p class="lead rv"><span lang="en">Framing, electrical, plumbing, drywall, paint, floors and trim. We do it all, so nothing waits on another company's schedule.</span><span lang="es">Estructura, electricidad, plomería, drywall, pintura, pisos y acabados. Lo hacemos todo, así nada espera la agenda de otra compañía.</span></p>
+  <div class="svc">
+   <article class="card rv"><div class="ph"><img src="img/s5-s.webp" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Full basement finish</span><span lang="es">Basement completo</span></h3><p><span lang="en">Open family room, bedrooms and storage, planned around your beams and ducts.</span><span lang="es">Sala familiar, recámaras y bodega, planeados alrededor de vigas y ductos.</span></p></div></article>
+   <article class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1646592491963-07ff7e7c31f7?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Bedrooms and egress</span><span lang="es">Recámaras y egress</span></h3><p><span lang="en">Code-ready egress windows so every bedroom counts when you sell.</span><span lang="es">Ventanas egress según código para que cada recámara cuente al vender.</span></p></div></article>
+   <article class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1778731660295-39adb1c0b172?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Bathrooms and wet bars</span><span lang="es">Baños y wet bars</span></h3><p><span lang="en">Tile showers, vanities, kitchenettes and bars with real plumbing.</span><span lang="es">Regaderas de azulejo, lavabos, cocinetas y bares con plomería real.</span></p></div></article>
+   <article class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1759173084016-08b0fffd377c?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Game and theater rooms</span><span lang="es">Cuartos de juegos y cine</span></h3><p><span lang="en">Dimmable lights, wiring for sound and a TV wall that hides every cable.</span><span lang="es">Luces con dimmer, cableado para sonido y una pared de TV sin cables a la vista.</span></p></div></article>
+   <article class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1646592474273-86049d4f3575?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Rental apartments</span><span lang="es">Apartamentos para rentar</span></h3><p><span lang="en">Separate entry, laundry and kitchen, built for Utah accessory unit rules.</span><span lang="es">Entrada aparte, lavandería y cocina, según las reglas de Utah para unidades accesorias.</span></p></div></article>
+   <article class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1623955277601-2aa7bb3fb240?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="" loading="lazy"></div><div class="tx"><h3><span lang="en">Framing only</span><span lang="es">Solo estructura</span></h3><p><span lang="en">Want to finish it yourself? We frame to code and pass the inspection.</span><span lang="es">¿Lo quieres terminar tú? Armamos la estructura según código y pasamos la inspección.</span></p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band portal" id="portal">
+ <div class="wrap pgrid">
+  <div>
+   <p class="kick rv"><span lang="en">Your project app</span><span lang="es">La app de tu proyecto</span></p>
+   <h2 class="rv"><span lang="en">Never wonder how your basement is going</span><span lang="es">Nunca te preguntes cómo va tu basement</span></h2>
+   <p class="lead rv"><span lang="en">Every client gets a private link. No downloads, no passwords to forget.</span><span lang="es">Cada cliente recibe un link privado. Sin descargar nada y sin contraseñas.</span></p>
+   <ul class="ticks rv">
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></i><div><b><span lang="en">Photos every day</span><span lang="es">Fotos cada día</span></b><span><span lang="en">See the work even when you are at the office.</span><span lang="es">Ve el trabajo aunque estés en la oficina.</span></span></div></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></i><div><b><span lang="en">Approve changes with one tap</span><span lang="es">Aprueba cambios con un toque</span></b><span><span lang="en">Price and signature before any extra work starts.</span><span lang="es">Precio y firma antes de cualquier trabajo extra.</span></span></div></li>
+    <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><div><b><span lang="en">Paid and left to pay</span><span lang="es">Lo pagado y lo que falta</span></b><span><span lang="en">Always clear, always the same number as ours.</span><span lang="es">Siempre claro y con el mismo número que nosotros.</span></span></div></li>
+   </ul>
+  </div>
+  <div class="rv">
+   <div class="mphone"><div class="scr">
+    <div class="nb"><small><span lang="en">Your project</span><span lang="es">Tu proyecto</span></small><b>Basement · Lehi</b></div>
+    <div class="prog"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#E7E1D7" stroke-width="7"/><circle id="pring" cx="32" cy="32" r="27" fill="none" stroke="#B8693A" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)"/><text x="32" y="37" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="17" fill="#1D2428">64%</text></svg><div><b style="font-weight:600"><span lang="en">Week 4 of 7</span><span lang="es">Semana 4 de 7</span></b><br><span style="color:var(--muted)"><span lang="en">On schedule</span><span lang="es">A tiempo</span></span></div></div>
+    <div class="steps">
+     <div class="d"><i></i><span lang="en">Framing</span><span lang="es">Estructura</span></div>
+     <div class="d"><i></i><span lang="en">Electrical and plumbing</span><span lang="es">Electricidad y plomería</span></div>
+     <div class="d"><i></i><span lang="en">City inspection passed</span><span lang="es">Inspección aprobada</span></div>
+     <div class="c"><i></i><span lang="en">Drywall</span><span lang="es">Drywall</span></div>
+     <div class="f"><i></i><span lang="en">Paint, floors and trim</span><span lang="es">Pintura, pisos y acabados</span></div>
+    </div>
+    <div class="co">
+     <small><span lang="en">Change order waiting for you</span><span lang="es">Cambio esperando tu firma</span></small>
+     <div class="r"><b style="font-weight:600"><span lang="en">Add wet bar</span><span lang="es">Agregar wet bar</span> · $3,850</b><button type="button" id="coBtn"><span lang="en">Approve</span><span lang="es">Aprobar</span></button></div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <p class="kick rv"><span lang="en">How it works</span><span lang="es">Cómo trabajamos</span></p>
+  <h2 class="rv"><span lang="en">Four steps. No guessing.</span><span lang="es">Cuatro pasos. Sin adivinar.</span></h2>
+  <div class="proc">
+   <div class="rv"><h3><span lang="en">Visit and design</span><span lang="es">Visita y diseño</span></h3><p><span lang="en">We measure, listen and draw a layout you can walk through on your phone.</span><span lang="es">Medimos, escuchamos y dibujamos un plano que puedes ver en tu celular.</span></p></div>
+   <div class="rv"><h3><span lang="en">Fixed bid and permit</span><span lang="es">Precio fijo y permiso</span></h3><p><span lang="en">One price in writing. We file the permit with your city.</span><span lang="es">Un solo precio por escrito. Tramitamos el permiso con tu ciudad.</span></p></div>
+   <div class="rv"><h3><span lang="en">Build with daily photos</span><span lang="es">Obra con fotos diarias</span></h3><p><span lang="en">Your project app shows progress, inspections and payments.</span><span lang="es">La app de tu proyecto muestra avance, inspecciones y pagos.</span></p></div>
+   <div class="rv"><h3><span lang="en">Walkthrough and warranty</span><span lang="es">Entrega y garantía</span></h3><p><span lang="en">We finish the punch list together and back the work for 2 years.</span><span lang="es">Revisamos los últimos detalles juntos y garantizamos el trabajo por 2 años.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band gal-band">
+ <div class="wrap">
+  <p class="kick rv"><span lang="en">Recent basements</span><span lang="es">Basements recientes</span></p>
+  <h2 class="rv"><span lang="en">Built across the valley</span><span lang="es">Hechos en todo el valle</span></h2>
+  <div class="gal">
+   <figure class="g1 rv"><img src="img/s6.webp" alt="Family room with wet bar" loading="lazy"><figcaption>Lehi · <span lang="en">Family room</span><span lang="es">Sala familiar</span></figcaption></figure>
+   <figure class="g2 rv"><img src="https://images.unsplash.com/photo-1759173084016-08b0fffd377c?w=700&amp;q=70&amp;auto=format&amp;fit=crop" alt="Game room with pool table" loading="lazy"><figcaption>Saratoga Springs · <span lang="en">Game room</span><span lang="es">Juegos</span></figcaption></figure>
+   <figure class="g3 rv"><img src="https://images.unsplash.com/photo-1778731660295-39adb1c0b172?w=700&amp;q=70&amp;auto=format&amp;fit=crop" alt="Wet bar with stools" loading="lazy"><figcaption>Orem · Wet bar</figcaption></figure>
+   <figure class="g4 rv"><img src="https://images.unsplash.com/photo-1646592491963-07ff7e7c31f7?w=700&amp;q=70&amp;auto=format&amp;fit=crop" alt="Office under the stairs" loading="lazy"><figcaption>Eagle Mountain · <span lang="en">Office</span><span lang="es">Oficina</span></figcaption></figure>
+   <figure class="g5 rv"><img src="https://images.unsplash.com/photo-1646592474273-86049d4f3575?w=700&amp;q=70&amp;auto=format&amp;fit=crop" alt="Laundry and bath" loading="lazy"><figcaption>Provo · <span lang="en">Rental unit</span><span lang="es">Para rentar</span></figcaption></figure>
+   <figure class="g6 rv"><img src="https://images.unsplash.com/photo-1646592474151-d3841bff594a?w=700&amp;q=70&amp;auto=format&amp;fit=crop" alt="Open room with wood floors" loading="lazy"><figcaption>Lehi</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="reviews">
+ <div class="wrap">
+  <p class="kick rv"><span lang="en">Clients</span><span lang="es">Clientes</span></p>
+  <h2 class="rv"><span lang="en">What families say</span><span lang="es">Lo que dicen las familias</span></h2>
+  <div class="revs">
+   <article class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p><span lang="en">"The app was the best part. I saw photos every afternoon and approved the wet bar from work."</span><span lang="es">"La app fue lo mejor. Veía fotos cada tarde y aprobé el wet bar desde el trabajo."</span></p><footer><b>Jenna R.</b> · Lehi</footer></article>
+   <article class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p><span lang="en">"Fixed price meant fixed price. Finished in seven weeks and passed every inspection the first time."</span><span lang="es">"Precio fijo de verdad. Terminaron en siete semanas y pasaron cada inspección a la primera."</span></p><footer><b>Mark T.</b> · Draper</footer></article>
+   <article class="rev rv"><div class="stars" aria-label="5 stars">★★★★★</div><p><span lang="en">"Me atendieron en español de principio a fin. Ahora rentamos el basement y se paga solo."</span><span lang="es">"Me atendieron en español de principio a fin. Ahora rentamos el basement y se paga solo."</span></p><footer><b>Luis y Ana G.</b> · Provo</footer></article>
+  </div>
+  <p class="sample"><span lang="en">Sample reviews for this concept site.</span><span lang="es">Reseñas de ejemplo para este sitio de muestra.</span></p>
+ </div>
+</section>
+
+<section class="band est" id="estimate">
+ <div class="wrap egrid">
+  <div>
+   <p class="kick rv"><span lang="en">Free estimate</span><span lang="es">Cotización gratis</span></p>
+   <h2 class="rv"><span lang="en">Tell us about your basement</span><span lang="es">Cuéntanos de tu basement</span></h2>
+   <p class="lead rv"><span lang="en">Takes 30 seconds. We call or text you back the same day, in English or Spanish.</span><span lang="es">Toma 30 segundos. Te llamamos o escribimos el mismo día, en inglés o español.</span></p>
+  </div>
+  <form class="q rv" id="q" novalidate>
+   <fieldset><legend><span lang="en">What do you want down there?</span><span lang="es">¿Qué quieres en tu basement?</span></legend>
+    <div class="chips">
+     <label><input type="checkbox" checked><span><span lang="en">Bedrooms</span><span lang="es">Recámaras</span></span></label>
+     <label><input type="checkbox"><span><span lang="en">Bathroom</span><span lang="es">Baño</span></span></label>
+     <label><input type="checkbox" checked><span><span lang="en">Family room</span><span lang="es">Sala familiar</span></span></label>
+     <label><input type="checkbox"><span>Wet bar</span></label>
+     <label><input type="checkbox"><span><span lang="en">Theater</span><span lang="es">Cine</span></span></label>
+     <label><input type="checkbox"><span><span lang="en">Rental apartment</span><span lang="es">Para rentar</span></span></label>
+    </div>
+   </fieldset>
+   <div class="range"><label for="sq" style="font-weight:600"><span lang="en">About how big?</span><span lang="es">¿Más o menos de qué tamaño?</span></label><output id="sqo">1,000 sq ft</output><input id="sq" type="range" min="400" max="2500" step="50" value="1000"></div>
+   <div class="row">
+    <label class="f"><span lang="en">Name</span><span lang="es">Nombre</span><input type="text" autocomplete="name" required></label>
+    <label class="f"><span lang="en">Phone</span><span lang="es">Teléfono</span><input type="tel" autocomplete="tel" required></label>
+   </div>
+   <label class="f"><span lang="en">City</span><span lang="es">Ciudad</span><input type="text" placeholder="Lehi, Draper, Provo..."></label>
+   <button class="btn" type="submit"><span lang="en">Send my request</span><span lang="es">Enviar</span></button>
+   <div class="done" role="status"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2E7D4F"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span lang="en">Request received</span><span lang="es">Recibimos tu solicitud</span></h3><p style="color:var(--muted);margin-top:8px"><span lang="en">This is a concept site, so nothing was sent. On a real site, the owner gets this on their phone right away.</span><span lang="es">Este es un sitio de muestra, así que no se envió nada. En un sitio real, al dueño le llega al celular al instante.</span></p></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <p class="kick rv" style="justify-content:center"><span lang="en">Questions</span><span lang="es">Preguntas</span></p>
+  <h2 class="rv" style="text-align:center"><span lang="en">Before you call</span><span lang="es">Antes de llamar</span></h2>
+  <div class="faq">
+   <details class="rv"><summary><span lang="en">How long does a basement take?</span><span lang="es">¿Cuánto tarda un basement?</span></summary><p><span lang="en">Most full finishes take 6 to 8 weeks after the permit is approved. Your project app shows the schedule day by day.</span><span lang="es">La mayoría toma de 6 a 8 semanas después de aprobar el permiso. La app de tu proyecto muestra el calendario día por día.</span></p></details>
+   <details class="rv"><summary><span lang="en">Do you pull the permit?</span><span lang="es">¿Ustedes sacan el permiso?</span></summary><p><span lang="en">Yes. We draw the plans, file the permit and meet every inspector.</span><span lang="es">Sí. Hacemos los planos, tramitamos el permiso y atendemos cada inspección.</span></p></details>
+   <details class="rv"><summary><span lang="en">Can I rent out my basement?</span><span lang="es">¿Puedo rentar mi basement?</span></summary><p><span lang="en">Many Utah cities allow it. We check your city's rules before we design anything.</span><span lang="es">Muchas ciudades de Utah lo permiten. Revisamos las reglas de tu ciudad antes de diseñar.</span></p></details>
+   <details class="rv"><summary><span lang="en">How do payments work?</span><span lang="es">¿Cómo son los pagos?</span></summary><p><span lang="en">Small deposit, then payments tied to finished stages. You see every one in the app.</span><span lang="es">Un depósito pequeño y después pagos por etapa terminada. Los ves todos en la app.</span></p></details>
+  </div>
+ </div>
+</section>
+
+<footer class="site">
+ <div class="wrap">
+  <div><b>Cedar &amp; Slate Basements</b><span lang="en">Basement finishing in Utah County and Salt Lake County.</span><span lang="es">Terminamos basements en Utah County y Salt Lake County.</span></div>
+  <div><b><span lang="en">Contact</span><span lang="es">Contacto</span></b>801-555-0142<br>hello@cedarandslate.example</div>
+  <div><b><span lang="en">Hours</span><span lang="es">Horario</span></b><span lang="en">Mon to Sat, 7am to 6pm</span><span lang="es">Lunes a sábado, 7am a 6pm</span></div>
+  <p class="fine"><span lang="en">Cedar &amp; Slate Basements is a fictional business. This concept site was designed and built by Obra Digital. Basement images were generated for this example; other photos from Unsplash.</span><span lang="es">Cedar &amp; Slate Basements es un negocio ficticio. Este sitio de muestra fue diseñado y hecho por Obra Digital. Las imágenes del basement se generaron para este ejemplo; las demás fotos son de Unsplash.</span></p>
+ </div>
+</footer>
+
+<div class="mbar"><a class="c" href="tel:+18015550142"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span lang="en">Call</span><span lang="es">Llamar</span></a><a class="e" href="#estimate"><span lang="en">Free estimate</span><span lang="es">Cotización gratis</span></a></div>
+
+<script>
+(function(){
+ var L='en';try{var q=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('obraLang');L=q==='es'||q==='en'?q:(s==='es'||s==='en'?s:(/^es\b/i.test(navigator.language||'')?'es':'en'))}catch(e){}
+ function set(l){L=l;document.documentElement.lang=l;try{localStorage.setItem('obraLang',l)}catch(e){}document.querySelectorAll('.lg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});upd()}
+ document.querySelectorAll('.lg button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+ window.addEventListener('message',function(e){if(e.data&&e.data.obraLang)set(e.data.obraLang)});
+ // before / after
+ var ba=document.getElementById('ba'),drag=false;
+ function pos(x){var r=ba.getBoundingClientRect(),p=Math.max(2,Math.min(98,(x-r.left)/r.width*100));ba.style.setProperty('--p',p+'%');ba.setAttribute('aria-valuenow',Math.round(p))}
+ ba.addEventListener('pointerdown',function(e){drag=true;ba.setPointerCapture(e.pointerId);pos(e.clientX);stop()});
+ ba.addEventListener('pointermove',function(e){if(drag)pos(e.clientX)});
+ ba.addEventListener('pointerup',function(){drag=false});
+ ba.addEventListener('keydown',function(e){var v=+ba.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();var n=Math.max(2,Math.min(98,v+(e.key==='ArrowLeft'?-5:5)));ba.style.setProperty('--p',n+'%');ba.setAttribute('aria-valuenow',n)}});
+ var t0=null,raf=0,demo=true;
+ function stop(){demo=false;cancelAnimationFrame(raf)}
+ function sweep(t){if(!demo)return;if(t0===null)t0=t;var k=(t-t0)/3200;var p=50+38*Math.sin(k*Math.PI*2)*Math.exp(-k*.35);ba.style.setProperty('--p',p+'%');if(k<4)raf=requestAnimationFrame(sweep);else ba.style.setProperty('--p','50%')}
+ // estimate
+ var sq=document.getElementById('sq'),sqo=document.getElementById('sqo');
+ function upd(){sqo.textContent=(+sq.value).toLocaleString('en-US')+(L==='es'?' pies²':' sq ft')}
+ sq.addEventListener('input',upd);
+ document.getElementById('q').addEventListener('submit',function(e){e.preventDefault();this.classList.add('sent')});
+ // change order
+ var co=document.getElementById('coBtn');co.addEventListener('click',function(){co.classList.add('ok');co.innerHTML='<span lang="en">Approved ✓</span><span lang="es">Aprobado ✓</span>'});
+ // reveal
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);if(en.target.id==='ba'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(function(){raf=requestAnimationFrame(sweep)},500);if(en.target.querySelector&&en.target.querySelector('#pring'))setTimeout(function(){document.getElementById('pring').style.strokeDashoffset=169.6*(1-.64)},300)}})},{threshold:.15});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ set(L);
+})();
+</script>
+</body>
+</html>
