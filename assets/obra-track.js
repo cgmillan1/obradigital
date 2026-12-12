@@ -37,12 +37,48 @@
   var lang = (q && q.get('lang')) === 'es' ? 'es' : 'en';
   var dev = window.matchMedia && matchMedia('(pointer:coarse)').matches ? 'm' : 'd';
 
-  var params = { d: demo, n: name, p: page, v: vid, dev: dev, l: lang, r: ref };
-  if (q && q.get('prueba') === '1') params.test = '1';
-  var url = EXEC + '?' + new URLSearchParams(params).toString();
-  try {
-    fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () { new Image().src = url; });
-  } catch (e) {
-    new Image().src = url;
+  // Bots y rastreadores no cuentan como visitas.
+  var ua = navigator.userAgent || '';
+  if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|ia_archiver|bingpreview/i.test(ua)) return;
+
+  function send(d, n, p) {
+    var params = { d: d, n: n, p: p, v: vid, dev: dev, l: lang, r: ref };
+    if (q && q.get('prueba') === '1') params.test = '1';
+    var url = EXEC + '?' + new URLSearchParams(params).toString();
+    try {
+      fetch(url, { mode: 'no-cors', keepalive: true }).catch(function () { new Image().src = url; });
+    } catch (e) {
+      new Image().src = url;
+    }
   }
+
+  // La visita se cuenta solo si la página sigue abierta y visible 2.5 s (los bots suelen irse antes).
+  var counted = false;
+  function countVisit() {
+    if (counted || document.visibilityState !== 'visible') return;
+    counted = true; send(demo, name, page);
+  }
+  setTimeout(countVisit, 2500);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(countVisit, 2500); });
+
+  // Eventos: hasta dónde bajó y qué botones tocó. Llegan con Demo = "<demo>-evt" para no mezclarse con las visitas.
+  var sent = {};
+  var evtDemo = (demo + '-evt').slice(0, 40);
+  window.obraEvt = function (what) {
+    if (!counted || sent[what]) return;
+    sent[what] = 1; send(evtDemo, String(what).slice(0, 40), page);
+  };
+  var marks = [25, 50, 75, 100];
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h <= 0) return;
+    var pct = (scrollY / h) * 100;
+    marks.forEach(function (m) { if (pct >= m - 2) window.obraEvt('scroll-' + m); });
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-evt],a[href^="tel:"],a[href*="wa.me"],a[href*="/book/"],a[href^="book/"]');
+    if (!a) return;
+    var k = a.dataset.evt || (/^tel:/.test(a.getAttribute('href')) ? 'call' : /wa\.me/.test(a.href) ? 'whatsapp' : 'book');
+    window.obraEvt(k);
+  });
 })();
