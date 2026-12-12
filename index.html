@@ -68,8 +68,8 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap;fl
 .hero h1 em{font-style:normal;color:var(--or)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rot{display:inline-grid;max-width:100%;vertical-align:top}
-.rot>span{grid-area:1/1;opacity:0;transform:translateY(.25em);transition:opacity .45s,transform .45s}
-.rot>span.on{opacity:1;transform:none}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(-.2em);transition:opacity .22s ease-in,transform .22s ease-in}
+.rot>span.on{opacity:1;transform:none;transition:opacity .35s ease-out .24s,transform .35s cubic-bezier(.2,.8,.2,1) .24s}
 .btn.glow{position:relative;overflow:hidden;isolation:isolate}
 .btn.glow::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-2;background:conic-gradient(transparent 72%,#F26B1D,#fff);animation:girar 4s linear infinite}
 .btn.glow::after{content:"";position:absolute;inset:2px;border-radius:8px;background:var(--or);z-index:-1}
@@ -316,6 +316,42 @@ footer img{height:22px;width:auto}
 .dtile:hover .pv,.dtile:focus-visible .pv{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
 .dtile h3{color:#fff;font:800 22px Archivo,sans-serif;margin:18px 0 4px}.dtile p{color:#B5B0AA;margin:0}.dtile .go{display:inline-block;margin-top:10px;color:#F26B1D;font-weight:600}
 @media (max-width:900px){.dgal{grid-template-columns:1fr}}
+
+/* contacto rápido */
+.lead-band{background:var(--or);color:#1C1C1E}
+.lead-band .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.lead-band h2{color:#1C1C1E}.lead-band .label{color:#1C1C1E}.lead-band .label i{background:#1C1C1E}
+.lead-band .lead{color:#2a2016}
+.me{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:15px;line-height:1.45}
+.me .av{width:58px;height:58px;border-radius:50%;flex:none;background:#1C1C1E url(assets/obra-avatar.png) center/cover;border:3px solid #1C1C1E}
+.qf{background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.18);display:grid;gap:12px}
+.qf label{display:grid;gap:6px;font:600 14px Inter,system-ui,sans-serif;color:#1C1C1E}
+.qf input{font:400 16px Inter,system-ui,sans-serif;min-height:48px;border:1.5px solid #d9d4cd;border-radius:12px;padding:0 14px;background:#faf8f5;color:#1C1C1E}
+.qf input:focus{outline:none;border-color:#1C1C1E;background:#fff}
+.qf .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qf .opts label{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid #d9d4cd;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.qf .opts input{min-height:auto;width:18px;height:18px;accent-color:#F26B1D}
+.qf .opts label:has(input:checked){border-color:#F26B1D;background:#fff4ec}
+.qf button{min-height:52px;border:0;border-radius:14px;background:#1C1C1E;color:#fff;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.qf button[aria-busy=true]{opacity:.7}
+.qf small{color:#6b655e;font-size:13px;line-height:1.4}
+.qf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.qf .ok{display:none;text-align:center;padding:18px 6px}
+.qf.done>*{display:none}.qf.done .ok{display:block}
+.qf .ok b{display:block;font:900 24px Archivo,sans-serif;margin-bottom:6px}
+.qf .err{color:#b3261e;font-size:14px;min-height:0}
+.dlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #3a3a3e;color:#fff;text-decoration:none;font-weight:600}
+.dlinks a:hover{border-color:var(--or)}
+@media(max-width:900px){.lead-band .wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:420px){.qf .opts{grid-template-columns:1fr}}
+/* botones de al menos 44 px */
+nav.top .lang button{min-height:40px}
+nav.top .btn{min-height:44px}
+.dash aside button{min-height:44px}
+footer a{display:inline-block;padding:10px 2px}
+@media(max-width:700px){#how .why{display:none}#dashboard>.wrap>.browser,#dashboard .dnote{display:none}.case ul li:nth-child(n+4){display:none}}
+@media(max-width:560px){.hero .chips{display:none}.hero .lead{font-size:16px}.stage{height:360px}}
 </style>
 </head>
 <body>
@@ -334,7 +370,7 @@ footer img{height:22px;width:auto}
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
-    <a class="btn or cta" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></a>
+    <a class="btn or cta" href="#contacto" data-evt="cta-nav"><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></a>
   </div>
 </nav>
 
@@ -342,11 +378,11 @@ footer img{height:22px;width:auto}
   <video class="bgvid" src="assets/video/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="wrap">
     <div>
-      <p class="label"><i></i><span lang="en">Obra Digital · Eagle Mountain, Utah</span><span lang="es">Obra Digital · Eagle Mountain, Utah</span></p>
+      <p class="label"><i></i><span lang="en">Obra Digital · West Jordan, Utah</span><span lang="es">Obra Digital · West Jordan, Utah</span></p>
       <h1><span lang="en">Websites and job apps <em><span class="sr">built for contractors.</span><span class="rot" aria-hidden="true"><span class="on">built for contractors.</span><span>that win estimates.</span><span>clients actually open.</span></span></em></span><span lang="es">Páginas web y apps <em><span class="sr">para contratistas.</span><span class="rot" aria-hidden="true"><span class="on">para contratistas.</span><span>que cotizan por ti.</span><span>que sí se usan.</span></span></em></span></h1>
       <p class="lead"><span lang="en">Roofing, landscaping, decks, HVAC, painting, basements and remodels. A site that looks great on a phone, speaks English and Spanish, and turns visits into estimate requests. Plus an app your clients use to follow their project.</span><span lang="es">Techos, landscaping, decks, HVAC, pintura, basements y remodelaciones. Un sitio que se ve bien en el teléfono, habla inglés y español, y convierte visitas en pedidos de cotización. Más una app para que tus clientes sigan su proyecto.</span></p>
       <div class="ctas">
-        <a class="btn or glow" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Get a free concept for your business</span><span lang="es">Pide un concepto gratis de tu negocio</span></a>
+        <a class="btn or glow" href="#contacto" data-evt="cta-hero"><span lang="en">Get a free concept for your business</span><span lang="es">Pide un concepto gratis de tu negocio</span></a>
         <a class="btn gh" href="#concepts"><span lang="en">See examples</span><span lang="es">Ver ejemplos</span></a>
       </div>
       <ul class="chips">
@@ -473,6 +509,32 @@ footer img{height:22px;width:auto}
   </div>
 </section>
 
+
+<section class="band lead-band" id="contacto">
+  <div class="wrap">
+    <div>
+      <p class="label"><i></i><span lang="en">Free, no obligation</span><span lang="es">Gratis y sin compromiso</span></p>
+      <h2><span lang="en">Want to see your business like this?</span><span lang="es">¿Quieres ver tu negocio así?</span></h2>
+      <p class="lead"><span lang="en">Leave your name and number. I'll send you a free concept of your new site, or a short video with what I would change on the one you have.</span><span lang="es">Deja tu nombre y tu número. Te mando un concepto gratis de tu nuevo sitio, o un video corto con lo que le cambiaría al que ya tienes.</span></p>
+      <div class="me"><span class="av" aria-hidden="true"></span><span><span lang="en"><b>You talk directly to me, Cristian.</b> I build every site myself and reply the same day, in English or Spanish.</span><span lang="es"><b>Hablas directo conmigo, Cristian.</b> Yo hago cada sitio y respondo el mismo día, en inglés o español.</span></span></div>
+    </div>
+    <form class="qf" novalidate data-form="1">
+      <label><span><span lang="en">Your name</span><span lang="es">Tu nombre</span></span><input name="name" autocomplete="name" required></label>
+      <label><span><span lang="en">Phone</span><span lang="es">Teléfono</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label><span><span lang="en">Business name or current website</span><span lang="es">Nombre del negocio o tu página actual</span></span><input name="biz" autocomplete="organization"></label>
+      <div class="opts" role="radiogroup">
+        <label><input type="radio" name="want" value="concept" checked><span><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></span></label>
+        <label><input type="radio" name="want" value="video"><span><span lang="en">Video review of my site</span><span lang="es">Revisión en video de mi página</span></span></label>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" role="alert"></p>
+      <button type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
+      <small><span lang="en">No spam and no sales calls. I only use your number to reply to this.</span><span lang="es">Sin spam ni llamadas de venta. Uso tu número solo para responderte.</span></small>
+      <div class="ok" role="status"><b><span lang="en">Got it, thanks!</span><span lang="es">¡Listo, gracias!</span></b><span class="okmsg"></span></div>
+    </form>
+  </div>
+</section>
+
 <section class="band dark" id="app">
   <div class="wrap app">
     <div>
@@ -505,22 +567,10 @@ footer img{height:22px;width:auto}
       <div><b><span lang="en">No monthly software stack</span><span lang="es">Sin pagar varias apps al mes</span></b><p><span lang="en">Leads, jobs, photos, signatures and payments together, connected to your website.</span><span lang="es">Clientes, obras, fotos, firmas y pagos juntos, conectados a tu sitio.</span></p></div>
     </div>
     <p class="dnote" style="color:#8d8882"><span lang="en">Example data. Already running in production for Grupo Sonec and Caccer Motorsports.</span><span lang="es">Datos de ejemplo. Ya funciona en uso real para Grupo Sonec y Caccer Motorsports.</span></p>
-  </div>
+      <div class="dlinks"><span style="align-self:center;color:#B5B0AA"><span lang="en">More live dashboard demos:</span><span lang="es">Más paneles de ejemplo:</span></span><a href="dashboards/grove/">Grove&nbsp;·&nbsp;<span lang="en">landscaping</span><span lang="es">jardinería</span></a><a href="dashboards/claret/">Claret&nbsp;·&nbsp;<span lang="en">remodeling sales</span><span lang="es">ventas de remodelación</span></a><a href="dashboards/ledger/">Ledger&nbsp;·&nbsp;<span lang="en">roofing money</span><span lang="es">dinero de techos</span></a></div>
+</div>
 </section>
 
-
-<section class="band dark" id="dashboards" style="border-top:1px solid #2c2c30">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">Dashboards</span><span lang="es">Paneles</span></p>
-    <h2 style="color:#fff"><span lang="en">Your numbers, in your colors.</span><span lang="es">Tus números, con tus colores.</span></h2>
-    <p class="lead"><span lang="en">Every business tracks something different. A landscaper watches crews and routes, a remodeler watches leads, a roofer watches profit per job. I design the dashboard around what you need to see each morning. Open one and click around: these are live demos.</span><span lang="es">Cada negocio mide algo distinto. Un jardinero sigue cuadrillas y rutas, un remodelador sigue clientes, un roofer sigue la ganancia por trabajo. Diseño el panel alrededor de lo que necesitas ver cada mañana. Abre uno y haz clic: son demos en vivo.</span></p>
-    <div class="dgal">
-      <a class="dtile" href="dashboards/grove/"><div class="pv"><iframe src="dashboards/grove/" title="Grove dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Grove</h3><p><span lang="en">Crew operations for a landscaping company: jobs, hours per crew and today's route.</span><span lang="es">Operación de cuadrillas para jardinería: trabajos, horas por cuadrilla y la ruta de hoy.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
-      <a class="dtile" href="dashboards/claret/"><div class="pv"><iframe src="dashboards/claret/" title="Claret dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Claret</h3><p><span lang="en">Sales for a remodeler: leads by stage, win rate and who to call today.</span><span lang="es">Ventas para un remodelador: clientes por etapa, tasa de cierre y a quién llamar hoy.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
-      <a class="dtile" href="dashboards/ledger/"><div class="pv"><iframe src="dashboards/ledger/" title="Ledger dashboard preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div><h3>Ledger</h3><p><span lang="en">Money for a roofer: revenue against expenses, profit per job and taxes set aside.</span><span lang="es">Dinero para un roofer: ingresos contra gastos, ganancia por trabajo y apartado para impuestos.</span></p><span class="go"><span lang="en">Open live demo</span><span lang="es">Abrir demo en vivo</span></span></a>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="how">
   <div class="wrap">
@@ -535,19 +585,40 @@ footer img{height:22px;width:auto}
     <div class="why">
       <div><h3><span lang="en">Bilingual from day one</span><span lang="es">Bilingüe desde el primer día</span></h3><p><span lang="en">Reach the Spanish-speaking homeowners your competitors miss.</span><span lang="es">Llega a los clientes hispanos que tu competencia no atiende.</span></p></div>
       <div><h3><span lang="en">Made for the phone</span><span lang="es">Hecho para el teléfono</span></h3><p><span lang="en">Most people find contractors on their phone. Your site loads fast and the call button is always there.</span><span lang="es">Casi todos buscan contratistas en el teléfono. Tu sitio carga rápido y el botón de llamar siempre está a mano.</span></p></div>
-      <div><h3><span lang="en">Local and direct</span><span lang="es">Local y directo</span></h3><p><span lang="en">You talk to the person who builds it, here in Utah County.</span><span lang="es">Hablas con quien lo construye, aquí en Utah County.</span></p></div>
+      <div><h3><span lang="en">Local and direct</span><span lang="es">Local y directo</span></h3><p><span lang="en">You talk to the person who builds it, here in Utah.</span><span lang="es">Hablas con quien lo construye, aquí en Utah.</span></p></div>
     </div>
   </div>
 </section>
 
-<section class="band dark final">
+
+<section class="band lead-band" id="contacto2">
   <div class="wrap">
-    <h2><span lang="en">Want to see your business like this?</span><span lang="es">¿Quieres ver tu negocio así?</span></h2>
-    <p class="lead"><span lang="en">Tell me your business name and I'll build a free concept with your own photos. You only pay if you decide to move forward.</span><span lang="es">Dime el nombre de tu negocio y armo un concepto gratis con tus propias fotos. Solo pagas si decides seguir.</span></p>
-    <div class="ctas">
-      <a class="btn or" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Book a 15-minute call</span><span lang="es">Agenda una llamada de 15 minutos</span></a>
-      <a class="btn gh" href="tel:+18017194237"><span lang="en">Call or text</span><span lang="es">Llama o escribe</span> 801-719-4237</a>
+    <div>
+      <p class="label"><i></i><span lang="en">Free, no obligation</span><span lang="es">Gratis y sin compromiso</span></p>
+      <h2><span lang="en">Let's start with your free concept.</span><span lang="es">Empecemos con tu concepto gratis.</span></h2>
+      <p class="lead"><span lang="en">Leave your name and number. I'll send you a free concept of your new site, or a short video with what I would change on the one you have.</span><span lang="es">Deja tu nombre y tu número. Te mando un concepto gratis de tu nuevo sitio, o un video corto con lo que le cambiaría al que ya tienes.</span></p>
+      <div class="me"><span class="av" aria-hidden="true"></span><span><span lang="en"><b>You talk directly to me, Cristian.</b> I build every site myself and reply the same day, in English or Spanish.</span><span lang="es"><b>Hablas directo conmigo, Cristian.</b> Yo hago cada sitio y respondo el mismo día, en inglés o español.</span></span></div>
     </div>
+    <form class="qf" novalidate data-form="2">
+      <label><span><span lang="en">Your name</span><span lang="es">Tu nombre</span></span><input name="name" autocomplete="name" required></label>
+      <label><span><span lang="en">Phone</span><span lang="es">Teléfono</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label><span><span lang="en">Business name or current website</span><span lang="es">Nombre del negocio o tu página actual</span></span><input name="biz" autocomplete="organization"></label>
+      <div class="opts" role="radiogroup">
+        <label><input type="radio" name="want" value="concept" checked><span><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></span></label>
+        <label><input type="radio" name="want" value="video"><span><span lang="en">Video review of my site</span><span lang="es">Revisión en video de mi página</span></span></label>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" role="alert"></p>
+      <button type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
+      <small><span lang="en">No spam and no sales calls. I only use your number to reply to this.</span><span lang="es">Sin spam ni llamadas de venta. Uso tu número solo para responderte.</span></small>
+      <div class="ok" role="status"><b><span lang="en">Got it, thanks!</span><span lang="es">¡Listo, gracias!</span></b><span class="okmsg"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="band dark final" style="padding-top:40px;padding-bottom:40px">
+  <div class="wrap">
+    <p class="lead" style="margin:0"><span lang="en">Rather talk now?</span><span lang="es">¿Prefieres hablar ahora?</span> <a href="tel:+18017194237" style="color:var(--or);font-weight:700" data-evt="call-final"><span lang="en">Call or text</span><span lang="es">Llama o escribe</span> 801-719-4237</a> · <a href="book/?from=home&amp;n=Obra%20Digital%20site" style="color:#fff" data-evt="book-final"><span lang="en">Book a 15-minute call</span><span lang="es">Agenda una llamada de 15 minutos</span></a></p>
   </div>
 </section>
 
@@ -560,7 +631,7 @@ footer img{height:22px;width:auto}
   </div>
 </footer>
 
-<a class="btn or stickycta" href="book/?from=home&amp;n=Obra%20Digital%20site"><span lang="en">Get a free concept</span><span lang="es">Pide tu concepto gratis</span></a>
+<a class="btn or stickycta" href="#contacto" data-evt="cta-sticky"><span lang="en">Get a free concept</span><span lang="es">Pide tu concepto gratis</span></a>
 
 <script>
 (function(){
@@ -715,6 +786,44 @@ footer img{height:22px;width:auto}
 
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+
+<script>
+/* Formulario corto de contacto.
+   LEAD_URL: la URL /exec del Apps Script con doPost (ver tools/leads-apps-script.gs). Mientras esté vacía,
+   el formulario abre WhatsApp con el mensaje armado, para que ningún contacto se pierda. */
+(function(){
+  var LEAD_URL='';
+  var WA='18017194237';
+  function es(){return (document.documentElement.lang||'en').indexOf('es')===0}
+  document.querySelectorAll('form.qf').forEach(function(f){
+    var t0=Date.now();
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var d=Object.fromEntries(new FormData(f).entries()), err=f.querySelector('.err');
+      if(d.website||Date.now()-t0<2500)return;                 /* trampa para bots */
+      var tel=(d.phone||'').replace(/[^0-9]/g,'');
+      if(!d.name.trim()||tel.length<10){err.textContent=es()?'Escribe tu nombre y un teléfono de 10 dígitos.':'Please add your name and a 10-digit phone number.';return}
+      err.textContent='';
+      var want=d.want==='video'?(es()?'revisión en video de mi página':'video review of my site'):(es()?'concepto gratis':'free concept');
+      var btn=f.querySelector('button');btn.setAttribute('aria-busy','true');
+      var lead={name:d.name.trim(),phone:d.phone.trim(),biz:(d.biz||'').trim(),want:d.want,lang:es()?'es':'en',form:f.dataset.form,page:location.pathname};
+      window.obraEvt&&obraEvt('lead-'+d.want);
+      var msg=f.querySelector('.okmsg');
+      if(LEAD_URL){
+        fetch(LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(lead)}).catch(function(){});
+        msg.textContent=es()?'Te escribo hoy mismo al número que dejaste.':"I'll text you today at the number you left.";
+      }else{
+        var txt=(es()?'Hola Cristian, soy ':'Hi Cristian, this is ')+lead.name+(lead.biz?' ('+lead.biz+')':'')+'. '+(es()?'Quiero: ':'I would like: ')+want+'. '+(es()?'Mi teléfono: ':'My phone: ')+lead.phone;
+        window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+        msg.textContent=es()?'Se abrió WhatsApp con tu mensaje listo. Solo toca enviar.':'WhatsApp opened with your message ready. Just tap send.';
+      }
+      f.classList.add('done');
+    });
+  });
+  /* en esta página, "Concepto gratis" de la barra fija baja al formulario */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.obar a.go');if(a){e.preventDefault();document.getElementById('contacto').scrollIntoView({behavior:'smooth'});window.obraEvt&&obraEvt('cta-bar')}});
 })();
 </script>
 <script src="assets/contact-bar.js" data-from="home" defer></script>
