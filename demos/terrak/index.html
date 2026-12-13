@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERRAK Motorcycles · Concept demo by Obra Digital</title>
+<meta name="description" content="A concept motorcycle dealer website with a 3D color builder, made by Obra Digital to show what we build. TERRAK is a fictional brand.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2f6bff;--b2:#7fa6ff;--ink:#07080c;--w:#f3f5fa;--or:#ff6a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--w);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+section{position:relative;min-height:100vh;overflow:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#07080c66,#07080c00 35%,#07080cdd)}
+.H{font-weight:900;text-transform:uppercase;font-style:italic;letter-spacing:-.02em;line-height:.95}
+.H .bl{color:var(--b)}
+.btn{display:inline-block;background:var(--b);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;font-size:14px;text-decoration:none;border:0;cursor:pointer}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 3.4vw;background:linear-gradient(#07080ccc,#07080c00)}
+.logo{font-weight:900;font-style:italic;font-size:22px;letter-spacing:.04em}.logo b{color:var(--b)}
+.links{display:flex;gap:26px;font-size:13px;font-weight:600;opacity:.85}.links a{color:inherit;text-decoration:none}
+.small{font-size:11px;letter-spacing:.18em;font-weight:700;opacity:.7;text-transform:uppercase}
+.obra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;background:#161412f2;border:1px solid #ffffff22;border-radius:999px;padding:8px 8px 8px 18px;font-size:13px;font-weight:700;color:#f3efe9;box-shadow:0 12px 40px #000a;white-space:nowrap;max-width:94vw}
+.obra a{background:var(--or);color:#161412;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:900}
+#s1 .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18px}
+#s1 .H{font-size:clamp(58px,10vw,170px);line-height:1}
+#s1 .sub{margin-top:18px;font-size:16px;opacity:.85}
+#s1 .bg{filter:blur(2px) brightness(.85);animation:zoom 6s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1.03)}}
+#cover{position:absolute;inset:0;background:#000;z-index:5;pointer-events:none;animation:open 1.6s .4s ease forwards}
+@keyframes open{to{opacity:0;visibility:hidden}}
+.spark{position:absolute;left:50%;top:48%;width:300px;height:4px;margin-left:-150px;border-radius:4px;background:linear-gradient(90deg,#0000,var(--b2),#fff,var(--b2),#0000);box-shadow:0 0 30px var(--b);animation:spark 1.2s ease-out both}
+@keyframes spark{from{transform:scaleX(.1);opacity:0}40%{opacity:1}to{transform:scaleX(1);opacity:0}}
+#s2 .txt{position:absolute;left:5vw;right:5vw;bottom:12vh;max-width:520px}
+#s2 .H{font-size:clamp(44px,6vw,92px)}
+#s2 p{margin-top:14px;font-size:15px;opacity:.85;line-height:1.5}
+#s3{background:radial-gradient(80% 60% at 50% 70%,#13204a,#07080c)}
+#s3 .H{position:absolute;top:13vh;left:5vw;font-size:clamp(40px,5vw,80px);z-index:2}
+#s3 .bg{top:24vh}
+#s3 .names{position:absolute;bottom:7vh;left:5vw;right:5vw;display:flex;justify-content:space-between;font-weight:800;font-style:italic;font-size:15px;text-transform:uppercase}
+#s4{background:linear-gradient(180deg,#0b0d14,#141824)}
+#s4 .num{position:absolute;z-index:2;left:3vw;top:12vh;font-size:clamp(160px,26vw,420px);font-weight:900;font-style:italic;color:#ffffff10;-webkit-text-stroke:2px #ffffff22;line-height:.8;pointer-events:none}
+#s4 .bike{position:absolute;left:0;right:28vw;top:0;bottom:0;background-size:cover;background-position:center;-webkit-mask:linear-gradient(90deg,#000 70%,#0000);mask:linear-gradient(90deg,#000 70%,#0000);transition:filter .5s}
+#s4 .panel{position:absolute;right:3vw;top:14vh;width:min(380px,30vw);background:#0b0d14ee;border:1px solid #ffffff1a;border-radius:18px;padding:22px;z-index:3}
+#s4 .panel h3{font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase}
+#s4 .price{color:var(--b2);font-weight:800;margin:6px 0 14px}
+.sw{display:flex;gap:10px;margin:10px 0 16px}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid #0000;cursor:pointer}.sw button.on{border-color:#fff}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-bottom:16px}.spec div{background:#ffffff0d;border-radius:10px;padding:10px}.spec b{display:block;font-size:17px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs span{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;background:#ffffff12}.tabs span.on{background:#fff;color:#000}
+#s5{background:#e9edf5;perspective:700px;min-height:90vh}
+.wall{position:absolute;top:0;height:100%;width:140vw;transform-style:preserve-3d}
+.wl{left:50%;transform-origin:0 50%;transform:translateX(-30vw) rotateY(78deg)}
+.wr{right:50%;transform-origin:100% 50%;transform:translateX(30vw) rotateY(-78deg)}
+.wall .pat{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--b) 0 120px,#fff 120px 260px,#101420 260px 300px,#fff 300px 520px)}
+.wall .chk{position:absolute;top:0;bottom:0;width:260px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/60px 60px}
+.wall .big{position:absolute;top:22%;font-size:300px;font-weight:900;font-style:italic;color:#101420;white-space:nowrap;text-transform:uppercase}
+#s5 .floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:60%;background:repeating-linear-gradient(0deg,#1a1d26 0 40px,#22262f 40px 80px);transform:rotateX(80deg);transform-origin:50% 100%}
+#s5 .bar{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#07080ccc;border-radius:999px;padding:6px}
+#s5 .bar span{font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;color:#fff}#s5 .bar span.on{background:var(--b)}
+#s6{background:#f3f5fa;color:#0b0d14;min-height:auto;padding-bottom:8vh}
+#s6 .H{font-size:clamp(56px,8vw,130px);padding:12vh 5vw 0}
+#s6 .row{display:flex;gap:4vw;padding:2vh 5vw;align-items:center}
+#s6 .rate{font-size:44px;font-weight:900}#s6 .rate small{font-size:14px;display:block;font-weight:600;opacity:.6}
+#s6 .tick{background:var(--b);color:#fff;font-weight:900;font-style:italic;font-size:22px;white-space:nowrap;padding:14px 0;margin:3vh 0;overflow:hidden}
+#s6 .tick div{display:inline-block;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+#s6 .adv{display:flex;align-items:center;gap:3vw;padding:0 5vw}
+#s6 .adv .H{padding:0;color:var(--b)}
+#s6 .adv .im{flex:1;height:30vh;border-radius:18px;background-size:cover;background-position:center}
+#s7{background:#0b0d14;min-height:auto;padding-bottom:10vh}
+#s7 .H{padding:12vh 5vw 3vh;font-size:clamp(40px,5vw,80px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 5vw}
+.card{background:#141824;border-radius:18px;overflow:hidden}.card .im{height:34vh;background-size:cover;background-position:center;transition:transform .6s}.card:hover .im{transform:scale(1.04)}
+.card .c{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-style:italic;text-transform:uppercase;gap:10px}
+.card .c small{display:block;font-style:normal;font-weight:600;font-size:12px;opacity:.6;text-transform:none}
+#s8 .H{position:absolute;left:5vw;bottom:10vh;font-size:clamp(40px,5vw,84px)}
+#s9{background:#f3f5fa;color:#0b0d14;min-height:auto;padding-bottom:10vh}
+#s9 .H{padding:12vh 5vw 3vh;font-size:clamp(44px,6vw,96px)}
+#s9 .card{background:#fff;box-shadow:0 10px 30px #0000001a}#s9 .card .im{height:40vh}
+#s10{min-height:90vh}
+#s10 .bgb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45)}
+#s10 .track{position:absolute;top:12vh;bottom:8vh;left:0;right:0;display:flex;gap:24px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,calc(50vw - 150px));scrollbar-width:none}
+#s10 .track::-webkit-scrollbar{display:none}
+.st{flex:none;width:min(300px,62vw);height:100%;border-radius:22px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:0 20px 50px #0008;scroll-snap-align:center}
+.st .cap{position:absolute;left:16px;right:16px;bottom:18px;font-weight:900;font-style:italic;text-transform:uppercase;font-size:22px;line-height:1;text-shadow:0 2px 12px #000a}
+.st .cap small{display:block;font-size:11px;font-style:normal;font-weight:600;opacity:.85;margin-top:8px;text-transform:none;line-height:1.4}
+#s11{background:#0b0d14;display:grid;grid-template-rows:1fr 1fr;gap:14px;padding:12vh 4vw 12vh}
+#s11 .blk{border-radius:20px;position:relative;overflow:hidden;background:var(--b);padding:4vh 3vw;min-height:34vh}
+#s11 .blk .H{font-size:clamp(34px,4.4vw,72px);position:relative}
+#s11 .blk .im{position:absolute;right:0;top:0;bottom:0;width:55%;background-size:cover;background-position:center;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
+#s11 .blk .btn{background:#fff;color:#000;margin-top:16px;position:relative}
+#s11 .blk.dk{background:#141824}
+@media(max-width:700px){
+ .links{display:none}
+ #s3 .names{flex-wrap:wrap;gap:8px 18px;font-size:12px}
+ #s3 .bg{top:30vh;bottom:18vh}
+ #s4 .num{top:10vh;font-size:180px}
+ #s4 .bike{left:0;right:0;top:9vh;bottom:auto;height:38vh;-webkit-mask:linear-gradient(180deg,#000 75%,#0000);mask:linear-gradient(180deg,#000 75%,#0000)}
+ #s4 .panel{left:4vw;right:4vw;width:auto;top:46vh;padding:16px}
+ #s4 .panel h3{font-size:20px}
+ .wall .big{font-size:180px}
+ #s6 .row{flex-direction:column;align-items:flex-start;gap:10px}
+ #s6 .adv{flex-direction:column;align-items:flex-start}#s6 .adv .im{width:100%;height:24vh;flex:none}
+ .grid{grid-template-columns:1fr}
+ #s7 .card .im{height:40vh}#s9 .card .im{height:30vh}
+ #s11 .blk .im{width:100%;-webkit-mask:linear-gradient(180deg,#0000,#000 60%);mask:linear-gradient(180deg,#0000,#000 60%);opacity:.6}
+ .obra{font-size:11px;padding-left:12px}.obra a{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#cover{display:none}}
+</style></head><body>
+<nav><div class="logo">TERR<b>AK</b></div><div class="links"><a href="#s3">Bikes</a><a href="#s4">Build yours</a><a href="#s7">Gear</a><a href="#s9">Riders</a><a href="#s11">Sell your bike</a></div><a class="btn" href="#s11">Test ride</a></nav>
+<div class="obra">Concept demo · fictional brand <a href="https://obradigitalutah.com/#contacto">Want one? Obra Digital →</a></div>
+
+<section id="s1"><div class="bg" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/0cd49d41-b8e0-401c-b40e-dd83b90cf49e.jpg)"></div><div class="shade"></div>
+ <div class="mid"><div class="H rv" style="transition-delay:1.2s">Built to <span class="bl">ride</span></div><div class="sub rv" style="transition-delay:1.5s">New 2027 lineup. Book a test ride this weekend.</div></div>
+ <div id="cover"><div class="spark"></div></div></section>
+
+<section id="s2"><div class="bg" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/ab9dcc7e-d854-4119-bfd6-1f2771e9931c.jpg)"></div><div class="shade"></div>
+ <div class="txt"><div class="small rv">Our showroom</div><div class="H rv">Made in the<br><span class="bl">mountains</span></div><p class="rv">Every TERRAK is tested on real canyon roads before it reaches your garage.</p></div></section>
+
+<section id="s3"><div class="H rv">Pick your<br><span class="bl">machine</span></div><div class="bg" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/2d794fea-9585-4a11-86cc-ee8a17bf0690.jpg)"></div>
+ <div class="names rv"><span>Street 890</span><span>Trail 790</span><span>Moto 450</span><span>Sport 990</span></div></section>
+
+<section id="s4"><div class="num" id="num">890</div><div class="bike" id="bike" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/42ebf379-502a-4388-849b-71e6157933e3.jpg)"></div>
+ <div class="panel rv"><div class="small">Configure</div><h3>Street 890 R</h3><div class="price" id="price">$11,490</div>
+ <div class="tabs"><span class="on">Color</span><span>Wheels</span><span>Exhaust</span></div>
+ <div class="sw" id="sw" role="group" aria-label="Paint color">
+  <button class="on" style="background:#2f6bff" aria-label="Electric blue" data-f="none" data-p="$11,490"></button>
+  <button style="background:#e33b3b" aria-label="Race red" data-f="hue-rotate(150deg) saturate(1.1)" data-p="$11,690"></button>
+  <button style="background:#f0f0f0" aria-label="Arctic white" data-f="saturate(0) brightness(1.35)" data-p="$11,590"></button>
+  <button style="background:#1fbf7a" aria-label="Trail green" data-f="hue-rotate(-100deg)" data-p="$11,790"></button></div>
+ <div class="spec"><div>Power<b>121 hp</b></div><div>Weight<b>179 kg</b></div><div>Torque<b>99 Nm</b></div><div>Seat<b>834 mm</b></div></div>
+ <a class="btn" href="#s11" style="display:block;text-align:center">Reserve for $500</a></div></section>
+
+<section id="s5"><div class="floor" id="floor"></div>
+ <div class="wall wl"><div class="pat" id="patL"></div><div class="chk" style="left:900px"></div><div class="big" style="left:300px" id="bigL">Ride hard</div></div>
+ <div class="wall wr"><div class="pat" id="patR"></div><div class="chk" style="right:600px"></div><div class="big" style="right:200px" id="bigR">Go far</div></div>
+ <div class="bar" id="bar"><span class="on">Street</span><span>Trail</span><span>Moto</span><span>Sport</span></div></section>
+
+<section id="s6"><div class="H rv">Riders <span class="bl">trust us</span></div>
+ <div class="row rv"><div class="rate">4.9★<small>from 2,300 owner reviews</small></div><p style="max-width:440px;font-size:15px;line-height:1.5">Service in 48 hours, free first check, and a real person on the phone.</p></div>
+ <div class="tick"><div>FREE SHIPPING ON GEAR OVER $150 &nbsp;·&nbsp; 0% APR FOR 24 MONTHS &nbsp;·&nbsp; TRADE IN YOUR BIKE TODAY &nbsp;·&nbsp; FREE SHIPPING ON GEAR OVER $150 &nbsp;·&nbsp; 0% APR FOR 24 MONTHS &nbsp;·&nbsp; TRADE IN YOUR BIKE TODAY &nbsp;·&nbsp;</div></div>
+ <div class="adv rv"><div class="H">Go<br>beyond</div><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/2bd6c4dc-6bc9-45f9-a547-c0b7219d3ff7.jpg)"></div></div></section>
+
+<section id="s7"><div class="H rv">Long road <span class="bl">ready</span></div>
+ <div class="grid">
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/2bd6c4dc-6bc9-45f9-a547-c0b7219d3ff7.jpg)"></div><div class="c"><div>Trail 790<small>Adventure touring</small></div><a class="btn" href="#s4">Configure</a></div></div>
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/4d42163b-1189-43ec-bf6f-8483b14d9d4d.jpg)"></div><div class="c"><div>Street 890<small>Naked</small></div><a class="btn" href="#s4">Configure</a></div></div>
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/b61fc9fe-20ae-417b-bea4-a4d40dcc72df.jpg)"></div><div class="c"><div>Sport 990<small>Supersport</small></div><a class="btn" href="#s4">Configure</a></div></div></div></section>
+
+<section id="s8"><div class="bg" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/b61fc9fe-20ae-417b-bea4-a4d40dcc72df.jpg)"></div><div class="shade"></div><div class="H rv">Owns<br><span class="bl">the night</span></div></section>
+
+<section id="s9"><div class="H rv">Rider <span class="bl">stories</span></div>
+ <div class="grid">
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/05a83ddb-2c83-4981-8d3e-56fd751b9b14.jpg)"></div><div class="c"><div>First wheelie at 40<small>5 min read</small></div></div></div>
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/bae05265-9ffe-43f7-9ba9-27de7ca3a74b.jpg)"></div><div class="c"><div>Canyon loops guide<small>8 min read</small></div></div></div>
+  <div class="card rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/68310c49-06b9-4908-9e60-d6ad00710dd9.jpg)"></div><div class="c"><div>Sunset at the overlook<small>4 min read</small></div></div></div></div></section>
+
+<section id="s10"><div class="bgb" id="s10bg" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/68310c49-06b9-4908-9e60-d6ad00710dd9.jpg)"></div>
+ <div class="track" id="track">
+ <div class="st" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/68310c49-06b9-4908-9e60-d6ad00710dd9.jpg)"><div class="cap">Grey sky,<br>blue helmet<small>Our first winter ride, told by the crew.</small></div></div>
+ <div class="st" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/65322585-0213-4a1b-a628-ee874bb1d5a3.jpg)"><div class="cap">Every part,<br>by hand<small>Inside the build line, piece by piece.</small></div></div>
+ <div class="st" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/bae05265-9ffe-43f7-9ba9-27de7ca3a74b.jpg)"><div class="cap">Lean in<small>Cornering tips from our test riders.</small></div></div>
+ <div class="st" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/05a83ddb-2c83-4981-8d3e-56fd751b9b14.jpg)"><div class="cap">Dirt day<small>Moto 450 on the local track.</small></div></div></div></section>
+
+<section id="s11"><div class="blk rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/4d42163b-1189-43ec-bf6f-8483b14d9d4d.jpg)"></div><div class="H">Want to sell<br>your bike?</div><a class="btn" href="https://obradigitalutah.com/#contacto">Get an offer</a></div>
+ <div class="blk dk rv"><div class="im" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/2d794fea-9585-4a11-86cc-ee8a17bf0690.jpg)"></div><div class="H">Own the<br><span class="bl">road.</span></div><a class="btn" href="#s3" style="background:var(--b);color:#fff">Find your bike</a></div></section>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// color builder
+const bike=document.getElementById('bike'),price=document.getElementById('price');
+document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ bike.style.filter=b.dataset.f;price.textContent=b.dataset.p;}));
+// tunnel, number drift and stories background, driven by scroll + time
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const s5=document.getElementById('s5'),num=document.getElementById('num'),track=document.getElementById('track'),s10bg=document.getElementById('s10bg');
+function frame(ts){
+ const t=ts/1000,r5=s5.getBoundingClientRect(),p=(innerHeight-r5.top)/(innerHeight+r5.height);
+ if(p>0&&p<1){const k=reduce?0:t;
+  ['patL','patR'].forEach(id=>document.getElementById(id).style.backgroundPosition=`${-k*500-p*900}px 0`);
+  document.getElementById('bigL').style.transform=`translateX(${900-p*1400}px)`;document.getElementById('bigR').style.transform=`translateX(${-900+p*1400}px)`;
+  document.getElementById('floor').style.backgroundPosition=`0 ${k*300}px`;
+  document.querySelectorAll('#bar span').forEach((e,j)=>e.className=j==Math.min(3,Math.floor(p*4))?'on':'');}
+ num.style.transform=`translateX(${-(scrollY*0.05)%200}px)`;
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+track.addEventListener('scroll',()=>{const cards=[...track.children],c=track.scrollLeft+track.clientWidth/2;
+ let best=cards[0];cards.forEach(x=>{if(Math.abs(x.offsetLeft+x.offsetWidth/2-c)<Math.abs(best.offsetLeft+best.offsetWidth/2-c))best=x});
+ s10bg.style.backgroundImage=best.style.backgroundImage;},{passive:true});
+</script>
+</body></html>
