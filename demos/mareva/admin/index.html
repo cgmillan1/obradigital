@@ -366,7 +366,7 @@ td.r,th.r{text-align:right}
   <div class="note"><b>How this works:</b> every sale and deposit records its sales tax automatically, using the estimated combined rate for the store's location (8.45% in Salt Lake City). The owner sees what was collected and what to set aside. The return itself is filed with the Utah State Tax Commission by the owner or their accountant. Rates and filing dates shown here are an example, so confirm them before relying on them.</div></div>
  </section>
 
- <div class="foot">MAREVA is a fictional brand. Concept admin built by <a href="https://obradigitalutah.com/">Obra Digital</a>. Want one for your business? <a href="https://obradigitalutah.com/#contact">Let's talk</a>. Gown photos: Pexels.</div>
+ <div class="foot">MAREVA is a fictional brand. Concept admin built by <a href="https://obradigitalutah.com/">Obra Digital</a>. Want one for your business? <a href="https://obradigitalutah.com/#contacto">Let's talk</a>. Gown photos: Pexels.</div>
 </main>
 </div>
 
@@ -529,7 +529,7 @@ function renderBottom(){
 }
 /* other pages */
 function renderWeek(){
- const ev={0:ST.appts.map(a=>[a.t,a.n,a.ty,a.ty.startsWith('Pickup')?'p':a.ty.startsWith('Fitting')?'f':'']),1:[['11:00','Olivia Grant','First visit',''],['2:30','Jade Park','Fitting 1','f']],2:[['10:30','Emma Rodriguez','Second look',''],['4:00','Rachel Diaz','Fitting 1','f']],3:[['12:00','Walk-in hours','Evening gowns',''],['5:00','Maya Thompson','Pickup','p']],4:[['1:00','Bridal party','Bridesmaids · 5','']],5:[['10:00','Hannah Brooks','Fitting 1','f'],['11:30','Mia Torres','First visit',''],['3:00','Zoe Hall','First visit','']],6:[['All day','Maya Thompson','Wedding day!','p']]};
+ const ev={0:ST.appts.map(a=>[a.t,a.n,a.ty,a.ty.startsWith('Pickup')?'p':a.ty.startsWith('Fitting')?'f':'']),1:[['11:00','Olivia Grant','First visit',''],['2:30','Jade Park','Fitting 1','f']],2:[['10:30','Emma Rodriguez','Second look',''],['4:00','Rachel Diaz','Fitting 1','f']],3:[['12:00','Walk-in hours','Evening gowns',''],['5:00','Maya Thompson','Pickup','p']],4:[['1:00','Bridal party','Bridesmaids · 5','']],5:[['10:00','Lily Evans','Fitting 1','f'],['11:30','Mia Torres','First visit',''],['3:00','Zoe Hall','First visit','']],6:[['All day','Maya Thompson','Wedding day!','p']]};
  $('#week').innerHTML=[0,1,2,3,4,5,6].map(i=>`<div class="dy ${i===0?'td':''} ${ev[i].length?'':'emp'}"><h5>${fd(i,{weekday:'short'})}<b>${fd(i,{month:'short',day:'numeric'})}</b></h5>${ev[i].length?ev[i].map(e=>`<div class="ev ${e[3]}"><b>${e[0]} · ${e[1]}</b>${e[2]}</div>`).join(''):'<div style="font-size:11.5px;color:var(--mu)">Closed</div>'}</div>`).join('');
 }
 function renderMoney(){
