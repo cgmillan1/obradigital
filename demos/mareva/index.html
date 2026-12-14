@@ -8,7 +8,7 @@
 <style>
 :root{--iv:#f7f2ea;--iv2:#efe6d8;--ch:#b8925a;--ch2:#d9bd8c;--ink:#1e1a17;--mu:#6d645b;--or:#ff6a1a;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--iv);color:var(--ink);font-family:"Montserrat",Arial,sans-serif;overflow-x:hidden}
+body{background:var(--iv);color:var(--ink);font-family:"Montserrat",Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 section{position:relative;overflow:hidden}
 .full{min-height:100vh}
@@ -101,7 +101,7 @@ body.gone #cur{display:none}
 #s4 .info .pr{color:var(--ch);font-weight:700;margin:4px 0 16px}
 #s4 .info .sw{transition:opacity .3s}
 /* s5 pinned pan */
-#s5{background:var(--ink);color:var(--iv)}
+#s5{background:var(--ink);color:var(--iv);overflow:visible}
 #s5 .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 #s5 .S{font-size:clamp(42px,4.6vw,80px);margin:0 5vw 4vh}#s5 .S i{color:var(--ch2)}
 .sil{display:flex;gap:16px;padding:0 5vw;will-change:transform}
@@ -127,7 +127,7 @@ body.gone #cur{display:none}
 #s7 ul{list-style:none;color:var(--mu);font-size:14px;line-height:1.9;margin-bottom:22px}
 #s7 ul li:before{content:"✦ ";color:var(--ch)}
 /* s8 peak: pinned lace zoom */
-#s8{height:230vh;background:#efe6d8}
+#s8{height:230vh;background:#efe6d8;overflow:visible}
 #s8 .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 #s8 .bg{filter:brightness(.95)}
 #s8 .S{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(64px,9vw,160px);color:#fff;text-shadow:0 4px 40px #0006}#s8 .S i{color:#fff}
@@ -268,7 +268,11 @@ function heroIn(){document.getElementById('heroH').classList.add('in');setTimeou
 if(reduce){document.body.classList.add('open','gone');heroIn();}else{requestAnimationFrame(()=>setTimeout(openCurtain,200));}
 // reveals
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv:not(#heroP):not(#heroB),.rv-lines,.arch,.rv-clip').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv:not(#heroP):not(#heroB),.rv-lines').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.rv-clip').forEach(a=>a.classList.add('in'));cio.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('#s2').forEach(el=>cio.observe(el));
+const aio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.arch').forEach(a=>a.classList.add('in'));aio.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.six').forEach(el=>aio.observe(el));
 // tab bar
 const tabMap={s1:'s1',s2:'s1',s3:'s3',s4:'s4',s5:'s3',s6:'s3',s7:'s3',s8:'s3',s9:'s9',s10:'s9'};
 const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=tabMap[e.target.id];document.querySelectorAll('#tabbar a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===k));}}),{rootMargin:'-45% 0px -45% 0px'});
