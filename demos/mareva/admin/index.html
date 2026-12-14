@@ -392,8 +392,8 @@ const G={
  lumiere:{n:'Lumière',s:'Corset back',p:2650,img:31818696,tries:11,sold:4},
  ivy:{n:'Ivy',s:'Classic',p:2300,img:1500881,tries:8,sold:2},
  odette:{n:'Odette',s:'Ball gown',p:3200,img:19590356,tries:0,sold:0,idle:64},
- scarlett:{n:'Scarlett',s:'Evening',p:590,img:38962062,tries:12,sold:8},
- noir:{n:'Velvet Noir',s:'Evening',p:640,img:15591723,tries:9,sold:5}
+ scarlett:{n:'Scarlett',s:'Evening',p:590,img:15591723,tries:12,sold:8},
+ noir:{n:'Velvet Noir',s:'Evening',p:640,img:38962062,tries:9,sold:5}
 };
 let B=[
  {id:1,n:'Emma Rodriguez',w:153,g:'seraphine',sz:8,paid:1400,ord:false,sty:'Ana'},
@@ -409,7 +409,7 @@ const price=b=>G[b.g].p, bal=b=>Math.max(0,price(b)-b.paid), dueIn=b=>b.w-30, or
 const f1=b=>b.w-45, f2=b=>b.w-14, pick=b=>b.w-3;
 let ST={role:'owner',page:'today',filter:'all',sales:38640,deps:18400,reminded:{},confirmed:false,odetteOff:false,
  log:[{n:'Sofia Alvarez',a:600,d:-1,m:'Card'},{n:'Hannah Brooks',a:1225,d:-2,m:'Card'},{n:'Ava Mitchell',a:450,d:-3,m:'Cash'},{n:'Emma Rodriguez',a:1400,d:-6,m:'Card'}],
- appts:[{t:'10:00',n:'Grace Lee',ty:'First visit · party of 4',s:'Ana',ci:true},{t:'11:30',n:'Sofia Alvarez',ty:'Fitting 1 · Aurelia',s:'Jess'},{t:'1:00',n:'Ava Mitchell',ty:'Fitting 2 · Juliet',s:'Ana'},{t:'3:00',n:'Maya Thompson',ty:'Pickup · wedding Friday',s:'Ana'},{t:'4:30',n:'Nora Davis',ty:'Evening gown · Velvet Noir',s:'Jess'}],
+ appts:[{t:'10:00',n:'Grace Lee',ty:'First visit · party of 4',s:'Ana',ci:true},{t:'11:30',n:'Sofia Alvarez',ty:'Fitting 1 · Aurelia',s:'Jess'},{t:'1:00',n:'Ava Mitchell',ty:'Fitting 1 · Juliet',s:'Ana'},{t:'3:00',n:'Maya Thompson',ty:'Final fitting · wedding '+fd(6,{weekday:'long'}),s:'Ana'},{t:'4:30',n:'Nora Davis',ty:'Evening gown · Velvet Noir',s:'Jess'}],
  alts:[{id:1,n:'Maya Thompson',w:6,job:'Bustle and hem',who:null,st:0},{id:2,n:'Lauren Kim',w:26,job:'Take in bodice',who:'Rosa',st:1},{id:3,n:'Ava Mitchell',w:45,job:'Hem and straps',who:'Rosa',st:0},{id:4,n:'Priya Shah',w:3,job:'Steam and press',who:'Rosa',st:2}],
  altSeq:5};
 
@@ -529,7 +529,7 @@ function renderBottom(){
 }
 /* other pages */
 function renderWeek(){
- const ev={0:ST.appts.map(a=>[a.t,a.n,a.ty,a.ty.startsWith('Pickup')?'p':a.ty.startsWith('Fitting')?'f':'']),1:[['11:00','Olivia Grant','First visit',''],['2:30','Jade Park','Fitting 1','f']],2:[['10:30','Emma Rodriguez','Second look',''],['4:00','Lauren Kim','Fitting 2','f']],3:[['12:00','Walk-in hours','Evening gowns','']],4:[['9:30','Maya Thompson','Wedding day!','p'],['1:00','Bridal party','Bridesmaids · 5','']],5:[['10:00','Hannah Brooks','Fitting 1','f'],['11:30','Mia Torres','First visit',''],['3:00','Zoe Hall','First visit','']],6:[]};
+ const ev={0:ST.appts.map(a=>[a.t,a.n,a.ty,a.ty.startsWith('Pickup')?'p':a.ty.startsWith('Fitting')?'f':'']),1:[['11:00','Olivia Grant','First visit',''],['2:30','Jade Park','Fitting 1','f']],2:[['10:30','Emma Rodriguez','Second look',''],['4:00','Rachel Diaz','Fitting 1','f']],3:[['12:00','Walk-in hours','Evening gowns',''],['5:00','Maya Thompson','Pickup','p']],4:[['1:00','Bridal party','Bridesmaids · 5','']],5:[['10:00','Hannah Brooks','Fitting 1','f'],['11:30','Mia Torres','First visit',''],['3:00','Zoe Hall','First visit','']],6:[['All day','Maya Thompson','Wedding day!','p']]};
  $('#week').innerHTML=[0,1,2,3,4,5,6].map(i=>`<div class="dy ${i===0?'td':''} ${ev[i].length?'':'emp'}"><h5>${fd(i,{weekday:'short'})}<b>${fd(i,{month:'short',day:'numeric'})}</b></h5>${ev[i].length?ev[i].map(e=>`<div class="ev ${e[3]}"><b>${e[0]} · ${e[1]}</b>${e[2]}</div>`).join(''):'<div style="font-size:11.5px;color:var(--mu)">Closed</div>'}</div>`).join('');
 }
 function renderMoney(){
@@ -559,7 +559,7 @@ function renderTax(){
 /* bride drawer */
 function openBride(id){
  const b=B.find(x=>x.id===id),g=G[b.g],own=ST.role==='owner';
- const steps=[['Gown ordered',b.ord,ordIn(b)],['Gown arrives',ordIn(b)+120<0,ordIn(b)+120],['Fitting 1',f1(b)<0,f1(b)],['Fitting 2',f2(b)<0,f2(b)],['Pickup',pick(b)<0,pick(b)]];
+ const steps=[['Gown ordered',b.ord,ordIn(b)],['Gown arrives',b.w-60<0,b.w-60],['Fitting 1',f1(b)<0,f1(b)],['Fitting 2',f2(b)<0,f2(b)],['Pickup',pick(b)<0,pick(b)]];
  $('#drawer').innerHTML=`<div class="dhero" style="background-image:url(${PX(g.img,800)})"><button class="x" aria-label="Close">×</button><div class="in"><div class="k" style="color:var(--ch2)">${g.n} · ${g.s} · size ${b.sz}</div><h2 class="S">${b.n}</h2><div class="cd">Wedding ${fd(b.w,{weekday:'long',month:'long',day:'numeric'})}</div></div></div>
  <div class="dbody"><div class="big"><b>${b.w}</b><span class="k">days to go</span><span style="flex:1"></span><span class="chip ${status(b)[0]}">${status(b)[1]}</span></div>
  <div class="steps">${steps.map(([l,ok,d])=>{const late=!ok&&d<0||(!ok&&l==='Gown ordered'&&d<=14);return `<div class="stp ${ok?'ok':late?'late':''}"><i>${ok?'✓':late?'!':''}</i>${l}<span>${ok?'Done':fd(d,{month:'short',day:'numeric'})}</span></div>`}).join('')}</div>
