@@ -206,7 +206,7 @@ function home() {
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
   return topbar() + `<main><div class="wrap">${hnav()}
-  <div class="secthead"><h1>${lead() ? t('myProjects') : t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
+  <div class="secthead"><h1>${lead() ? t('myProjects') : t('projects')}</h1>${creating || lead() ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
   ${window.UPX ? UPX.quick() + (lead() ? '' : UPX.dash()) : ''}
   ${homeTools()}${recv ? recvForm() : ''}
   ${creating ? newForm() : ''}
@@ -307,11 +307,11 @@ function leadsView() {
 }
 function project() {
   const u = unseen(cur), p = cur.project;
-  const tabs = staff() ? Object.assign({ dash: cDash }, isRecv(p) ? { review: cReview } : {}, { project: cProj, estimate: cEst, money: cMoney, pays: cPays, changes: cChanges, photos: cPhotos, checks: cChecks, logs: cLogs, progress: cProgress, materials: cMats, docs: cDocs, messages: cMsgs })
+  const tabs = lead() ? { progress: cProgress, photos: cPhotos, checks: cChecks, logs: cLogs, materials: cMats, project: cProj, messages: cMsgs } : staff() ? Object.assign({ dash: cDash }, isRecv(p) ? { review: cReview } : {}, { project: cProj, estimate: cEst, money: cMoney, pays: cPays, changes: cChanges, photos: cPhotos, checks: cChecks, logs: cLogs, progress: cProgress, materials: cMats, docs: cDocs, messages: cMsgs })
     : { progress: cProgress, photos: cPhotos, checks: cChecks, logs: cLogs, materials: cMats, messages: cMsgs, info: cInfo };
   const TN = { photos: 'photosTab', checks: 'checksTab', logs: 'logsTab', review: 'review' };
   if (!tabs[ctab]) ctab = Object.keys(tabs)[0];
-  const GR = staff() ? [['g_sum', ['dash', 'review']], ['g_money', ['estimate', 'money', 'pays', 'changes']], ['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['g_client', ['project', 'docs', 'messages']]]
+  const GR = lead() ? [['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['g_client', ['project', 'messages']]] : staff() ? [['g_sum', ['dash', 'review']], ['g_money', ['estimate', 'money', 'pays', 'changes']], ['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['g_client', ['project', 'docs', 'messages']]]
     : [['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['messages', ['messages']], ['info', ['info']]];
   const groups = GR.map(([g, ks]) => [g, ks.filter(k => tabs[k])]).filter(([, ks]) => ks.length);
   const curG = groups.find(([, ks]) => ks.includes(ctab)) || groups[0];
@@ -469,10 +469,10 @@ function cProj() {
   <label>${t('service')}${sel('projects', { ...p, service: p.service || 'other' }, 'service', S.SERVICES.map(s => [s, t('svc_' + s)]))}</label><label>${t('projAddress')}${fld('projects', p, 'address')}</label>
   <label>${t('start')}${fld('projects', p, 'start_date', 'date')}</label><label>${t('end')}${fld('projects', p, 'end_date', 'date')}</label></div>
   <label>${t('details')}${tx('projects', p, 'details', 5, t('detailsPh'))}</label><p class="hint">${t('detailsHint')}</p></div>
-  ${closeoutAdmin(p)}
+  ${lead() ? '' : closeoutAdmin(p)}
   <div class="card"><h2>${t('clientLink')}</h2><p class="sub">${t('linkHint')}</p><div class="linkbox"><code id="clink">${esc(link)}</code></div><p class="hint">${t('rotateHint')}</p><button class="btn2" data-rotate>${t('rotate')}</button></div>
   <div class="card"><div class="linkbox"><button class="btn2" data-dup>${t('duplicate')}</button></div></div>
-  <div class="card"><h2>${t('deleteP')}</h2><p class="sub">${t('deleteConfirm')}</p><div class="linkbox"><input id="delc" style="flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px" aria-label="${t('deleteP')}"><button class="btn2 danger" data-delp>${t('deleteP')}</button></div></div>`;
+  ${lead() ? '' : `<div class="card"><h2>${t('deleteP')}</h2><p class="sub">${t('deleteConfirm')}</p><div class="linkbox"><input id="delc" style="flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px" aria-label="${t('deleteP')}"><button class="btn2 danger" data-delp>${t('deleteP')}</button></div></div>`}`;
 }
 
 /* ---------- render keeps focus where the user was typing ---------- */
@@ -515,9 +515,9 @@ async function freshInBackground() {
 async function loadAll() {
   me = await API.me();
   if (!me || !me.active) { try { const ss = await API.session(); noEmail = ss && ss.user ? ss.user.email : ''; } catch (_) {} me = null; B = []; throw Object.assign(new Error('noaccess'), { noaccess: true }); }
-  [settings, B, leads, team] = await Promise.all([API.getSettings().catch(() => ({})), API.loadAll(), staff() ? API.listLeads().catch(() => []) : [], API.team().catch(() => [])]);
+  [settings, B, leads, team] = await Promise.all([API.getSettings().catch(() => ({})), API.loadAll(), isAdmin() ? API.listLeads().catch(() => []) : [], API.team().catch(() => [])]);
   if (!staff()) ctab = 'progress';
-  leadUrls = staff() ? await API.leadPhotoUrls(leads.flatMap(l => l.photos || [])).catch(() => ({})) : {};
+  leadUrls = isAdmin() ? await API.leadPhotoUrls(leads.flatMap(l => l.photos || [])).catch(() => ({})) : {};
   templates = await API.templates().catch(() => []);
   keepCache();
 }
@@ -924,6 +924,7 @@ function parseLines(txt) {
 function hnav() {
   const nr = B.filter(b => rvOf(b.project) === 'review').length;
   /* simple first: two main tabs, the rest folded in "More" */
+  if (lead()) return `<div class="hnav hnav2" role="tablist">${[['projects', t('hv_projects')], ['feed', t('hv_feed')]].map(([k, l]) => `<button role="tab" data-hv="${k}" aria-selected="${hview === k}" class="${hview === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   const main = [['projects', t('hv_projects')], ['leads', t('hv_leads'), leadCounts().fresh + leadCounts().due]];
   const more = [['review', t('hv_review'), nr], ['feed', t('hv_feed')], ...(lead() ? [] : [['taxes', t('hv_taxes')]])];
   const inMore = more.some(([k]) => k === hview), mn = more.reduce((a, x) => a + (x[2] || 0), 0);
@@ -932,7 +933,7 @@ function hnav() {
 }
 function homeTools() {
   return `<div class="htools"><label class="search"><span class="sr">${t('search')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" value="${esc(q)}" placeholder="${t('search')}" autocomplete="off"></label>
-  <button class="btn2" data-recv>${t('recvProject')}</button><button class="btn2 cam" data-scan="">${camIco}${t('scanReceipt')}</button></div>`;
+  ${lead() ? '' : `<button class="btn2" data-recv>${t('recvProject')}</button><button class="btn2 cam" data-scan="">${camIco}${t('scanReceipt')}</button>`}</div>`;
 }
 const camIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const matchQ = b => { if (!q) return true; const p = b.project, s = [p.title, p.client_name, p.address, p.source_company, p.source_ref].join(' ').toLowerCase(); return q.toLowerCase().split(/\s+/).every(w => s.includes(w)); };
@@ -990,7 +991,7 @@ function events(bs, max = 60) {
     b.daily_logs.forEach(l => ev.push({ at: l.created_at, pid, who: l.by_name, txt: t('ev_log'), body: l.work_done }));
     b.checklist_items.filter(i => i.done && i.done_at).forEach(i => ev.push({ at: i.done_at, pid, who: i.done_by, txt: t('ev_check') + ': ' + i.body, pics: i.photo ? [i.photo] : [] }));
     b.tasks.filter(x => x.done && x.done_at).forEach(x => ev.push({ at: x.done_at, pid, who: nameOf(x.assigned_to), txt: t('ev_task') + ': ' + x.title }));
-    if (staff()) {
+    if (isAdmin()) {
       b.expenses.forEach(e => ev.push({ at: e.created_at || e.spent_on, pid, txt: `${t('ev_expense')}: ${e.description || e.vendor} · ${money(e.amount)}` }));
       b.payments.forEach(x => ev.push({ at: x.paid_on, pid, txt: `${t('ev_payment')} · ${money(x.amount)}` }));
       if (p.source_company && p.created_at) ev.push({ at: p.created_at, pid, txt: `${t('ev_received')} ${p.source_company}` });

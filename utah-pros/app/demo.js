@@ -7,7 +7,7 @@
   if (!q.has('demo')) return;
   if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'app-demo-db-v7', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'app-demo-db-v8', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -79,7 +79,7 @@
   const db = state.db, me = state.U[asRole];
   const isStaff = asRole !== 'contractor';
   const mine = p => asRole === 'admin' || p.assigned_to === me || (p.crew || []).includes(me);
-  const visible = t => (MONEY.includes(t) && !isStaff) ? [] : (db[t] || []).filter(r => !r.project_id || mine(db.projects.find(p => p.id === r.project_id) || {}));
+  const visible = t => (MONEY.includes(t) && asRole !== 'admin') ? [] : (db[t] || []).filter(r => !r.project_id || mine(db.projects.find(p => p.id === r.project_id) || {}));
   const clone = x => JSON.parse(JSON.stringify(x));
   const pixel = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#c9c3ba"/></svg>');
   const demoPic = p => { const m = /demo\/([a-z-]+)/.exec(p || ''); return m ? 'demo-photos/' + m[1] + '.webp' : pixel; };
@@ -97,24 +97,24 @@
     async saveSettings(p) { if (asRole !== 'admin') deny(); Object.assign(db.settings[0], p); save(); return clone(db.settings[0]); },
     async loadAll() {
       return db.projects.filter(mine).sort((a, b) => b.created_at < a.created_at ? -1 : 1)
-        .map(p => Object.assign({ project: isStaff ? clone(p) : Object.assign(clone(p), { client_token: null, contract_amount: null, budget_file: null }) }, Object.fromEntries(CHILD.map(t => [t, clone(visible(t).filter(r => r.project_id === p.id))]))));
+        .map(p => Object.assign({ project: asRole === 'admin' ? clone(p) : asRole === 'manager' ? Object.assign(clone(p), { contract_amount: null, budget_file: null }) : Object.assign(clone(p), { client_token: null, contract_amount: null, budget_file: null }) }, Object.fromEntries(CHILD.map(t => [t, clone(visible(t).filter(r => r.project_id === p.id))]))));
     },
     async expensesYear(y) { return isStaff ? clone(db.expenses.filter(e => String(e.spent_on || '').startsWith(String(y)))) : []; },
     async templates() { return clone(db.templates); },
     async insert(t, row) {
-      if (!isStaff && (MONEY.includes(t) || t === 'projects' || t === 'leads')) deny();
+      if ((asRole !== 'admin' && (MONEY.includes(t) || t === 'leads')) || (!isStaff && t === 'projects')) deny();
       const r = { id: uid(), created_at: now(), ...row }; if (t === 'projects') Object.assign(r, { owner: state.U.admin, client_token: 'demo-' + uid().slice(0, 8), crew: r.crew || [], review_status: r.review_status || 'approved' });
       (db[t] = db[t] || []).push(r); save(); return clone(r);
     },
     async insertMany(t, rows) { const out = []; for (const r of rows) out.push(await this.insert(t, r)); return out; },
     async update(t, id, patch) {
-      if (!isStaff && (MONEY.includes(t) || ['projects', 'settings', 'team', 'leads'].includes(t))) deny();
+      if ((asRole !== 'admin' && (MONEY.includes(t) || ['settings', 'team', 'leads'].includes(t))) || (!isStaff && t === 'projects')) deny();
       const r = (db[t] || []).find(x => x.id === id || x.user_id === id); if (!r) throw new Error('not found');
       if (t === 'leads') { patch = { ...patch, updated_at: now() }; delete patch.sms_consent_at; }
       if (t === 'projects' && 'status' in patch) patch = { ...patch, completed_at: patch.status === 'done' ? (r.completed_at || now()) : null };   // same as the database trigger
       Object.assign(r, patch); save(); return clone(r);
     },
-    async remove(t, id) { if (!isStaff && (MONEY.includes(t) || t === 'projects')) deny(); db[t] = (db[t] || []).filter(x => x.id !== id); save(); },
+    async remove(t, id) { if ((asRole !== 'admin' && MONEY.includes(t)) || (!isStaff && t === 'projects')) deny(); db[t] = (db[t] || []).filter(x => x.id !== id); save(); },
     async markSeen(pid) { db.comments.forEach(c => { if (c.project_id === pid && c.author === 'client') c.seen = true; }); save(); },
     async upload(_b, path) { return path; }, async removeFiles() {}, async listFolder() { return []; },
     docUrl() { return pixel; }, photoUrl(p) { return demoPic(p); }, async signUrl(_b, p) { return demoPic(p); }, async receiptUrl() { return pixel; }, async receiptUrls(ps) { return Object.fromEntries(ps.map(p => [p, pixel])); },
