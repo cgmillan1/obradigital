@@ -200,7 +200,7 @@ function home() {
   if (hview === 'feed') return topbar() + `<main><div class="wrap">${hnav()}<div class="secthead"><h1>${t('feedT')}</h1></div><p class="sub">${t('feedS')}</p><div class="card">${feedHtml(events(B))}</div></div></main>`;
   if (hview === 'taxes') return topbar() + `<main><div class="wrap">${hnav()}${taxView()}</div></main>`;
   if (hview === 'leads') return topbar() + `<main><div class="wrap">${hnav()}${leadsView()}</div></main>`;
-  const shown = B.filter(b => rvOf(b.project) === 'approved' && matchQ(b) && (pfilter === 'all' || stOf(b.project) === pfilter) && (afilter === 'all' || (afilter === 'none' ? !b.project.assigned_to : b.project.assigned_to === afilter)));
+  const shown = B.filter(b => rvOf(b.project) === 'approved' && matchQ(b) && (!window.UPX || UPX.okSvc(b)) && (pfilter === 'all' || stOf(b.project) === pfilter) && (afilter === 'all' || (afilter === 'none' ? !b.project.assigned_to : b.project.assigned_to === afilter)));
   const cs = shown.map(b => S.calc(b)), sum = k => cs.reduce((a, c) => a + (c[k] || 0), 0);
   const AP = B.filter(b => rvOf(b.project) === 'approved'), count = s => AP.filter(b => stOf(b.project) === s).length;
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
@@ -1512,7 +1512,8 @@ document.addEventListener('visibilitychange', async () => {
 /* bridge for upx.js (quick actions, voice, owner dashboard) */
 window.APPX = {
   get B() { return B; }, get me() { return me; }, staff: () => staff(), isAdmin: () => isAdmin(), name: id => nameOf(id),
-  calc: b => S.calc(b), status: p => stOf(p), approved: b => rvOf(b.project) === 'approved',
+  calc: b => S.calc(b), status: p => stOf(p), approved: b => rvOf(b.project) === 'approved', team: () => team, render: () => render(),
+  get pf() { return pfilter; }, get af() { return afilter; }, setPf(v) { pfilter = v; }, setAf(v) { afilter = v; },
   open(id, tab) { ctab = tab; pkind = 'all'; ptag = ''; cur = B.find(b => b.project.id === id); if (!cur) return; view = 'project'; try { history.replaceState(null, '', '#' + id); } catch (_) {} render(); scrollTo(0, 0); }
 };
 }
