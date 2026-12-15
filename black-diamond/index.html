@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Diamond Project Portal | Demo by Obra Digital</title>
+<meta name="theme-color" content="#23211F">
+<link rel="icon" href="assets/img/mark.png">
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--ink:#23211F;--ink2:#2E2B28;--cream:#F9F8F5;--line:#E7E3DC;--bronze:#B08D57;--bronze2:#CDB083;--mute:#6B655E;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.nav{position:absolute;inset:0 0 auto;z-index:5;padding:18px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav img{height:40px;width:auto}
+.lang{height:42px;display:inline-flex;align-items:center;gap:2px;padding:3px 3px 3px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);color:#fff;backdrop-filter:blur(6px)}
+.lang svg{width:17px;height:17px;margin-right:4px}
+.lang button{height:34px;min-width:40px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:#fff;font:800 13px "Archivo",sans-serif;letter-spacing:.6px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bronze);color:var(--ink)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#161412}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transform:scale(1.06);animation:settle 2.6s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,18,.55),rgba(22,20,18,.15) 40%,rgba(22,20,18,.9))}
+.hero .wrap{position:relative;z-index:2;padding:140px 0 70px}
+.kick{font:600 12px "Inter",sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--bronze2);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,74px);max-width:15ch}
+.hero p.lead{max-width:56ch;color:#E9E4DB;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;text-decoration:none;font:700 15px "Inter",sans-serif;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--bronze);color:var(--ink)}
+.btn.out{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn small{font-weight:500;opacity:.75}
+section.s{padding:84px 0}
+.s h2{font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+.s .sub{color:var(--mute);max-width:60ch;margin-top:12px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.role{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.role.in{opacity:1;transform:none}
+.role img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.role .tx{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.role h3{font-size:30px}
+.role ul{margin:0;padding-left:18px;color:var(--mute)}
+.role .btn{margin-top:auto;align-self:flex-start}
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.gap img{width:100%;border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.mock{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.mock .bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mock .pill{border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:700 12px "Inter",sans-serif;letter-spacing:1px}
+.mock .pill.new{background:var(--ink);color:#fff;position:relative}
+.mock .pill.new::after{content:"NEW";position:absolute;top:-9px;right:-6px;background:var(--bronze);color:var(--ink);font-size:9px;padding:2px 6px;border-radius:999px}
+.mock p{color:var(--mute);font-size:14px;margin:12px 0 0}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:24px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bronze2);display:grid;place-items:center;font:800 14px "Archivo",sans-serif}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#BDB6AC}
+.final{text-align:center}.final h2{margin:0 auto}.final .btns{justify-content:center;margin-top:26px}
+.foot{padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+@media (max-width:880px){.roles,.gap{grid-template-columns:1fr}.hero{min-height:auto}}
+@media (prefers-reduced-motion:reduce){.hero img.bg{animation:none;transform:none}.role{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <img src="assets/img/bd-logo-light.png" alt="Black Diamond Landscape &amp; Outdoor Living" width="231" height="40">
+  <div class="lang" id="lang" role="group" aria-label="Language / Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+</div></header>
+
+<section class="hero">
+  <img class="bg" src="assets/photos/fire-pit-walls.webp" alt="">
+  <div class="wrap">
+    <p class="kick" data-es="Portal de proyectos · demo">Project portal · demo</p>
+    <h1 data-es="Tu web consigue el proyecto. Esto lo lleva hasta el final.">Your website wins the project. This runs it to the final walk.</h1>
+    <p class="lead" data-es="Un app para Black Diamond: el dueño ve cada proyecto y el dinero, cada team lead ve solo sus obras, y cada cliente sigue su patio desde el celular. Con su marca, sus fotos y conectado a la web que ya tienen.">One app for Black Diamond: the owner sees every project and the money, each team lead sees only their builds, and every client follows their backyard from their phone. Your brand, your photos, connected to the website you already have.</p>
+    <div class="btns">
+      <a class="btn pri" href="app/admin.html?demo&lang=en" data-href-es="app/admin.html?demo&lang=es"><span data-es="Ver como dueño">See it as the owner</span></a>
+      <a class="btn out" href="app/proyecto.html?demo&lang=en" data-href-es="app/proyecto.html?demo&lang=es"><span data-es="Ver como cliente">See it as a client</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="kick" style="color:var(--bronze)" data-es="Tres vistas, un sistema">Three views, one system</p>
+    <h2 data-es="Cada persona ve solo lo que necesita.">Everyone sees only what they need.</h2>
+    <div class="roles">
+      <article class="role"><img src="assets/photos/aerial-patio.webp" alt="" loading="lazy"><div class="tx">
+        <h3 data-es="Dueño">Owner</h3>
+        <ul><li data-es="Todos los proyectos, pagos, gastos y ganancia">Every project, payment, expense and profit</li><li data-es="Gráfico del negocio con filtros">Business chart with filters</li><li data-es="Leads de la web con seguimiento">Website leads with follow-ups</li></ul>
+        <a class="btn dark" href="app/admin.html?demo&lang=en" data-href-es="app/admin.html?demo&lang=es" data-es="Abrir vista del dueño">Open owner view</a></div></article>
+      <article class="role"><img src="assets/photos/court-construction.webp" alt="" loading="lazy"><div class="tx">
+        <h3 data-es="Team lead">Team lead</h3>
+        <ul><li data-es="Solo las obras que se le asignan">Only the builds assigned to them</li><li data-es="Fotos, pasos, reporte del día y materiales">Photos, steps, daily log and materials</li><li data-es="Nunca ve precios ni dinero">Never sees prices or money</li></ul>
+        <a class="btn dark" href="app/admin.html?demo=manager&lang=en" data-href-es="app/admin.html?demo=manager&lang=es" data-es="Abrir vista del team lead">Open team lead view</a></div></article>
+      <article class="role"><img src="assets/photos/fire-water-feature.webp" alt="" loading="lazy"><div class="tx">
+        <h3 data-es="Cliente">Client</h3>
+        <ul><li data-es="Avance por etapa con fotos">Progress by stage with photos</li><li data-es="Pagos y saldo claros, aprobar cambios">Clear payments and balance, approve changes</li><li data-es="Mensajes al equipo, sin app ni contraseña">Message the team, no app, no password</li></ul>
+        <a class="btn dark" href="app/proyecto.html?demo&lang=en" data-href-es="app/proyecto.html?demo&lang=es" data-es="Abrir vista del cliente">Open client view</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="s dark">
+  <div class="wrap gap">
+    <div>
+      <p class="kick" data-es="Se conecta a su web">Connects to your website</p>
+      <h2 data-es="Nada cambia en su web, solo se suma un botón.">Your website stays. It just gets one more button.</h2>
+      <p class="sub" data-es="Su &quot;My Project&quot; hoy guarda ideas de diseño. Después de firmar, el cliente necesita otra cosa: saber cómo va su obra. Eso es lo que agrega este app.">Your "My Project" saves design ideas today. Once a client signs, they need something else: to know how their build is going. That is what this adds.</p>
+      <ol class="steps">
+        <li data-es="El formulario de &quot;Get a Quote&quot; entra directo como lead en el app.">Your "Get a Quote" form lands in the app as a lead.</li>
+        <li data-es="Al firmar, el proyecto se crea con su link privado para el cliente.">When they sign, the project is created with a private link for the client.</li>
+        <li data-es="El team lead sube fotos y avances desde la obra; el cliente los ve al momento.">The team lead posts photos and progress from the site; the client sees them right away.</li>
+        <li data-es="Al terminar: revisión final, firma del cliente y su reseña en Google.">At the end: final walk, client sign-off and their Google review.</li>
+      </ol>
+    </div>
+    <div class="mock">
+      <div class="bar"><span class="pill">SCHEDULE</span><span class="pill">GET A QUOTE</span><span class="pill new">MY BUILD</span></div>
+      <img src="assets/photos/lit-terrace.webp" alt="" style="margin-top:14px">
+      <p data-es="Ejemplo: un botón &quot;My Build&quot; junto a los que ya tienen arriba en su web.">Example: a "My Build" button next to the ones you already have at the top of your site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s final">
+  <div class="wrap">
+    <h2 data-es="Pruébelo con proyectos de ejemplo.">Try it with sample projects.</h2>
+    <p class="sub" style="margin:12px auto 0" data-es="Es una demo: nada es real ni está publicado. Con su aprobación lo conectamos a sus proyectos.">It is a demo: nothing is real or live. With your go-ahead we connect it to your real projects.</p>
+    <div class="btns">
+      <a class="btn dark" href="app/admin.html?demo&lang=en" data-href-es="app/admin.html?demo&lang=es" data-es="Vista del dueño">Owner view</a>
+      <a class="btn dark" href="app/admin.html?demo=manager&lang=en" data-href-es="app/admin.html?demo=manager&lang=es" data-es="Vista del team lead">Team lead view</a>
+      <a class="btn dark" href="app/proyecto.html?demo&lang=en" data-href-es="app/proyecto.html?demo&lang=es" data-es="Vista del cliente">Client view</a>
+    </div>
+  </div>
+</section>
+<footer class="foot">Demo by Obra Digital · Cristian Millan · (801) 719-4237</footer>
+
+<script>
+(() => {
+  const $$ = s => [...document.querySelectorAll(s)];
+  $$('[data-es]').forEach(e => e.dataset.en = e.textContent);
+  $$('[data-href-es]').forEach(a => a.dataset.hrefEn = a.getAttribute('href'));
+  let lang = 'en'; try { lang = localStorage.getItem('bd_lang') || 'en'; } catch (_) {}
+  const apply = l => { lang = l; document.documentElement.lang = l;
+    $$('[data-es]').forEach(e => e.textContent = l === 'es' ? e.dataset.es : e.dataset.en);
+    $$('[data-href-es]').forEach(a => a.setAttribute('href', l === 'es' ? a.dataset.hrefEs : a.dataset.hrefEn));
+    $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    try { localStorage.setItem('bd_lang', l); } catch (_) {} };
+  $$('#lang button').forEach(b => b.addEventListener('click', () => apply(b.dataset.l)));
+  apply(lang);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  $$('.role').forEach((r, i) => { r.style.transitionDelay = i * .1 + 's'; io.observe(r); });
+})();
+</script>
+</body>
+</html>

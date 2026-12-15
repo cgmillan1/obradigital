@@ -1,0 +1,59 @@
+{
+  "name": "Black Diamond Landscape & Outdoor Living",
+  "short": "Black Diamond",
+  "key": "blackdiamond",
+  "initials": "BD",
+  "tagline": {
+    "es": "Landscape y outdoor living",
+    "en": "Landscape & Outdoor Living"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#B08D57",
+    "header": "#23211F"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "design",
+      "es": "Diseño de paisaje",
+      "en": "Landscape design"
+    },
+    {
+      "id": "construction",
+      "es": "Construcción de paisaje",
+      "en": "Landscape construction"
+    },
+    {
+      "id": "outdoor",
+      "es": "Outdoor living",
+      "en": "Outdoor living"
+    },
+    {
+      "id": "hardscape",
+      "es": "Hardscape y muros",
+      "en": "Hardscapes and walls"
+    },
+    {
+      "id": "lighting",
+      "es": "Iluminación",
+      "en": "Landscape lighting"
+    },
+    {
+      "id": "irrigation",
+      "es": "Riego y xeriscape",
+      "en": "Irrigation and water-wise"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de proyectos",
+    "en": "Project center"
+  },
+  "app_label": "Crew",
+  "description": "Outdoor projects, crews and client updates",
+  "phone": "(385) 231-8571",
+  "email": "office@example.com",
+  "city": "Murray, UT",
+  "session_recording": false,
+  "sms_updates": true
+}
