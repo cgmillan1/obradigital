@@ -59,6 +59,7 @@
     }
   };
 
+  const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
   /* ---------- language ---------- */
   const EN = {};
   $$('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
@@ -70,7 +71,7 @@
     const d = l === 'es' ? ES : EN;
     $$('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$('[data-href-es]').forEach(a => a.setAttribute('href', l === 'es' ? a.dataset.hrefEs : a.dataset.hrefEn));
-    $('#lang').textContent = l === 'es' ? 'EN' : 'ES';
+    $('#lang').innerHTML = GLOBE + '<span>' + (l === 'es' ? 'English' : 'Español') + '</span>'; $('#lang').setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
     renderTri(curTri);
     try { localStorage.setItem('wcr_lang', l); } catch (_) {}
   }

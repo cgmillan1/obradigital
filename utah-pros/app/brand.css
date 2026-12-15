@@ -35,3 +35,4 @@ img.mk{width:44px;height:44px;object-fit:contain;flex:none}
 .cbtns>*{min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 @media(max-width:420px){.cbtns{grid-template-columns:1fr 1fr}.cbtns>.primary{grid-column:span 2}}
 .about summary{margin-top:0}
+@media (max-width:420px){header.top .seg button{padding:8px 10px;font-size:14px}}

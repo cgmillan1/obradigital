@@ -22,7 +22,8 @@ a{color:inherit}
 .full{width:100%}
 /* the one turning light border: main hero CTA only */
 .glow{isolation:isolate}
-.glow::before{content:"";position:absolute;inset:-3px;border-radius:inherit;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#fff 80%,transparent 90%);z-index:-1;animation:spin 3.2s linear infinite}
+.glow::before{content:"";position:absolute;inset:-3px;padding:3px;border-radius:inherit;pointer-events:none;background:conic-gradient(from var(--a,0deg),transparent 0 62%,var(--gold-2) 76%,#fff 82%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 3.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.glow::before{animation:none}}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 
@@ -39,7 +40,8 @@ a{color:inherit}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .links a:hover::after{transform:scaleX(1)}
 .nav-r{display:flex;gap:10px;align-items:center}
-.lang{height:40px;width:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 13px var(--f-head);cursor:pointer}
+.lang{height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font:700 14px var(--f-head);cursor:pointer;white-space:nowrap}.lang:hover{background:rgba(255,255,255,.14)}.lang svg{width:17px;height:17px;flex:none}
+.call .ic{display:none}
 .call .ping{width:8px;height:8px;border-radius:50%;background:var(--navy);position:relative}
 .call .ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--navy);animation:ping 1.8s var(--ease) infinite}
 @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
@@ -301,8 +303,9 @@ a{color:inherit}
 @media (max-width:620px){
   body{font-size:16px}
   .nav-in{height:64px}
-  .nav .call span[data-i18n]{display:none}
-  .nav .call{width:40px;padding:0}
+  .nav .call span[data-i18n],.nav .call .ping{display:none}
+  .nav .call{width:44px;padding:0}
+  .nav .call .ic{display:block}
   .hero-in{padding:110px 0 120px}
   .stages li{font-size:10.5px;padding:6px 10px 6px 22px}.stages li::before{left:9px}
   .crew-banner{aspect-ratio:16/10}
