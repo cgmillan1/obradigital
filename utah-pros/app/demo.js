@@ -7,7 +7,7 @@
   if (!q.has('demo')) return;
   if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'app-demo-db-v6', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'app-demo-db-v7', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -25,8 +25,8 @@
         { user_id: U.manager, name: 'Jake Team Lead (example)', email: 'lead@example.com', role: 'manager', active: true, created_at: now() },
         { user_id: U.contractor, name: 'Tyler Tech (example)', email: 'tech@example.com', role: 'contractor', active: true, created_at: now() }],
       projects: [
-        { id: p1, owner: U.admin, assigned_to: U.contractor, crew: [], client_token: 'demo-token-1', client_name: 'Rivera Family (example)', client_phone: '8015550199', client_email: 'rivera@example.com', title: 'Basement flood, water heater burst', service: 'water', details: 'Category 2 water, ~650 sq ft basement. Flood cut at 2 ft, carpet and pad out, 4 air movers + 1 LGR dehu. Carrier: State Farm (example), claim #SF-000000. Adjuster visit Thursday.', address: '1450 N Valley View Dr, Orem, UT', start_date: day(-6), end_date: day(21), status: 'progress', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
-        { id: p2, owner: U.admin, assigned_to: null, crew: [], client_token: 'demo-token-2', client_name: 'John Smith (example)', client_phone: '8015550142', client_email: '', title: 'Mold behind bathroom vanity', service: 'mold', details: 'Visible growth ~20 sq ft. Containment, HEPA, remove drywall, antimicrobial, clearance test.', address: 'American Fork, UT', start_date: day(3), end_date: day(10), status: 'estimate_sent', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
+        { id: p1, owner: U.admin, assigned_to: U.contractor, crew: [U.manager], client_token: 'demo-token-1', client_name: 'Rivera Family (example)', client_phone: '8015550199', client_email: 'rivera@example.com', title: 'Basement flood, water heater burst', service: 'water', details: 'Category 2 water, ~650 sq ft basement. Flood cut at 2 ft, carpet and pad out, 4 air movers + 1 LGR dehu. Carrier: State Farm (example), claim #SF-000000. Adjuster visit Thursday.', address: '1450 N Valley View Dr, Orem, UT', start_date: day(-6), end_date: day(21), status: 'progress', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
+        { id: p2, owner: U.admin, assigned_to: null, crew: [U.manager], client_token: 'demo-token-2', client_name: 'John Smith (example)', client_phone: '8015550142', client_email: '', title: 'Mold behind bathroom vanity', service: 'mold', details: 'Visible growth ~20 sq ft. Containment, HEPA, remove drywall, antimicrobial, clearance test.', address: 'American Fork, UT', start_date: day(3), end_date: day(10), status: 'estimate_sent', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
         { id: p3, owner: U.admin, assigned_to: U.contractor, crew: [], client_token: 'demo-token-3', client_name: 'Gomez Family (example)', client_phone: '', client_email: '', title: 'Kitchen fire, smoke cleanup and rebuild', service: 'fire', details: 'Soot cleanup, deodorization, new cabinets and paint.', address: 'Provo, UT', start_date: day(-60), end_date: day(-20), status: 'done', completed_at: new Date(Date.now() - 20 * 864e5).toISOString(), tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() }],
       leads: [
         { id: uid(), owner: U.admin, name: 'Laura Mendez (example)', phone: '8015550111', email: '', city: 'Orem', service: 'water', message: 'Se rompió una tubería en el sótano, hay agua en la alfombra.', lang: 'es', status: 'new', photos: ['demo/flooded-basement'], sms_consent_at: now(), notes: '', created_at: now() },
@@ -78,7 +78,7 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
   const db = state.db, me = state.U[asRole];
   const isStaff = asRole !== 'contractor';
-  const mine = p => isStaff || p.assigned_to === me || (p.crew || []).includes(me);
+  const mine = p => asRole === 'admin' || p.assigned_to === me || (p.crew || []).includes(me);
   const visible = t => (MONEY.includes(t) && !isStaff) ? [] : (db[t] || []).filter(r => !r.project_id || mine(db.projects.find(p => p.id === r.project_id) || {}));
   const clone = x => JSON.parse(JSON.stringify(x));
   const pixel = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#c9c3ba"/></svg>');

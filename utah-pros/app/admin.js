@@ -34,7 +34,7 @@ document.addEventListener('toggle', e => { const d = e.target; if (!d.matches ||
 document.addEventListener('click', e => { document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.pop a, .pop button')) d.open = false; }); });
 
 /* ---------- roles ---------- */
-const role = () => me && me.role, staff = () => role() === 'admin' || role() === 'manager', isAdmin = () => role() === 'admin';
+const lead = () => me && me.role === 'manager', role = () => me && me.role, staff = () => role() === 'admin' || role() === 'manager', isAdmin = () => role() === 'admin';
 const contractors = () => team.filter(m => m.role === 'contractor' && m.active);
 const nameOf = id => (team.find(m => m.user_id === id) || {}).name || '';
 const assignOpts = () => [['', t('unassigned')], ...contractors().map(m => [m.user_id, m.name])];
@@ -206,15 +206,15 @@ function home() {
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
   return topbar() + `<main><div class="wrap">${hnav()}
-  <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
-  ${window.UPX ? UPX.quick() + UPX.dash() : ''}
+  <div class="secthead"><h1>${lead() ? t('myProjects') : t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
+  ${window.UPX ? UPX.quick() + (lead() ? '' : UPX.dash()) : ''}
   ${homeTools()}${recv ? recvForm() : ''}
   ${creating ? newForm() : ''}
-  ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? AP.length : count(s)}</span></button>`).join('')}</div>` : ''}
-  ${B.length && contractors().length ? `<div class="filters" role="group" aria-label="${t('assignedTo')}">${[['all', t('everyone')], ...contractors().map(m => [m.user_id, m.name]), ['none', t('unassigned')]].map(([v, l]) => `<button data-af="${v}" class="${afilter === v ? 'on' : ''}" aria-pressed="${afilter === v}">${esc(l)} <span class="cnt">${AP.filter(b => v === 'all' || (v === 'none' ? !b.project.assigned_to : b.project.assigned_to === v)).length}</span></button>`).join('')}</div>` : ''}
+  ${B.length && !lead() ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? AP.length : count(s)}</span></button>`).join('')}</div>` : ''}
+  ${B.length && !lead() && contractors().length ? `<div class="filters" role="group" aria-label="${t('assignedTo')}">${[['all', t('everyone')], ...contractors().map(m => [m.user_id, m.name]), ['none', t('unassigned')]].map(([v, l]) => `<button data-af="${v}" class="${afilter === v ? 'on' : ''}" aria-pressed="${afilter === v}">${esc(l)} <span class="cnt">${AP.filter(b => v === 'all' || (v === 'none' ? !b.project.assigned_to : b.project.assigned_to === v)).length}</span></button>`).join('')}</div>` : ''}
   ${pushPrompt()}
   ${showInstall() ? `<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="icons/apple-touch-icon.png" alt="" width="48" height="48" style="border-radius:11px"><div style="flex:1 1 220px"><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div><button class="btn2" data-hideinstall>${t('hide')}</button></div>` : ''}
-  ${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>
+  ${B.length && !lead() ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>
   ${showShare() ? (() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }, 'share-home'); })() : ''}</section>` : ''}
   ${(() => { const n = B.filter(b => rvOf(b.project) === 'review').length; return n ? `<button class="card rvbanner" data-hv="review"><b>${t(n === 1 ? 'nReview1' : 'nReview').replace('{n}', n)}</b><span>${t('reviewBtn')} →</span></button>` : ''; })()}
   ${budgetAlerts()}
@@ -222,7 +222,7 @@ function home() {
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span> <span class="pill">${esc(nameOf(b.project.assigned_to) || t('unassigned'))}</span>
     <div class="bar"><i style="width:${c.pct}%"></i></div>
-    <p class="pline"><span>${c.pct}% ${t('done')}</span>${c.bal > 0.5 ? `<span>${t('receivable')} <b>${m0(c.bal)}</b></span>` : `<span class="okpaid">${t('paidUp')}</span>`}</p></button>`; }).join('')}</div>
+    <p class="pline"><span>${c.pct}% ${t('done')}</span>${lead() ? '' : c.bal > 0.5 ? `<span>${t('receivable')} <b>${m0(c.bal)}</b></span>` : `<span class="okpaid">${t('paidUp')}</span>`}</p></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card" style="text-align:center"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
   <div class="cols" style="margin-top:18px"><div class="card week"><h2>${t('thisWeek')}</h2>${up.length ? `<ul>${up.map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${fdate(s.due_date)}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul>` : `<p class="sub">${t('noUpcoming')}</p>`}</div>
 </div>
@@ -925,7 +925,7 @@ function hnav() {
   const nr = B.filter(b => rvOf(b.project) === 'review').length;
   /* simple first: two main tabs, the rest folded in "More" */
   const main = [['projects', t('hv_projects')], ['leads', t('hv_leads'), leadCounts().fresh + leadCounts().due]];
-  const more = [['review', t('hv_review'), nr], ['feed', t('hv_feed')], ['taxes', t('hv_taxes')]];
+  const more = [['review', t('hv_review'), nr], ['feed', t('hv_feed')], ...(lead() ? [] : [['taxes', t('hv_taxes')]])];
   const inMore = more.some(([k]) => k === hview), mn = more.reduce((a, x) => a + (x[2] || 0), 0);
   const btn = ([k, l, n]) => `<button role="tab" data-hv="${k}" aria-selected="${hview === k}" class="${hview === k ? 'on' : ''}">${l}${n ? ` <span class="badge">${n}</span>` : ''}</button>`;
   return `<div class="hnav hnav2" role="tablist">${main.map(btn).join('')}<details class="hmore${inMore ? ' on' : ''}"><summary>${inMore ? more.find(([k]) => k === hview)[1] : t('hv_more')}${mn ? ` <span class="badge">${mn}</span>` : ''} <span aria-hidden="true">▾</span></summary><div class="pop">${more.map(btn).join('')}</div></details></div>`;
