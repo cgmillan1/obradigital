@@ -1,0 +1,59 @@
+{
+  "name": "West Coast Roofing LLC",
+  "short": "West Coast Roofing",
+  "key": "westcoastroofing",
+  "initials": "WC",
+  "tagline": {
+    "es": "Techos comerciales y residenciales",
+    "en": "Commercial and residential roofing"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#F47A20",
+    "header": "#0F2236"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "tpo",
+      "es": "Techo plano TPO",
+      "en": "TPO flat roof"
+    },
+    {
+      "id": "metal",
+      "es": "Techo de metal",
+      "en": "Metal roof"
+    },
+    {
+      "id": "repair",
+      "es": "Reparación y goteras",
+      "en": "Repair and leaks"
+    },
+    {
+      "id": "replace",
+      "es": "Reemplazo de techo",
+      "en": "Roof replacement"
+    },
+    {
+      "id": "newcon",
+      "es": "Construcción nueva",
+      "en": "New construction"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de trabajos",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Roofing jobs, crews and client updates",
+  "phone": "(801) 554-2048",
+  "email": "office@example.com",
+  "city": "West Jordan, UT",
+  "session_recording": false,
+  "sms_updates": true
+}
