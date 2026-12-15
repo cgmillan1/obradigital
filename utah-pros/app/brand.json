@@ -1,0 +1,59 @@
+{
+  "name": "Utah Pros Restoration",
+  "short": "Utah Pros",
+  "key": "utahpros",
+  "initials": "UP",
+  "tagline": {
+    "es": "Restauraci\u00f3n de agua, fuego y moho 24/7",
+    "en": "24/7 water, fire & mold restoration"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#F5B50A",
+    "header": "#0A1626"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "water",
+      "es": "Da\u00f1os por agua",
+      "en": "Water damage"
+    },
+    {
+      "id": "mold",
+      "es": "Remediaci\u00f3n de moho",
+      "en": "Mold remediation"
+    },
+    {
+      "id": "fire",
+      "es": "Fuego y humo",
+      "en": "Fire & smoke"
+    },
+    {
+      "id": "rebuild",
+      "es": "Reconstrucci\u00f3n",
+      "en": "Reconstruction"
+    },
+    {
+      "id": "packout",
+      "es": "Pack-out y contenidos",
+      "en": "Pack-out & contents"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Centro de despacho",
+    "en": "Dispatch center"
+  },
+  "app_label": "Crew",
+  "description": "Jobs, crews, insurance claims and homeowner updates",
+  "phone": "(385) 360-4121",
+  "email": "office@utahrestorationpros.com",
+  "city": "Orem, Utah",
+  "session_recording": false,
+  "sms_updates": true
+}

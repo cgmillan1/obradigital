@@ -1,0 +1,18 @@
+/* Utah Pros Restoration brand tokens. One file, used by the website, the brand kit page and the team app. */
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --navy:#0A1626; --navy-2:#11233A; --navy-3:#1B3352; --night:#060E19;
+  --gold:#F5B50A; --gold-2:#FFD24A; --gold-ink:#8A6400;
+  --water:#2F8FE0; --fire:#E8572A; --mold:#3E9E6E; --slate:#5B6B7F;
+  --bg:#F6F4EF; --card:#FFFFFF; --line:#E4E1DA; --ink:#0A1626; --muted:#5B6B7F;
+  --r:14px; --r-lg:22px;
+  --shadow:0 1px 2px rgba(10,22,38,.06),0 12px 32px -12px rgba(10,22,38,.18);
+  --shadow-lg:0 2px 4px rgba(10,22,38,.06),0 30px 60px -20px rgba(10,22,38,.35);
+  --ease:cubic-bezier(.22,1,.36,1);       /* rise and settle */
+  --ease-water:cubic-bezier(.45,0,.2,1);  /* calm, liquid */
+  --f-head:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
