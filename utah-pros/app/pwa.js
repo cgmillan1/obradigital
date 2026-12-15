@@ -34,7 +34,7 @@
     addEventListener('load', async () => {
       const reg = await navigator.serviceWorker.register('sw.js').catch(() => null);   // private mode / blocked: app still works
       if (!reg) return;
-      const ask = (w) => toast(T.update, [[T.reload, 'pri', () => w.postMessage('skipWaiting')], [T.later, 'sec']]);
+      const ask = (w) => /[?&]demo/.test(location.search) ? w.postMessage('skipWaiting') : toast(T.update, [[T.reload, 'pri', () => w.postMessage('skipWaiting')], [T.later, 'sec']]);
       if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
