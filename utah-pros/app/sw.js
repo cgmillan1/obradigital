@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = '1a19a3bc65';
+const VERSION = '1510c3f8ea';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 /* Engine note: static files match their exact ?v= URL so a deploy is picked up at once. Keep when rerunning pwa_kit.py. */
@@ -8,6 +8,7 @@ const PRECACHE = [
   "admin.html",
   "admin.js",
   "api.js",
+  "boot.js",
   "brand.css",
   "brand.js",
   "client.js",
@@ -38,6 +39,8 @@ const PRECACHE = [
   "receipt.js",
   "shared.js",
   "styles.css",
+  "upx.css",
+  "upx.js",
   "vendor/jspdf.umd.min.js",
   "vendor/jszip.min.js"
 ];

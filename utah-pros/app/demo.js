@@ -5,8 +5,9 @@
 (function () {
   const q = new URLSearchParams(location.search);
   if (!q.has('demo')) return;
+  if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'app-demo-db-v4', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'app-demo-db-v5', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -55,6 +56,22 @@
     add('updates', { project_id: p1, body: 'Day 4: moisture readings are almost at dry standard. We expect to pick up the equipment tomorrow.', photos: [] });
     add('comments', { project_id: p1, author: 'client', name: 'Mrs. Rivera', body: 'Thank you! Did the adjuster get the photos?', seen: false });
     add('comments', { project_id: p1, author: 'contractor', name: 'Jake', body: 'Yes, moisture map and photos went to State Farm this morning.', seen: true });
+    /* past jobs so the owner dashboard has six months of history */
+    const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    [['Burst supply line, kitchen and hall', 'water', 'Nguyen Family (example)', 'Lehi, UT', 158, 7800, [[150, 1000], [120, 6800]], 2100],
+     ['Attic mold after roof leak', 'mold', 'Parker Home (example)', 'Provo, UT', 128, 4200, [[124, 1000], [96, 3200]], 950],
+     ['Laundry overflow, basement drying', 'water', 'Reyes Family (example)', 'Spanish Fork, UT', 95, 5600, [[92, 1000], [64, 4600]], 1300],
+     ['Smoke cleanup after garage fire', 'fire', 'Holt Family (example)', 'Orem, UT', 70, 9400, [[66, 1000], [35, 8400]], 3100],
+     ['Basement rebuild after flood', 'rebuild', 'Chen Family (example)', 'American Fork, UT', 48, 12600, [[45, 2000], [14, 10600]], 5200],
+     ['Sewage backup, bathroom', 'water', 'Lopez Home (example)', 'Springville, UT', 26, 6300, [[24, 1000], [6, 5300]], 1700]
+    ].forEach(([title, service, client_name, address, ago, total, pays, cost], k) => {
+      const id = uid();
+      db.projects.push({ id, owner: U.admin, assigned_to: k % 2 ? U.contractor : null, crew: [], client_token: 'demo-old-' + k, client_name, client_phone: '', client_email: '', title, service, details: '', address, start_date: daysAgo(ago), end_date: daysAgo(Math.max(1, pays[1][0] - 2)), status: 'done', completed_at: new Date(Date.now() - pays[1][0] * 864e5).toISOString(), tax_rate: 0, review_status: 'approved', contract_amount: 0, created_at: new Date(Date.now() - ago * 864e5).toISOString() });
+      add('items', { project_id: id, kind: 'lab', description: title, qty: 1, price: total, sort: 0 });
+      pays.forEach(([d, amount], i) => add('payments', { project_id: id, paid_on: daysAgo(d), note: i ? 'Insurance payment (example)' : 'Deductible', amount }));
+      add('expenses', { project_id: id, spent_on: daysAgo(ago - 3), description: 'Materials and equipment', category: '', vendor: 'Home Depot', amount: cost, tax_cat: 'materials' });
+      add('steps', { project_id: id, title: 'Final walkthrough', done: true, due_date: daysAgo(pays[1][0]), sort: 0 });
+    });
     add('tasks', { project_id: p1, title: 'Log moisture readings, rooms 1 to 3', assigned_to: U.contractor, due_date: day(0), done: false });
     return { db, U };
   }

@@ -158,6 +158,7 @@ function adjustments(orig, cur) {
 const PW = 612, PH = 792, MX = 54, CW = PW - MX * 2;
 const INK = [23, 23, 26], MUTE = [98, 96, 92], CU = [162, 76, 28], LINE = [214, 209, 201];
 function Doc(title, sub, snap) {
+  if (!window.jspdf) { window.__loadPdfLib && window.__loadPdfLib(); throw new Error(document.documentElement.lang === "es" ? "Preparando PDF, intenta de nuevo en un segundo." : "Preparing PDF, try again in a second."); }
   const d = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
   /* the built-in PDF fonts only cover Western characters: swap the ones people type that they lack */
   const cl = v => String(v ?? '').replace(/²/g, '2').replace(/³/g, '3').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/\u2192/g, '->').replace(/[^\x00-\xFF\u20AC]/g, '');

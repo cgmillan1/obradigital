@@ -87,7 +87,7 @@ const topbar = () => S.header(`<span id="savedot" class="savedot" aria-live="pol
 function homeContractor() {
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
-  return topbar() + `<main><div class="wrap"><div class="secthead"><h1>${t('myProjects')}</h1></div>${pushPrompt()}
+  return topbar() + `<main><div class="wrap"><div class="secthead"><h1>${t('myProjects')}</h1></div>${window.UPX ? UPX.quick() : ''}${pushPrompt()}
   <div class="plist">${B.length ? B.map(b => { const c = S.calc(b), u = unseen(b), nx = b.steps.slice().sort((x, y) => (x.sort || 0) - (y.sort || 0)).find(s => !s.done); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
     <div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.pct}% ${t('done')}</small>
@@ -207,6 +207,7 @@ function home() {
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
   return topbar() + `<main><div class="wrap">${hnav()}
   <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
+  ${window.UPX ? UPX.quick() + UPX.dash() : ''}
   ${homeTools()}${recv ? recvForm() : ''}
   ${creating ? newForm() : ''}
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? AP.length : count(s)}</span></button>`).join('')}</div>` : ''}
@@ -1508,6 +1509,12 @@ document.addEventListener('visibilitychange', async () => {
   API.forgetMe && API.forgetMe();   // check again on return: an admin may have changed my role or access
   try { await loadAll(); render(); } catch (_) {}
 });
+/* bridge for upx.js (quick actions, voice, owner dashboard) */
+window.APPX = {
+  get B() { return B; }, get me() { return me; }, staff: () => staff(), isAdmin: () => isAdmin(), name: id => nameOf(id),
+  calc: b => S.calc(b), status: p => stOf(p), approved: b => rvOf(b.project) === 'approved',
+  open(id, tab) { ctab = tab; pkind = 'all'; ptag = ''; cur = B.find(b => b.project.id === id); if (!cur) return; view = 'project'; try { history.replaceState(null, '', '#' + id); } catch (_) {} render(); scrollTo(0, 0); }
+};
 }
 
 /* copy button: the label morphs into a check and "Copied", the button grows to fit, then goes back */
