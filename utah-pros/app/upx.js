@@ -15,7 +15,7 @@
     qaWhich: '¿De qué trabajo?', qaListen: 'Te escucho…', qaSay: 'Por ejemplo: "foto del trabajo de Rivera" o "anotar un gasto"', qaType: 'O escríbelo aquí', qaGo: 'Ir',
     qaNo: 'No te entendí. ¿Es alguno de estos?', qaNoMic: 'Este navegador no deja usar el micrófono aquí. Escríbelo.', qaCancel: 'Cancelar', qaNoProj: 'Todavía no hay trabajos.',
     dT: 'Cómo va el negocio', dIn: 'Cobrado este mes', dOpen: 'Por cobrar', dActive: 'Trabajos activos', dVsLast: 'vs mes pasado', dCash: 'Dinero que entró y gastos, últimos 6 meses',
-    dStage: 'Trabajos por etapa', dSvc: 'Trabajos por servicio', dCollected: 'Cobrado', dSpent: 'Gastos', dJobs: 'trabajos', dNone: 'Aún sin pagos registrados.', fPeriod: 'Periodo', fStatus: 'Etapa', fTeam: 'Equipo', fSvc: 'Servicio', fAll: 'Todos', fEvery: 'Todo el equipo', fNone: 'Sin asignar', fReset: 'Quitar filtros', dProfit: 'Ganancia estimada', dMargin: 'de margen', p1: 'Este mes', p3: 'Últimos 3 meses', p6: 'Últimos 6 meses', p12: 'Últimos 12 meses', dInP: 'Cobrado', dVsPrev: 'vs periodo anterior', dCashN: 'Dinero que entró y gastos', dShowing: 'Mostrando {n} de {t} trabajos'
+    dStage: 'Trabajos por etapa', dSvc: 'Trabajos por servicio', dCollected: 'Cobrado', dSpent: 'Gastos', dJobs: 'trabajos', dNone: 'Aún sin pagos registrados.', fPeriod: 'Periodo', fStatus: 'Etapa', fTeam: 'Equipo', fSvc: 'Servicio', fAll: 'Todos', fEvery: 'Todo el equipo', fNone: 'Sin asignar', fReset: 'Quitar filtros', dProfit: 'Ganancia estimada', dMargin: 'de margen', p1: 'Este mes', p3: 'Últimos 3 meses', p6: 'Últimos 6 meses', p12: 'Últimos 12 meses', dInP: 'Cobrado', dVsPrev: 'vs periodo anterior', dCashN: 'Dinero que entró y gastos', dShowing: 'Mostrando {n} de {t} trabajos', s_inn: 'Cobrado', s_out: 'Gastos', s_profit: 'Ganancia', s_proj: 'Ganancia proyectada', chType: 'Tipo de gráfico', chBars: 'Barras', chLines: 'Líneas', chHide: 'Ocultar gráfico', chShow: 'Ver gráfico de dinero', chFuture: 'Proyectado', chX: '', chNote: 'Ganancia = cobrado menos gastos del mes. Ganancia proyectada = lo que falta ganar en trabajos aprobados o en curso, en el mes en que deben terminar. Toca una columna para ver los números.'
   });
   Object.assign(S.T.en, {
     qaT: 'What do you need to do?', qaMic: 'Tell me what you need', qa_photo: 'Photo or update', qa_log: 'Daily log', qa_done: 'Mark step done',
@@ -23,7 +23,7 @@
     qaWhich: 'Which job?', qaListen: 'Listening…', qaSay: 'For example: "photo for the Rivera job" or "log an expense"', qaType: 'Or type it here', qaGo: 'Go',
     qaNo: 'I did not get that. Is it one of these?', qaNoMic: 'This browser does not allow the microphone here. Type it instead.', qaCancel: 'Cancel', qaNoProj: 'No jobs yet.',
     dT: 'How the business is doing', dIn: 'Collected this month', dOpen: 'Still to collect', dActive: 'Active jobs', dVsLast: 'vs last month', dCash: 'Money in and costs, last 6 months',
-    dStage: 'Jobs by stage', dSvc: 'Jobs by service', dCollected: 'Collected', dSpent: 'Costs', dJobs: 'jobs', dNone: 'No payments logged yet.', fPeriod: 'Period', fStatus: 'Stage', fTeam: 'Team', fSvc: 'Service', fAll: 'All', fEvery: 'Whole team', fNone: 'Unassigned', fReset: 'Clear filters', dProfit: 'Estimated profit', dMargin: 'margin', p1: 'This month', p3: 'Last 3 months', p6: 'Last 6 months', p12: 'Last 12 months', dInP: 'Collected', dVsPrev: 'vs previous period', dCashN: 'Money in and costs', dShowing: 'Showing {n} of {t} jobs'
+    dStage: 'Jobs by stage', dSvc: 'Jobs by service', dCollected: 'Collected', dSpent: 'Costs', dJobs: 'jobs', dNone: 'No payments logged yet.', fPeriod: 'Period', fStatus: 'Stage', fTeam: 'Team', fSvc: 'Service', fAll: 'All', fEvery: 'Whole team', fNone: 'Unassigned', fReset: 'Clear filters', dProfit: 'Estimated profit', dMargin: 'margin', p1: 'This month', p3: 'Last 3 months', p6: 'Last 6 months', p12: 'Last 12 months', dInP: 'Collected', dVsPrev: 'vs previous period', dCashN: 'Money in and costs', dShowing: 'Showing {n} of {t} jobs', s_inn: 'Collected', s_out: 'Costs', s_profit: 'Profit', s_proj: 'Projected profit', chType: 'Chart type', chBars: 'Bars', chLines: 'Lines', chHide: 'Hide chart', chShow: 'Show money chart', chFuture: 'Projected', chX: '', chNote: 'Profit = collected minus that month’s costs. Projected profit = what is still to be earned on approved or in-progress jobs, in the month they should finish. Tap a column to see the numbers.'
   });
 
   const ICON = {
@@ -131,12 +131,68 @@
     return { ms, inn: ms.map(m => inn[m]), out: ms.map(m => out[m]) };
   }
   const spark = vals => { if (vals.length < 2) return ''; const mn = Math.min(...vals), mx = Math.max(...vals), rg = mx - mn || 1; const pts = vals.map((v, i) => [i / (vals.length - 1) * 200, 32 - (v - mn) / rg * 28]); return `<svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path class="sa" d="M0 36 ${pts.map(p => 'L' + p.join(' ')).join(' ')} L200 36Z"/><path class="sl" d="${pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ')}"/></svg>`; };
-  function cashChart(s) {
-    const mx = Math.max(1, ...s.inn, ...s.out), lang = S.L === 'es' ? 'es' : 'en';
-    const lab = m => new Date(m + '-15').toLocaleDateString(lang, { month: 'short' });
-    return `<div class="cash${s.ms.length > 6 ? " many" : ""}" style="grid-template-columns:repeat(${s.ms.length},minmax(0,1fr))" role="img" aria-label="${esc(t('dCash'))}">${s.ms.map((m, i) => `<div class="cm" style="--i:${i}"><div class="cb"><i class="in" style="--h:${(s.inn[i] / mx * 100).toFixed(1)}%" title="${esc(t('dCollected'))} ${m0(s.inn[i])}"><b>${s.inn[i] ? m0(s.inn[i]) : ''}</b></i><i class="out" style="--h:${(s.out[i] / mx * 100).toFixed(1)}%" title="${esc(t('dSpent'))} ${m0(s.out[i])}"></i></div><small>${lab(m)}</small></div>`).join('')}</div>
-      <div class="lg"><span class="k in"></span>${t('dCollected')}<span class="k out"></span>${t('dSpent')}</div>`;
+  /* money chart: real axes, the owner picks the series and bars or lines; projected profit sits in the coming months */
+  const CH = (() => { let v = null; try { v = JSON.parse(localStorage.getItem('upx-chart')); } catch (_) {} return Object.assign({ show: true, type: 'bar', inn: true, out: true, profit: true, proj: true }, v || {}); })();
+  const saveCH = () => { try { localStorage.setItem('upx-chart', JSON.stringify(CH)); } catch (_) {} };
+  const SER = [['inn', '#F5B50A'], ['out', '#9AA9BB'], ['profit', '#2E7D55'], ['proj', '#2F8FE0']];
+  function chartData(n, list) {
+    const s = series(n, list), now = s.ms[s.ms.length - 1], FUT = 2;
+    const fut = []; { const [y, m] = now.split('-').map(Number); for (let i = 1; i <= FUT; i++) { const d = new Date(Date.UTC(y, m - 1 + i, 1)); fut.push(d.toISOString().slice(0, 7)); } }
+    const proj = Object.fromEntries([now, ...fut].map(k => [k, 0]));
+    list.filter(b => ['progress', 'estimate_accepted'].includes(X().status(b.project))).forEach(b => {
+      const c = X().calc(b), left = Math.max(0, (c.profit || 0) - Math.max(0, (c.paid || 0) - (c.spent || 0)));
+      let k = String(b.project.end_date || '').slice(0, 7); if (!(k in proj)) k = k && k < now ? now : fut[0]; proj[k] += left;
+    });
+    const rows = s.ms.map((m, i) => ({ m, inn: s.inn[i], out: s.out[i], profit: s.inn[i] - s.out[i], proj: m === now ? proj[now] : 0 }));
+    fut.forEach(m => rows.push({ m, fut: true, inn: 0, out: 0, profit: 0, proj: proj[m] }));
+    return rows;
   }
+  const niceMax = v => { if (v <= 0) return 1000; const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+  const kfmt = v => { const a = Math.abs(v), sg = v < 0 ? '-' : ''; return sg + '$' + (a >= 1000 ? (a / 1000).toFixed(a % 1000 ? 1 : 0).replace('.0', '') + 'k' : Math.round(a)); };
+  function chartBox(n, list) {
+    const rows = chartData(n, list);
+    const tg = (k, c) => `<button type="button" class="sg${CH[k] ? ' on' : ''}" data-ch="${k}" aria-pressed="${!!CH[k]}"><i style="background:${c}"></i>${t('s_' + k)}</button>`;
+    return `<div class="chhead"><h3>${t('dCashN')}</h3><div class="chtools"><div class="seg2" role="group" aria-label="${esc(t('chType'))}"><button type="button" data-cht="bar" aria-pressed="${CH.type === 'bar'}">${t('chBars')}</button><button type="button" data-cht="line" aria-pressed="${CH.type === 'line'}">${t('chLines')}</button></div><button type="button" class="chhide" data-chshow>${t('chHide')}</button></div></div>
+      <div class="sgs">${SER.map(([k, c]) => tg(k, c)).join('')}</div>
+      <div class="chart" data-rows='${esc(JSON.stringify(rows))}'><div class="ctip" hidden></div></div>
+      <p class="chnote">${t('chNote')}</p>`;
+  }
+  function drawCharts() {
+    document.querySelectorAll('.chart').forEach(el => {
+      let rows; try { rows = JSON.parse(el.dataset.rows); } catch (_) { return; }
+      const W = Math.max(280, el.clientWidth), H = W < 520 ? 230 : 270, L = 54, R = 10, T = 14, Bm = 34, w = W - L - R, h = H - T - Bm;
+      const on = SER.filter(([k]) => CH[k]);
+      const vals = rows.flatMap(r => on.map(([k]) => r[k]));
+      const vmax = Math.max(0, ...vals), vmin = Math.min(0, ...vals), step = niceMax((vmax - vmin) / 4 || 1000) / (niceMax((vmax - vmin) / 4 || 1000) / ((vmax - vmin) / 4 || 1000) > 1.6 ? 2 : 1);
+      const lo = Math.floor(vmin / step) * step, hi = Math.max(lo + step, Math.ceil(vmax / step) * step);
+      const Y = v => T + (hi - v) / (hi - lo) * h, n = rows.length, cw = w / n;
+      const tv = []; for (let v = lo; v <= hi + step / 2; v += step) tv.push(v);
+      const lang = S.L === 'es' ? 'es' : 'en';
+      const lab = (m, i) => { const d = new Date(m + '-15'); const mo = d.toLocaleDateString(lang, { month: 'short' }).replace('.', ''); return (i === 0 || m.endsWith('-01')) ? mo + ' ’' + String(d.getFullYear()).slice(2) : mo; };
+      let g = `<g class="grid">${tv.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"${v === 0 ? ' class="zero"' : ''}/><text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${kfmt(v)}</text>`).join('')}</g>`;
+      const fi = rows.findIndex(r => r.fut);
+      if (fi > -1) g += `<rect class="futbg" x="${L + fi * cw}" y="${T}" width="${(n - fi) * cw}" height="${h}"/><text class="futlab" x="${L + fi * cw + 6}" y="${T + 12}">${t('chFuture')}</text>`;
+      g += `<g class="xl">${rows.map((r, i) => `<text x="${(L + cw * i + cw / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle"${r.fut ? ' class="fut"' : ''}>${lab(r.m, i)}</text>`).join('')}</g>`;
+      if (CH.type === 'bar') {
+        const bw = Math.min(18, (cw - 10) / Math.max(1, on.length)), gap = 2;
+        rows.forEach((r, i) => { const x0 = L + cw * i + (cw - (bw + gap) * on.length + gap) / 2;
+          on.forEach(([k, c], j) => { const v = r[k]; if (!v) return; const y1 = Y(Math.max(0, v)), y2 = Y(Math.min(0, v));
+            g += `<rect class="chb${k === 'proj' ? ' proj' : ''}" style="--d:${i * 40 + j * 25}ms" x="${(x0 + j * (bw + gap)).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y2 - y1).toFixed(1)}" rx="3" fill="${k === 'proj' ? 'url(#hatch)' : c}"${k === 'proj' ? ` stroke="${c}"` : ''}/>`; }); });
+      } else {
+        on.forEach(([k, c]) => { const pts = rows.map((r, i) => [L + cw * i + cw / 2, Y(r[k])]).filter((p, i) => k === 'proj' ? rows[i].proj || rows[i].fut : !rows[i].fut);
+          if (pts.length < 1) return; const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+          g += `<path class="ln${k === 'proj' ? ' dash' : ''}" d="${d}" stroke="${c}"/>` + pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"/>`).join(''); });
+      }
+      g += rows.map((r, i) => `<rect class="hit" data-i="${i}" x="${L + cw * i}" y="${T}" width="${cw}" height="${h}"/>`).join('');
+      el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('dCashN'))}"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(47,143,224,.18)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#2F8FE0" stroke-width="2.5"/></pattern></defs>${g}</svg><div class="ctip" hidden></div>`;
+      el.onpointermove = el.onclick = e => { const hb = e.target.closest('.hit'), tip = el.querySelector('.ctip'); if (!hb) { tip.hidden = true; return; } const r = rows[+hb.dataset.i];
+        tip.innerHTML = `<b>${new Date(r.m + '-15').toLocaleDateString(lang, { month: 'long', year: 'numeric' })}${r.fut ? ' · ' + t('chFuture') : ''}</b>` + SER.filter(([k]) => CH[k] && (r[k] || k !== 'proj')).map(([k, c]) => `<span><i style="background:${c}"></i>${t('s_' + k)}<em>${m0(r[k])}</em></span>`).join('');
+        tip.hidden = false; const bx = +hb.getAttribute('x') + cw / 2; tip.style.left = Math.min(W - 180, Math.max(0, bx - 90)) + 'px'; };
+      el.onpointerleave = () => { el.querySelector('.ctip').hidden = true; };
+    });
+  }
+  new MutationObserver(() => drawCharts()).observe(document.getElementById('app') || document.body, { childList: true });
+  addEventListener('resize', () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(drawCharts, 150); });
   const SVC = { water: ['#2F8FE0', 'Water damage', 'Daños por agua'], mold: ['#3E9E6E', 'Mold', 'Moho'], fire: ['#E8572A', 'Fire & smoke', 'Fuego y humo'], rebuild: ['#C99A06', 'Rebuild', 'Reconstrucción'], packout: ['#5B6B7F', 'Contents', 'Contenidos'], other: ['#8FA1B6', 'Other', 'Otro'] };
   /* filters the owner controls; stage and team drive the job list too */
   let counted = false;
@@ -186,7 +242,8 @@
       <div class="dk"><span>${t('dOpen')}</span><b data-count="${Math.round(open)}">${m0(open)}</b><em class="mut">${cs.filter(c => c.bal > 0).length} ${t('dJobs')}</em></div>
       <div class="dk"><span>${t('dProfit')}</span><b data-count="${Math.round(profit)}" class="${profit < 0 ? 'neg' : ''}">${m0(profit)}</b><em class="mut">${margin}% ${t('dMargin')}</em></div>
       <div class="dk"><span>${t('dActive')}</span><b data-count="${active.length}" data-plain>${active.length}</b><em class="mut">${active.map(b => b.project.service).filter((v, i, a) => a.indexOf(v) === i).map(k => `<i class="dot" style="background:${(SVC[k] || SVC.other)[0]}"></i>`).join('')}</em></div>
-      <div class="dc wide"><h3>${t('dCashN')} · ${esc((n === 1 ? t('p3') : pl).toLowerCase())}</h3>${s.inn.some(Boolean) || s.out.some(Boolean) ? cashChart(s) : `<p class="sub">${t('dNone')}</p>`}</div>
+      ${CH.show ? `<div class="dc wide">${chartBox(Math.max(n, 3), B)}</div>` : `<button type="button" class="dc wide chshow" data-chshow><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>${t('chShow')}</button>`}
+
       <div class="dc"><h3>${t('dStage')}</h3><div class="stack">${ST.map((k, i) => stc[i] ? `<i class="s-${k}" style="flex:${stc[i]}" title="${esc(t('st_' + k))}: ${stc[i]}"></i>` : '').join('') || '<i style="flex:1;background:#E4E1DA"></i>'}</div>
         <ul class="leg">${ST.map((k, i) => `<li><button type="button" data-jump="status:${k}" class="${X().pf === k ? 'on' : ''}"><i class="s-${k}"></i>${t('st_' + k)}<b>${stc[i]}</b></button></li>`).join('')}</ul>
       <h3 class="h3b">${t('dSvc')}</h3><ul class="hbars">${svc.length ? svc.map(([k, c]) => `<li><button type="button" data-jump="svc:${k}" class="${F.svc === k ? 'on' : ''}"><span>${SVC[k][es ? 2 : 1]}</span><div><i style="--w:${(c / smax * 100).toFixed(0)}%;background:${SVC[k][0]}"></i></div><b>${c}</b></button></li>`).join('') : `<li class="sub">·</li>`}</ul></div>
@@ -202,6 +259,8 @@
     counted = false; closeDD(); X().render();
   }
   document.addEventListener('click', e => {
+    const ch = e.target.closest('[data-ch],[data-cht],[data-chshow]');
+    if (ch) { if (ch.dataset.ch) { CH[ch.dataset.ch] = !CH[ch.dataset.ch]; if (!SER.some(([k]) => CH[k])) CH.inn = true; } else if (ch.dataset.cht) CH.type = ch.dataset.cht; else CH.show = !CH.show; saveCH(); counted = true; return X().render(); }
     const jb = e.target.closest('[data-jump]');
     if (jb) { const [k, v] = jb.dataset.jump.split(':'); const curV = k === 'svc' ? F.svc : X().pf; return setF(k, curV === v ? 'all' : v); }
     if (e.target.closest('[data-freset]')) { F.svc = 'all'; X().setPf('all'); X().setAf('all'); counted = false; return X().render(); }
