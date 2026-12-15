@@ -221,12 +221,12 @@ function home() {
   ${leadsCard()}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span> <span class="pill">${esc(nameOf(b.project.assigned_to) || t('unassigned'))}</span>
-    <div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.pct}% ${t('done')}</small>
-    <dl><dt>${t('contract')}</dt><dd>${m0(c.tot)}</dd><dt>${t('receivable')}</dt><dd>${m0(c.bal)}</dd><dt>${t('profit')}</dt><dd style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</dd>${showShare() ? `<dt>${t('share')} ${pct()}%</dt><dd>${m0(shareOf(c).s)}</dd>` : ''}</dl></button>`; }).join('')}</div>
+    <div class="bar"><i style="width:${c.pct}%"></i></div>
+    <p class="pline"><span>${c.pct}% ${t('done')}</span>${c.bal > 0.5 ? `<span>${t('receivable')} <b>${m0(c.bal)}</b></span>` : `<span class="okpaid">${t('paidUp')}</span>`}</p></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card" style="text-align:center"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
   <div class="cols" style="margin-top:18px"><div class="card week"><h2>${t('thisWeek')}</h2>${up.length ? `<ul>${up.map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${fdate(s.due_date)}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul>` : `<p class="sub">${t('noUpcoming')}</p>`}</div>
 </div>
-  ${B.length ? `<p style="text-align:center"><button class="btn2" data-sample>${t('sampleProject')}</button></p>` : ''}
+
   </div></main>`;
 }
 
@@ -923,7 +923,12 @@ function parseLines(txt) {
 /* ---------- inicio: barra de vistas ---------- */
 function hnav() {
   const nr = B.filter(b => rvOf(b.project) === 'review').length;
-  return `<div class="hnav" role="tablist">${[['projects', t('hv_projects')], ['leads', t('hv_leads'), leadCounts().fresh + leadCounts().due], ['review', t('hv_review'), nr], ['feed', t('hv_feed')], ['taxes', t('hv_taxes')]].map(([k, l, n]) => `<button role="tab" data-hv="${k}" aria-selected="${hview === k}" class="${hview === k ? 'on' : ''}">${l}${n ? ` <span class="badge">${n}</span>` : ''}</button>`).join('')}</div>`;
+  /* simple first: two main tabs, the rest folded in "More" */
+  const main = [['projects', t('hv_projects')], ['leads', t('hv_leads'), leadCounts().fresh + leadCounts().due]];
+  const more = [['review', t('hv_review'), nr], ['feed', t('hv_feed')], ['taxes', t('hv_taxes')]];
+  const inMore = more.some(([k]) => k === hview), mn = more.reduce((a, x) => a + (x[2] || 0), 0);
+  const btn = ([k, l, n]) => `<button role="tab" data-hv="${k}" aria-selected="${hview === k}" class="${hview === k ? 'on' : ''}">${l}${n ? ` <span class="badge">${n}</span>` : ''}</button>`;
+  return `<div class="hnav hnav2" role="tablist">${main.map(btn).join('')}<details class="hmore${inMore ? ' on' : ''}"><summary>${inMore ? more.find(([k]) => k === hview)[1] : t('hv_more')}${mn ? ` <span class="badge">${mn}</span>` : ''} <span aria-hidden="true">▾</span></summary><div class="pop">${more.map(btn).join('')}</div></details></div>`;
 }
 function homeTools() {
   return `<div class="htools"><label class="search"><span class="sr">${t('search')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" value="${esc(q)}" placeholder="${t('search')}" autocomplete="off"></label>

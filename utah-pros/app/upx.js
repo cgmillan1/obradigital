@@ -15,7 +15,7 @@
     qaWhich: '¿De qué trabajo?', qaListen: 'Te escucho…', qaSay: 'Por ejemplo: "foto del trabajo de Rivera" o "anotar un gasto"', qaType: 'O escríbelo aquí', qaGo: 'Ir',
     qaNo: 'No te entendí. ¿Es alguno de estos?', qaNoMic: 'Este navegador no deja usar el micrófono aquí. Escríbelo.', qaCancel: 'Cancelar', qaNoProj: 'Todavía no hay trabajos.',
     dT: 'Cómo va el negocio', dIn: 'Cobrado este mes', dOpen: 'Por cobrar', dActive: 'Trabajos activos', dVsLast: 'vs mes pasado', dCash: 'Dinero que entró y gastos, últimos 6 meses',
-    dStage: 'Trabajos por etapa', dSvc: 'Trabajos por servicio', dCollected: 'Cobrado', dSpent: 'Gastos', dJobs: 'trabajos', dNone: 'Aún sin pagos registrados.', fPeriod: 'Periodo', fStatus: 'Etapa', fTeam: 'Equipo', fSvc: 'Servicio', fAll: 'Todos', fEvery: 'Todo el equipo', fNone: 'Sin asignar', fReset: 'Quitar filtros', dProfit: 'Ganancia estimada', dMargin: 'de margen', p1: 'Este mes', p3: 'Últimos 3 meses', p6: 'Últimos 6 meses', p12: 'Últimos 12 meses', dInP: 'Cobrado', dVsPrev: 'vs periodo anterior', dCashN: 'Dinero que entró y gastos', dShowing: 'Mostrando {n} de {t} trabajos', s_inn: 'Cobrado', s_out: 'Gastos', s_profit: 'Ganancia', s_proj: 'Ganancia proyectada', chType: 'Tipo de gráfico', chBars: 'Barras', chLines: 'Líneas', chHide: 'Ocultar gráfico', chShow: 'Ver gráfico de dinero', chFuture: 'Proyectado', chX: '', chNote: 'Ganancia = cobrado menos gastos del mes. Ganancia proyectada = lo que falta ganar en trabajos aprobados o en curso, en el mes en que deben terminar. Toca una columna para ver los números.'
+    dStage: 'Trabajos por etapa', dSvc: 'Trabajos por servicio', dCollected: 'Cobrado', dSpent: 'Gastos', dJobs: 'trabajos', dNone: 'Aún sin pagos registrados.', fPeriod: 'Periodo', fStatus: 'Etapa', fTeam: 'Equipo', fSvc: 'Servicio', fAll: 'Todos', fEvery: 'Todo el equipo', fNone: 'Sin asignar', fReset: 'Quitar filtros', gT: 'Empieza aquí', gOk: 'Entendido', gHow: '¿Cómo funciona?', g_admin: ['Toca un botón grande para hacer la tarea de hoy en 2 toques, o díselo al micrófono.', 'En "Cómo va el negocio" elige periodo, etapa, equipo o servicio y todo se actualiza.', 'Toca un trabajo para ver todo: dinero, obra, cliente y mensajes.'], g_manager: ['Toca un botón grande para la tarea de hoy, o díselo al micrófono.', 'Para asignar un técnico abre el trabajo, pestaña Cliente, "Asignado a". El técnico solo ve sus trabajos y nunca precios.', 'Revisa Solicitudes cada mañana: las que tienen fecha vencida salen en rojo.'], g_contractor: ['Aquí solo están tus trabajos.', 'Después de cada visita: "Foto o avance" y luego "Marcar paso listo". El cliente lo ve al momento.', 'Si algo cambia en la obra, escríbelo en "Reporte del día".'], dHelp: '¿Qué significa cada número?', dHelpT: ['Cobrado: lo que entró en el periodo que elegiste, de clientes y aseguradoras.', 'Por cobrar: lo que falta pagar en los trabajos de la lista.', 'Ganancia estimada: lo que vale el trabajo menos lo que se ha gastado.', 'Ganancia proyectada (en el gráfico): lo que falta ganar en trabajos aprobados o en curso.'], dProfit: 'Ganancia estimada', dMargin: 'de margen', p1: 'Este mes', p3: 'Últimos 3 meses', p6: 'Últimos 6 meses', p12: 'Últimos 12 meses', dInP: 'Cobrado', dVsPrev: 'vs periodo anterior', dCashN: 'Dinero que entró y gastos', dShowing: 'Mostrando {n} de {t} trabajos', s_inn: 'Cobrado', s_out: 'Gastos', s_profit: 'Ganancia', s_proj: 'Ganancia proyectada', chType: 'Tipo de gráfico', chBars: 'Barras', chLines: 'Líneas', chHide: 'Ocultar gráfico', chShow: 'Ver gráfico de dinero', chFuture: 'Proyectado', chX: '', chNote: 'Ganancia = cobrado menos gastos del mes. Ganancia proyectada = lo que falta ganar en trabajos aprobados o en curso, en el mes en que deben terminar. Toca una columna para ver los números.'
   });
   Object.assign(S.T.en, {
     qaT: 'What do you need to do?', qaMic: 'Tell me what you need', qa_photo: 'Photo or update', qa_log: 'Daily log', qa_done: 'Mark step done',
@@ -23,7 +23,7 @@
     qaWhich: 'Which job?', qaListen: 'Listening…', qaSay: 'For example: "photo for the Rivera job" or "log an expense"', qaType: 'Or type it here', qaGo: 'Go',
     qaNo: 'I did not get that. Is it one of these?', qaNoMic: 'This browser does not allow the microphone here. Type it instead.', qaCancel: 'Cancel', qaNoProj: 'No jobs yet.',
     dT: 'How the business is doing', dIn: 'Collected this month', dOpen: 'Still to collect', dActive: 'Active jobs', dVsLast: 'vs last month', dCash: 'Money in and costs, last 6 months',
-    dStage: 'Jobs by stage', dSvc: 'Jobs by service', dCollected: 'Collected', dSpent: 'Costs', dJobs: 'jobs', dNone: 'No payments logged yet.', fPeriod: 'Period', fStatus: 'Stage', fTeam: 'Team', fSvc: 'Service', fAll: 'All', fEvery: 'Whole team', fNone: 'Unassigned', fReset: 'Clear filters', dProfit: 'Estimated profit', dMargin: 'margin', p1: 'This month', p3: 'Last 3 months', p6: 'Last 6 months', p12: 'Last 12 months', dInP: 'Collected', dVsPrev: 'vs previous period', dCashN: 'Money in and costs', dShowing: 'Showing {n} of {t} jobs', s_inn: 'Collected', s_out: 'Costs', s_profit: 'Profit', s_proj: 'Projected profit', chType: 'Chart type', chBars: 'Bars', chLines: 'Lines', chHide: 'Hide chart', chShow: 'Show money chart', chFuture: 'Projected', chX: '', chNote: 'Profit = collected minus that month’s costs. Projected profit = what is still to be earned on approved or in-progress jobs, in the month they should finish. Tap a column to see the numbers.'
+    dStage: 'Jobs by stage', dSvc: 'Jobs by service', dCollected: 'Collected', dSpent: 'Costs', dJobs: 'jobs', dNone: 'No payments logged yet.', fPeriod: 'Period', fStatus: 'Stage', fTeam: 'Team', fSvc: 'Service', fAll: 'All', fEvery: 'Whole team', fNone: 'Unassigned', fReset: 'Clear filters', gT: 'Start here', gOk: 'Got it', gHow: 'How this works', g_admin: ['Tap a big button to do today’s task in 2 taps, or tell the microphone.', 'In "How the business is doing" pick a period, stage, team or service and everything updates.', 'Tap a job to see everything about it: money, work, client and messages.'], g_manager: ['Tap a big button for today’s task, or tell the microphone.', 'To assign a technician open the job, Client tab, "Assigned to". Technicians only see their own jobs and never prices.', 'Check Leads every morning: overdue follow-ups show in red.'], g_contractor: ['Only your jobs are here.', 'After each visit: "Photo or update", then "Mark step done". The homeowner sees it right away.', 'If something changes on site, write it in "Daily log".'], dHelp: 'What does each number mean?', dHelpT: ['Collected: money that came in during the period you picked, from homeowners and insurers.', 'Still to collect: what is still owed on the jobs in the list.', 'Estimated profit: what the job is worth minus what has been spent.', 'Projected profit (in the chart): what is still to be earned on approved or in-progress jobs.'], dProfit: 'Estimated profit', dMargin: 'margin', p1: 'This month', p3: 'Last 3 months', p6: 'Last 6 months', p12: 'Last 12 months', dInP: 'Collected', dVsPrev: 'vs previous period', dCashN: 'Money in and costs', dShowing: 'Showing {n} of {t} jobs', s_inn: 'Collected', s_out: 'Costs', s_profit: 'Profit', s_proj: 'Projected profit', chType: 'Chart type', chBars: 'Bars', chLines: 'Lines', chHide: 'Hide chart', chShow: 'Show money chart', chFuture: 'Projected', chX: '', chNote: 'Profit = collected minus that month’s costs. Projected profit = what is still to be earned on approved or in-progress jobs, in the month they should finish. Tap a column to see the numbers.'
   });
 
   const ICON = {
@@ -132,7 +132,7 @@
   }
   const spark = vals => { if (vals.length < 2) return ''; const mn = Math.min(...vals), mx = Math.max(...vals), rg = mx - mn || 1; const pts = vals.map((v, i) => [i / (vals.length - 1) * 200, 32 - (v - mn) / rg * 28]); return `<svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path class="sa" d="M0 36 ${pts.map(p => 'L' + p.join(' ')).join(' ')} L200 36Z"/><path class="sl" d="${pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ')}"/></svg>`; };
   /* money chart: real axes, the owner picks the series and bars or lines; projected profit sits in the coming months */
-  const CH = (() => { let v = null; try { v = JSON.parse(localStorage.getItem('upx-chart')); } catch (_) {} return Object.assign({ show: true, type: 'bar', inn: true, out: true, profit: true, proj: true }, v || {}); })();
+  const CH = (() => { let v = null; try { v = JSON.parse(localStorage.getItem('upx-chart')); } catch (_) {} return Object.assign({ show: innerWidth > 760, type: 'bar', inn: true, out: true, profit: true, proj: true }, v || {}); })();
   const saveCH = () => { try { localStorage.setItem('upx-chart', JSON.stringify(CH)); } catch (_) {} };
   const SER = [['inn', '#F5B50A'], ['out', '#9AA9BB'], ['profit', '#2E7D55'], ['proj', '#2F8FE0']];
   function chartData(n, list) {
@@ -236,7 +236,7 @@
     const svc = Object.keys(SVC).map(k => [k, B.filter(b => (b.project.service || 'other') === k).length]).filter(([, c]) => c);
     const smax = Math.max(1, ...svc.map(([, c]) => c));
     const pl = t('p' + n);
-    return `<div class="dhead"><h2>${t('dT')}</h2><span class="sub">${t('dShowing').replace('{n}', B.length).replace('{t}', all.length)}</span></div>${filterBar()}
+    return `<div class="dhead"><h2>${t('dT')} <button type="button" class="info" data-dhelp aria-label="${esc(t('dHelp'))}">?</button></h2><span class="sub">${t('dShowing').replace('{n}', B.length).replace('{t}', all.length)}</span></div>${filterBar()}
       <section class="dash" aria-label="${esc(t('dT'))}">
       <div class="dk hero"><span>${t('dInP')} · ${esc(pl.toLowerCase())}</span><b data-count="${Math.round(now)}">${m0(now)}</b>${chg != null ? `<em class="${chg < 0 ? 'neg' : 'pos'}">${chg >= 0 ? '▲' : '▼'} ${Math.abs(chg)}% <small>${t('dVsPrev')}</small></em>` : '<em class="mut">&nbsp;</em>'}${spark(sp)}</div>
       <div class="dk"><span>${t('dOpen')}</span><b data-count="${Math.round(open)}">${m0(open)}</b><em class="mut">${cs.filter(c => c.bal > 0).length} ${t('dJobs')}</em></div>
@@ -259,6 +259,9 @@
     counted = false; closeDD(); X().render();
   }
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-gok]')) { try { localStorage.setItem(gKey(), '1'); } catch (_) {} return X().render(); }
+    if (e.target.closest('[data-ghow]')) { try { localStorage.removeItem(gKey()); } catch (_) {} X().render(); return scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (e.target.closest('[data-dhelp]')) return sheet(`<h2>${t('dHelp')}</h2><ul class="hlp">${(S.T[S.L].dHelpT || S.T.en.dHelpT).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
     const ch = e.target.closest('[data-ch],[data-cht],[data-chshow]');
     if (ch) { if (ch.dataset.ch) { CH[ch.dataset.ch] = !CH[ch.dataset.ch]; if (!SER.some(([k]) => CH[k])) CH.inn = true; } else if (ch.dataset.cht) CH.type = ch.dataset.cht; else CH.show = !CH.show; saveCH(); counted = true; return X().render(); }
     const jb = e.target.closest('[data-jump]');
@@ -283,9 +286,17 @@
       const tick = now => { const p = Math.min(1, (now - t0) / 1100), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = plain ? Math.round(v) : m0(v); if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
   }).observe(document.getElementById('app') || document.body, { childList: true, subtree: false });
 
+  const role = () => { const m = X().me; return m ? m.role : 'admin'; };
+  const gKey = () => 'upx-guide-' + role();
+  const guideOff = () => { try { return !!localStorage.getItem(gKey()); } catch (_) { return false; } };
+  function guide() {
+    if (!X() || guideOff()) return '';
+    const L = S.T[S.L]['g_' + role()] || S.T.en['g_' + role()] || [];
+    return `<section class="guide" aria-label="${esc(t('gT'))}"><div><b>${t('gT')}</b><ol>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div><button type="button" class="primary" data-gok>${t('gOk')}</button></section>`;
+  }
   function quick() {
     if (!X()) return '';
-    return `<section class="qa" aria-label="${esc(t('qaT'))}"><div class="qa-head"><h2>${t('qaT')}</h2><button class="qa-mic" data-qmic>${svg(ICON.mic)}<span>${t('qaMic')}</span></button></div>
+    return guide() + `<section class="qa" aria-label="${esc(t('qaT'))}"><div class="qa-head"><h2>${t('qaT')}</h2><div class="qa-r">${guideOff() ? `<button type="button" class="qa-how" data-ghow>${t('gHow')}</button>` : ''}<button class="qa-mic" data-qmic>${svg(ICON.mic)}<span>${t('qaMic')}</span></button></div></div>
       <div class="qa-grid n${actions().length}">${actions().map((k, i) => `<button class="qa-btn" data-qa="${k}" style="--i:${i}">${svg(ICON[k])}<span>${t('qa_' + k)}</span></button>`).join('')}</div></section>`;
   }
   window.UPX = { quick, dash, go, okSvc };

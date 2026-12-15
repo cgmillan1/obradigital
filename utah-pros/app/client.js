@@ -114,24 +114,46 @@ function openGoogle(note) {
 function shell(inner) { return S.header() + inner; }
 function message(txt, retry) { return shell(`<div class="center"><div class="box">${S.MARK('l')}<p class="sub" style="font-size:18px;margin-top:16px">${esc(txt)}</p>${retry ? `<button class="primary" data-reload>${t('retry')}</button>` : ''}</div></div>`); }
 
+const GR = [['g_sum', ['overview']], ['g_money', ['pays', 'estimate', 'changes']], ['g_work', ['steps', 'updates', 'materials']], ['docs', ['docs']], ['messages', ['messages']]];
 function page() {
   const p = b.project, c = S.calc(b), C = 2 * Math.PI * 80, pend = b.change_orders.filter(x => x.status === 'pending').length;
   const secs = { overview, estimate, pays, changes, materials, steps, updates, messages, ...(b.documents && b.documents.length ? { docs } : {}) };
   return shell(`<section class="hero"><div class="wrap"><div><div class="who">${esc(p.client_name)}</div><h1>${esc(p.title)}</h1>
   <div class="meta"><span>${esc(p.address)}</span>${p.start_date ? `<span>${t('start')}: ${fdate(p.start_date)}</span>` : ''}${p.end_date ? `<span>${t('end')}: ${fdate(p.end_date)}</span>` : ''}</div><span class="chip">${t('st_' + p.status)}</span></div>
   <div class="ring" role="img" aria-label="${c.pct}% ${t('done')}"><svg viewBox="0 0 190 190"><defs><linearGradient id="rg"><stop offset="0" stop-color="${BRAND.colors.accent}"/><stop offset="1" stop-color="${BRAND.colors.accent2}"/></linearGradient></defs><circle cx="95" cy="95" r="80" fill="none" stroke="#2a2a2e" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - c.pct / 100)}"/></svg><div><b>${c.pct}%</b><small>${t('done')}</small></div></div></div></section>
-  <nav class="tabs"><div class="wrap">${Object.keys(secs).map(k => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t(k)}${k === 'changes' && pend ? `<span class="badge">${pend}</span>` : ''}</button>`).join('')}</div></nav>
+  <nav class="tabs"><div class="wrap">${GR.filter(([, ks]) => ks.some(k => secs[k])).map(([g, ks]) => { const on = ks.includes(tab), first = ks.find(k => secs[k]); const n = g === 'g_money' && pend ? pend : 0; return `<button data-tab="${on ? tab : first}" class="${on ? 'on' : ''}">${t(g)}${n ? `<span class="badge">${n}</span>` : ''}</button>`; }).join('')}</div></nav>
+  ${(() => { const g = GR.find(([, ks]) => ks.includes(tab)), ks = g ? g[1].filter(k => secs[k]) : []; return ks.length > 1 ? `<nav class="subtabs" aria-label="${t(g[0])}"><div class="wrap">${ks.map(k => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t(k)}${k === 'changes' && pend ? `<span class="badge">${pend}</span>` : ''}</button>`).join('')}</div></nav>` : ''; })()}
   <main tabindex="-1"><div class="wrap">${secs[tab](c)}</div></main><footer><div>© ${esc(contact.company || BRAND.name)}</div><button data-reload>${t('refresh')}</button></footer>`);
+}
+/* homeowner first visit: what this page is, in three lines */
+const HKEY = () => 'up-how-' + (b && b.project.id);
+const howOff = () => { try { return !!localStorage.getItem(HKEY()); } catch (_) { return false; } };
+function howCard() {
+  if (howOff()) return '';
+  return `<div class="card how"><h2>${t('howT')}</h2><ol><li>${t('how1')}</li><li>${t('how2')}</li><li>${t('how3')}</li></ol><button class="primary" data-howok>${t('howOk')}</button></div>`;
+}
+/* insurance jobs: payments named "Insurance..." or "Seguro..." are billed to the carrier, the rest is the homeowner's part */
+function whoPays(c) {
+  const ms = b.milestones || [], ins = m => /insur|seguro|carrier|aseguradora/i.test(m.label || '');
+  if (!ms.some(ins)) return '';
+  const youT = ms.filter(m => !ins(m)).reduce((a, m) => a + (+m.amount || 0), 0), insT = ms.filter(ins).reduce((a, m) => a + (+m.amount || 0), 0);
+  const paidBy = re => b.payments.filter(p => re.test(p.note || '')).reduce((a, p) => a + (+p.amount || 0), 0);
+  const insPaid = paidBy(/insur|seguro|carrier|aseguradora/i), youPaid = Math.max(0, c.paid - insPaid);
+  const row = (lbl, sub, tot, paid) => `<div class="wp"><div><b>${lbl}</b><small>${sub}</small></div><div class="wpn"><b>${money(tot)}</b><small>${paid >= tot - 0.5 ? `<span class="okp">✓ ${t('wpPaid')}</span>` : `${money(tot - paid)} ${t('wpLeft')}`}</small></div></div>`;
+  return `<div class="card wpc"><h2>${t('wpT')}</h2>${row(t('wpYou'), t('wpYouS'), youT, youPaid)}${row(t('wpIns'), t('wpInsS'), insT, insPaid)}<p class="sub" style="margin:10px 0 0">${t('wpNote')}</p></div>`;
 }
 function overview(c) {
   const nx = b.steps.find(s => !s.done), u = b.updates[0], pend = b.change_orders.filter(x => x.status === 'pending');
-  return `${isDone() ? closeout(c) : ''}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
-  ${b.project.details ? `<div class="card"><h2>${t('aboutProject')}</h2><p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p></div>` : ''}
-  <div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('materials')}</small><b>${c.mb} / ${b.materials.length}</b></div></div>
+  const wp = whoPays(c);
+  return `${howCard()}${isDone() ? closeout(c) : ''}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('coReview')}</button></div>` : ''}
+  ${wp}
   <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
-  <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>${S.photos((u.photos || []).slice(0, 4))}` : `<p class="sub">${t('none')}</p>`}</div></div>${contactCard()}`;
+  <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>${S.photos((u.photos || []).slice(0, 4))}<button class="btn2" data-tab="updates" style="margin-top:8px">${t('seeAllUpd')}</button>` : `<p class="sub">${t('none')}</p>`}</div></div>
+  ${wp ? '' : `<div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div></div>`}
+  ${b.project.details ? `<details class="card about"><summary><h2>${t('aboutProject')}</h2><span class="clamp">${esc(b.project.details)}</span><span class="more">${t('seeMore')}</span></summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p></details>` : ''}
+  ${contactCard()}`;
 }
-function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}<button class="btn2" data-tab="messages">${t('messages')}</button></div></div>`; }
+function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><p class="sub" style="margin:0 0 10px">${k.name ? esc(k.name) + ' · ' : ''}${t('contactS')}</p><div class="cbtns">${k.phone ? `<a class="primary" href="tel:${esc(k.phone)}">${t('callUs')}</a><a class="btn2" href="sms:${esc(k.phone)}">${t('textUs')}</a>` : ''}<button class="btn2" data-tab="messages">${t('msgApp')}</button></div></div>`; }
 function estimate(c) {
   const grp = (k, lab, st) => { const rows = b.items.filter(i => (i.kind === 'lab') === (k === 'lab'));
     return `<h3 style="font-size:20px;margin:18px 0 6px">${lab}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t('desc')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('amount')}</th></tr></thead><tbody>${rows.map(i => `<tr><td>${esc(i.description)}</td><td class="n">${esc(i.qty)}</td><td class="n">${money(i.price)}</td><td class="n">${money(c.lt(i))}</td></tr>`).join('') || `<tr><td>${t('none')}</td></tr>`}</tbody></table></div>`; };
@@ -142,9 +164,10 @@ function estimate(c) {
 }
 function pays(c) {
   const pc = c.tot ? Math.min(100, c.paid / c.tot * 100) : 0;
-  return `<div class="card"><h2>${t('pays')}</h2><p class="sub">${t('paySub')}</p>
+  const wp = whoPays(c);
+  return wp + (wp ? '' : `<div class="card"><h2>${t('pays')}</h2><p class="sub">${t('paySub')}</p>
   <div class="kpis" style="margin:0"><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div></div>
-  <div class="bar" style="height:16px;margin-top:16px"><i style="width:${pc}%;background:var(--ok)"></i></div><p class="sub">${Math.round(pc)}% ${t('paidPct')}</p></div>
+  <div class="bar" style="height:16px;margin-top:16px"><i style="width:${pc}%;background:var(--ok)"></i></div><p class="sub">${Math.round(pc)}% ${t('paidPct')}</p></div>`) + `
   ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${c.ms.map(m => `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'next' && m.covered ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${m.st}" style="margin-top:4px">${t('ms_' + m.st)}</span></div><span class="n">${money(m.amount)}</span></div>`).join('')}</div>` : ''}
   <div class="card"><h2>${t('history')}</h2>${b.payments.length ? `<table><thead><tr><th>${t('date')}</th><th>${t('note')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>${b.payments.map(x => `<tr><td style="white-space:nowrap">${fdate(x.paid_on)}</td><td>${esc(x.note)}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td colspan="2">${t('paidSoFar')}</td><td class="n">${money(c.paid)}</td></tr><tr><td colspan="2"><b>${t('remaining')}</b></td><td class="n"><b>${money(c.bal)}</b></td></tr></tfoot></table>` : `<p class="sub">${t('none')}</p>`}</div>`;
 }
@@ -195,6 +218,7 @@ async function load() {
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
+  else if (d.howok !== undefined) { try { localStorage.setItem(HKEY(), '1'); } catch (_) {} render(); }
   else if (d.tab) { S.vt(() => { tab = d.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.mf) { mf = d.mf; render(); }
   else if ('reload' in d) { state = b ? 'ok' : 'loading'; render(); load(); }

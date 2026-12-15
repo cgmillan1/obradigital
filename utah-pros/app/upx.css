@@ -144,3 +144,30 @@
 .chshow{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;font:700 15px inherit;font-family:inherit;color:inherit;cursor:pointer;border-style:dashed}
 .chshow svg{width:22px;height:22px;fill:none;stroke:#F5B50A;stroke-width:2.2;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){.chart .chb,.chart .ln{animation:none;stroke-dashoffset:0}}
+/* simple first: guide, help, More tab, one-line job cards */
+.guide{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;background:#0A1626;color:#fff;border-radius:18px;padding:16px 18px;margin:4px 0 16px;animation:qaIn .5s cubic-bezier(.22,1,.36,1) both}
+.guide b{font:800 16px "Archivo",system-ui,sans-serif;color:#F5B50A}
+.guide ol{margin:8px 0 0 18px;padding:0;display:grid;gap:6px;font-size:14.5px;line-height:1.4;color:#DCE6F2;max-width:620px}
+.guide .primary{min-height:44px;flex:none}
+.qa-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qa-how{min-height:44px;border:0;background:none;color:light-dark(#8A6400,#F5B50A);font:700 14px inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.info{width:24px;height:24px;border-radius:50%;border:1px solid light-dark(#cfd6df,#3B4D64);background:none;color:inherit;font:800 13px/1 system-ui;cursor:pointer;vertical-align:2px;margin-left:4px;position:relative}
+.info::after{content:"";position:absolute;inset:-10px}
+.hlp{margin:0 0 0 18px;display:grid;gap:8px;font-size:15px}
+.hnav2{display:flex!important;flex-wrap:nowrap;gap:6px;align-items:stretch;overflow:visible}
+.hnav2>button,.hnav2>.hmore{flex:1 1 0;min-width:0}
+.hmore{position:relative}
+.hmore summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;height:100%;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;font-weight:600;white-space:nowrap}
+.hmore summary::-webkit-details-marker{display:none}
+.hmore.on summary{background:#0A1626;color:#fff}
+.hmore .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;display:grid;gap:2px;padding:6px;border-radius:14px;background:light-dark(#fff,#0f1d30);border:1px solid light-dark(#e4e1da,#2a3a50);box-shadow:0 18px 40px -16px rgba(10,22,38,.45)}
+.hmore .pop button{justify-content:flex-start;text-align:left;width:100%}
+.pcard .pline{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:14px;color:light-dark(#5B6B7F,#AFC0D4)}
+.pcard .pline b{color:light-dark(#0A1626,#fff)}
+.pcard .okpaid{color:#2E7D55;font-weight:700}
+.hnav2 .hmore{display:flex}.hnav2 .hmore summary{width:100%;align-self:stretch}
+.hnav2{align-items:center}
+.hnav2 .hmore summary{min-height:44px;padding:9px 10px;font-weight:700;color:var(--mute);border-radius:10px;font-size:15px}
+.hnav2 .hmore.on summary{color:#fff}
+.hnav2 .hmore{margin:0;padding:0;border:0;background:none}
+.hnav2 .hmore summary{margin-top:0}.guide,.qa,.dash,.dhead{scroll-margin-top:80px}

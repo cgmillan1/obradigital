@@ -12,3 +12,26 @@ h1,h2,h3,.kpi b{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.01em
 .primary:hover:not(:disabled){background:#FFD24A}
 .npf legend b{background:#0A1626;color:#F5B50A}
 img.mk{width:44px;height:44px;object-fit:contain;flex:none}
+/* homeowner page, simple first */
+.hero .ring{width:104px;height:104px}.hero .ring b{font-size:24px}.hero .ring small{font-size:11px}
+.hero .wrap{grid-template-columns:minmax(0,1fr) auto!important}
+@media(max-width:700px){.hero .ring{width:88px;height:88px;margin:0}.hero .ring b{font-size:20px}}
+.subtabs{background:var(--card);border-bottom:1px solid var(--line)}
+.subtabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.subtabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.subtabs button.on{background:#0A1626;color:#fff;border-color:#0A1626}
+.how{background:#0A1626;color:#fff;border-color:#0A1626}.how h2{color:#F5B50A}
+.how ol{margin:8px 0 12px 18px;padding:0;display:grid;gap:6px;color:#DCE6F2;font-size:15px;line-height:1.45}
+.wpc .wp{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.wpc .wp:last-of-type{border-bottom:0}
+.wpc .wp b{display:block;font-size:16px}.wpc .wp small{color:var(--mut,#5B6B7F);font-size:13px}
+.wpc .wpn{text-align:right}.wpc .wpn b{font-size:20px}
+.wpc .okp{color:#2E7D55;font-weight:700}
+.about summary{list-style:none;cursor:pointer}.about summary::-webkit-details-marker{display:none}
+.about .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:inherit;margin-top:6px}
+.about[open] .clamp,.about[open] .more{display:none}
+.about .more{display:inline-block;margin-top:6px;font-weight:700;color:#8A6400;text-decoration:underline;text-underline-offset:3px}
+.cbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cbtns>*{min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+@media(max-width:420px){.cbtns{grid-template-columns:1fr 1fr}.cbtns>.primary{grid-column:span 2}}
+.about summary{margin-top:0}
