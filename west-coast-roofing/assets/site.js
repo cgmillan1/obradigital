@@ -65,20 +65,20 @@
   $$('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
   $$('[data-href-es]').forEach(a => a.dataset.hrefEn = a.getAttribute('href'));
   let lang = 'en';
-  try { lang = localStorage.getItem('wcr_lang') || (navigator.language || '').startsWith('es') && 'es' || 'en'; } catch (_) {}
+  try { lang = localStorage.getItem('wcr_lang') || 'en'; } catch (_) {}   // English first, Spanish only when picked
   function applyLang(l) {
     lang = l; document.documentElement.lang = l;
     const d = l === 'es' ? ES : EN;
     $$('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$('[data-href-es]').forEach(a => a.setAttribute('href', l === 'es' ? a.dataset.hrefEs : a.dataset.hrefEn));
-    $('#lang').innerHTML = GLOBE + '<span>' + (l === 'es' ? 'English' : 'Español') + '</span>'; $('#lang').setAttribute('aria-label', l === 'es' ? 'Switch to English' : 'Cambiar a español');
+    $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
     renderTri(curTri);
     try { localStorage.setItem('wcr_lang', l); } catch (_) {}
   }
-  $('#lang').addEventListener('click', () => {
-    const next = lang === 'es' ? 'en' : 'es';
+  $$('#lang button').forEach(btn => btn.addEventListener('click', () => {
+    const next = btn.dataset.l; if (next === lang) return;
     if (document.startViewTransition && !reduce) document.startViewTransition(() => applyLang(next)); else applyLang(next);
-  });
+  }));
 
   /* ---------- triage ---------- */
   let curTri = 'leak';

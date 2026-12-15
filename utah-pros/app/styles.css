@@ -470,7 +470,7 @@ label.drop{display:inline-flex!important;align-items:center;gap:8px;cursor:point
  .qacts>*{flex:1 1 auto}
  .qacts .cam{flex-basis:100%}
 }
-@media(max-width:600px){header.nolang-m .seg{display:none}}
+@media(max-width:600px){header.nolang-m .langsw .gl{display:none}header.nolang-m .langsw button{min-width:36px;padding:0 8px}}
 .trow{grid-template-columns:minmax(0,1fr) 170px auto auto;align-items:center;gap:8px}
 @media(max-width:600px){.trow{grid-template-columns:1fr 1fr}.trow>div:first-child,.trow>select,.trow>.pill{grid-column:1/-1}.trow>.pill{justify-self:start}.trow .btn2{white-space:normal}.trow>span:empty{display:none}}
 .okline{color:var(--ok);font-weight:700;margin:8px 0 4px}
