@@ -5,7 +5,7 @@
   /* ---------- Spanish text (English lives in the HTML) ---------- */
   const ES = {
     skip:'Ir al contenido', n_services:'Servicios', n_process:'Cómo trabajamos', n_work:'Trabajos', n_faq:'Preguntas', call:'Llámanos',
-    h_eyebrow:'West Jordan · Valle de Salt Lake', h1a:'Techos planos y de metal,', h1b:'hechos para', h1d:'el clima de Utah.',
+    h_eyebrow:'West Jordan · Valle de Salt Lake', h1a:'Techos planos y de metal.', h1b:'Hechos para', h1d:'el clima de Utah.',
     h_lead:'Techos comerciales TPO y de metal, aislamiento y reparaciones, desde la primera placa sobre la cubierta hasta la última costura. Un solo equipo local de principio a fin.',
     h_call:'Llama al (801) 554-2048', h_free:'Estimado gratis', t_1:'Comercial y residencial', t_2:'TPO, metal y reparaciones', t_3:'Fotos de cada trabajo, enviadas a ti',
     tri_h:'¿Qué necesita tu techo?', tri_p:'Elige una opción. Esto nos ayuda a darte un número rápido y honesto.',
