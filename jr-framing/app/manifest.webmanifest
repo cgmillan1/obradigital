@@ -1,0 +1,19 @@
+{
+  "name": "J&R Framing Crew",
+  "short_name": "J&R Framing",
+  "description": "Framing projects, crews and client updates",
+  "start_url": "admin.html",
+  "scope": "./",
+  "id": "admin.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "background_color": "#1B1916",
+  "theme_color": "#1B1916",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

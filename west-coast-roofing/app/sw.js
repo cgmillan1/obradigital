@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = 'dc3fed14a4';
+const VERSION = '618fa96a28';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 /* Engine note: static files match their exact ?v= URL so a deploy is picked up at once. Keep when rerunning pwa_kit.py. */

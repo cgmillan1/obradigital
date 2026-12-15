@@ -1,0 +1,59 @@
+{
+  "name": "J&R Framing",
+  "short": "J&R Framing",
+  "key": "jrframing",
+  "initials": "JR",
+  "tagline": {
+    "es": "Framing y construcción de casas",
+    "en": "Custom framing and home building"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#C8A06E",
+    "header": "#1B1916"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "home",
+      "es": "Casa a medida",
+      "en": "Custom home"
+    },
+    {
+      "id": "multiplex",
+      "es": "Multiplex",
+      "en": "Multiplex"
+    },
+    {
+      "id": "garden",
+      "es": "Garden suite",
+      "en": "Garden suite"
+    },
+    {
+      "id": "addition",
+      "es": "Ampliación",
+      "en": "Addition"
+    },
+    {
+      "id": "interior",
+      "es": "Pisos, paredes y escaleras",
+      "en": "Floors, walls and stairs"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de trabajos",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Framing projects, crews and client updates",
+  "phone": "(416) 555-0100",
+  "email": "office@example.com",
+  "city": "Toronto, ON",
+  "session_recording": false,
+  "sms_updates": true
+}
