@@ -174,17 +174,17 @@
 
   /* ---------- hero film: real job photos, flood to finished ---------- */
   const vid = $('#heroVid'), himg = $('#heroImg'), stages = $$('#stages li');
-  const SEG = 3.0; // seconds per shot in hero-restore.mp4 (6 shots: flood, drying, containment, tear out, kitchen done, basement done)
+  const SEG = 3.0; // seconds per shot in hero-restore.mp4 (7 shots: flood, drying, containment, tear out, kitchen done, basement done, the crew)
   const setStage = i => stages.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); });
   const save = navigator.connection && navigator.connection.saveData;
-  if (reduce || save) { himg.src = 'assets/photos/basement-finished.webp'; vid.remove(); setStage(4); }
+  if (reduce || save) { himg.src = 'assets/photos/hero-team.webp'; vid.remove(); setStage(5); }
   else {
     vid.src = vid.dataset.src;
     vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
-    vid.addEventListener('timeupdate', () => setStage(Math.min(4, Math.floor((vid.currentTime + .45) / SEG))));
-    vid.addEventListener('ended', () => setStage(4));
+    vid.addEventListener('timeupdate', () => { const i = Math.floor((vid.currentTime + .45) / SEG); setStage(i >= 6 ? 5 : Math.min(4, i)); });
+    vid.addEventListener('ended', () => setStage(5));
     vid.addEventListener('error', () => vid.remove(), { once: true });
-    const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); setStage(4); });
+    const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); himg.src = 'assets/photos/hero-team.webp'; setStage(5); });
     setStage(0);
   }
 
