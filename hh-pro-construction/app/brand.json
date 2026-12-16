@@ -1,0 +1,59 @@
+{
+  "name": "H&H Pro Construction LLC",
+  "short": "H&H Pro Construction",
+  "key": "hhproconstruction",
+  "initials": "HH",
+  "tagline": {
+    "es": "Siding y exteriores para casas a la medida",
+    "en": "Siding and exteriors for custom homes"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#D7192A",
+    "header": "#0E0E10"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "shake",
+      "es": "Cedar shake",
+      "en": "Cedar shake"
+    },
+    {
+      "id": "vertical",
+      "es": "Cedro vertical",
+      "en": "Vertical cedar"
+    },
+    {
+      "id": "lap",
+      "es": "Lap siding y molduras",
+      "en": "Lap siding and trim"
+    },
+    {
+      "id": "eaves",
+      "es": "Aleros y sofitos",
+      "en": "Eaves and soffits"
+    },
+    {
+      "id": "repair",
+      "es": "Reparación",
+      "en": "Repair"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de trabajos",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Siding jobs, crews and builder updates",
+  "phone": "(801) 555-0100",
+  "email": "office@example.com",
+  "city": "Utah",
+  "session_recording": false,
+  "sms_updates": true
+}
