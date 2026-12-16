@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = 'vzl-2';
+const VERSION = 'vzl-3';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 /* Engine note: static files match their exact ?v= URL so a deploy is picked up at once. Keep when rerunning pwa_kit.py. */
@@ -11,6 +11,7 @@ const PRECACHE = [
   "boot.js",
   "brand.css",
   "brand.js",
+  "client-news.js",
   "client.js",
   "config.js",
   "demo-photos/before-day.webp",

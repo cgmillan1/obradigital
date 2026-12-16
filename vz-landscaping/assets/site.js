@@ -25,7 +25,7 @@
     ph_t:'Instalación de luces permanentes', ph_1:'Cotización aprobada', ph_2:'Techo del frente listo', ph_3:'Techo del garaje: 70% listo', ph_4:'App y colores', ph_m:'El frente ya está iluminado. Las fotos están en tu página.',
     po_k:'Tu proyecto, en vivo', po_h:'Sabe exactamente cómo va tu instalación.',
     po_p:'Cada cliente recibe un enlace privado. Ve la cotización, el día de instalación, fotos, pagos y lo que sigue. Escríbele al equipo con un toque. Sin descargar apps, sin contraseña.',
-    po_1:'Fotos del día de instalación', po_2:'Depósito y saldo en números claros', po_3:'Aprueba techos extra desde tu teléfono', po_4:'La fecha de retiro en un solo lugar', po_b:'Ver un proyecto de ejemplo',
+    po_0:'Cada visita abre con lo nuevo desde la última vez', po_1:'Fotos del día de instalación', po_2:'Depósito y saldo en números claros', po_3:'Aprueba techos extra desde tu teléfono', po_4:'La fecha de retiro en un solo lugar', po_b:'Ver un proyecto de ejemplo',
     f_k:'Cotización gratis', f_h:'Cuéntanos de tu casa. Te mandamos una cotización clara.', f_1:'Cotizaciones gratis, sin presión', f_2:'Agrega una foto del frente de tu casa', f_3:'Una cotización por escrito que apruebas desde tu teléfono',
     f_urgent:'¿Prefieres hablar? Llámanos o escríbenos.', q_name:'Nombre completo', q_phone:'Teléfono', q_city:'Ciudad', q_what:'¿Qué necesitas?', q_msg:'Colores, techos, fechas, lo que debamos saber (opcional)', q_photos:'Agregar una foto de tu casa (opcional)',
     q_sms:'Acepto recibir mensajes de texto sobre mi solicitud. Pueden aplicar cargos. Responde STOP para cancelar.', q_send:'Pedir mi cotización gratis', q_fine:'Al enviar aceptas nuestra', privacy:'política de privacidad',
