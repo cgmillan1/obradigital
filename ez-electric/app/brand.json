@@ -1,0 +1,59 @@
+{
+  "name": "EZ Electric",
+  "short": "EZ Electric",
+  "key": "ezelectric",
+  "initials": "EZ",
+  "tagline": {
+    "es": "Electricistas con licencia en Salt Lake y Utah County",
+    "en": "Licensed electricians in Salt Lake & Utah County"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#E3231B",
+    "header": "#08172B"
+  },
+  "logo": "icons/logo.png",
+  "services": [
+    {
+      "id": "panel",
+      "es": "Paneles y breakers",
+      "en": "Panels & breakers"
+    },
+    {
+      "id": "ev",
+      "es": "Cargadores EV",
+      "en": "EV chargers"
+    },
+    {
+      "id": "repair",
+      "es": "Reparaciones",
+      "en": "Repairs & upgrades"
+    },
+    {
+      "id": "outdoor",
+      "es": "Exteriores y jacuzzis",
+      "en": "Outdoor, lighting & spas"
+    },
+    {
+      "id": "commercial",
+      "es": "Comercial",
+      "en": "Commercial"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Oficina",
+    "en": "Office"
+  },
+  "app_label": "Crew",
+  "description": "Jobs, crews, permits and customer updates",
+  "phone": "(385) 284-0394",
+  "email": "info@ezelectric.com",
+  "city": "American Fork, Utah",
+  "session_recording": false,
+  "sms_updates": true
+}
