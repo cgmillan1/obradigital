@@ -1,0 +1,59 @@
+{
+  "name": "VZ Landscaping",
+  "short": "VZ Landscaping",
+  "key": "vzlandscaping",
+  "initials": "VZ",
+  "tagline": {
+    "es": "Luces permanentes y de Navidad, jardinería y más",
+    "en": "Permanent and Christmas lighting, landscaping and more"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#F9BF2C",
+    "header": "#121214"
+  },
+  "logo": "icons/logo.png",
+  "services": [
+    {
+      "id": "permanent",
+      "es": "Luces permanentes",
+      "en": "Permanent lighting"
+    },
+    {
+      "id": "christmas",
+      "es": "Luces de Navidad",
+      "en": "Christmas lights"
+    },
+    {
+      "id": "landscaping",
+      "es": "Jardinería",
+      "en": "Landscaping"
+    },
+    {
+      "id": "junk",
+      "es": "Retiro de basura",
+      "en": "Junk removal"
+    },
+    {
+      "id": "contracting",
+      "es": "Contratista general",
+      "en": "General contracting"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de trabajos",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Lighting installs, crews and client updates",
+  "phone": "(647) 554-9553",
+  "email": "office@example.com",
+  "city": "Newmarket, ON",
+  "session_recording": false,
+  "sms_updates": true
+}
