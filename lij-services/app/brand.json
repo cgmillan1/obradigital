@@ -1,0 +1,59 @@
+{
+  "name": "LIJ Services",
+  "short": "LIJ Services",
+  "key": "lijservices",
+  "initials": "LIJ",
+  "tagline": {
+    "es": "Contratista general en el sur de Utah",
+    "en": "General contractor serving Southern Utah"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#C98A1E",
+    "header": "#0E0E10"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "custom",
+      "es": "Casas a la medida",
+      "en": "Custom homes"
+    },
+    {
+      "id": "adu",
+      "es": "ADU",
+      "en": "ADUs"
+    },
+    {
+      "id": "remodel",
+      "es": "Remodelación",
+      "en": "Residential remodels"
+    },
+    {
+      "id": "design",
+      "es": "Coordinación de diseño",
+      "en": "Pre-construction design coordination"
+    },
+    {
+      "id": "masonry",
+      "es": "Mampostería",
+      "en": "Masonry"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Panel de obras",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Custom homes, ADUs and remodels, client updates",
+  "phone": "(435) 632-4184",
+  "email": "office@example.com",
+  "city": "Southern Utah",
+  "session_recording": false,
+  "sms_updates": true
+}
