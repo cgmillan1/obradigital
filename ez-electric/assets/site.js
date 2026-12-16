@@ -32,7 +32,7 @@
     ph_t:'Cambio de panel', ph_1:'Permiso aprobado', ph_2:'Compañía de luz agendada', ph_3:'Día del panel: jueves', ph_4:'Inspección de la ciudad', ph_m:'La luz estará apagada unas 6 horas. Te avisamos cuando regrese.',
     po_k:'Nuevo: tu trabajo en vivo', po_h:'Sabe exactamente cómo va tu proyecto.',
     po_p:'Cada cliente de EZ Electric recibe un enlace privado. Ve las fechas, fotos, lo pagado y lo que sigue. Escríbele a tu electricista con un toque. Sin descargar apps, sin contraseña.',
-    po_1:'Actualizaciones y fotos del equipo', po_2:'Precio, pagos y saldo en números claros', po_3:'Aprueba cambios desde tu celular', po_4:'English y español', po_b:'Ver una página de ejemplo',
+    po_0:'Cada visita abre con lo nuevo desde la última vez', po_1:'Actualizaciones y fotos del equipo', po_2:'Precio, pagos y saldo en números claros', po_3:'Aprueba cambios desde tu celular', po_4:'English y español', po_b:'Ver una página de ejemplo',
     wy_k:'Por qué EZ', wy_h:'Contratar a un electricista debería ser fácil.',
     wy1_h:'Precio claro desde el inicio', wy1_p:'Sabes el precio antes de que empecemos.', wy2_h:'Con licencia y según el código', wy2_p:'Bien hecho, para que pase la inspección a la primera.',
     wy3_h:'Respuesta rápida', wy3_p:'Te contestamos pronto y llegamos a tiempo.', wy4_h:'Casas y negocios', wy4_p:'Trabajo residencial, comercial, de exteriores y especial.',

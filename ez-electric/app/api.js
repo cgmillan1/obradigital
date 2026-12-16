@@ -153,6 +153,9 @@
     async leadPhotoUrls(paths) { if (!paths.length) return {}; const r = ok(await sb.storage.from('lead_photos').createSignedUrls(paths, 3600)); return Object.fromEntries(r.filter(x => x.signedUrl).map(x => [x.path, x.signedUrl])); },
     /* client side: no login, only the private token */
     async clientProject(tok) { clientTok = tok; const r = ok(await sb.rpc('client_project', { tok })); if (r) { lastClientSign = Date.now(); await clientFiles(); } return r; },
+    async clientPushKey(tok) { return ok(await sb.rpc('client_push_key', { tok })); },
+    async clientPushSave(tok, ep, k, a, lg) { return ok(await sb.rpc('client_push_save', { tok, ep, k, a, lg })); },
+    async clientPushOff(tok, ep) { return ok(await sb.rpc('client_push_off', { tok, ep })); },
     async clientComment(tok, who, msg) { ok(await sb.rpc('client_comment', { tok, who, msg })); },
     async clientDecide(tok, co, approve, who) { ok(await sb.rpc('client_decide', { tok, co, approve, who })); },
     async clientSignoff(tok, who) { ok(await sb.rpc('client_signoff', { tok, who })); },

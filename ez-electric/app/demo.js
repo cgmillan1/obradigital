@@ -7,7 +7,7 @@
   if (!q.has('demo')) return;
   if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'app-demo-db-ez2', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'app-demo-db-ez4', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -25,7 +25,7 @@
         { user_id: U.manager, name: 'Jake Lead (example)', email: 'lead@example.com', role: 'manager', active: true, created_at: now() },
         { user_id: U.contractor, name: 'Tyler Tech (example)', email: 'tech@example.com', role: 'contractor', active: true, created_at: now() }],
       projects: [
-        { id: p1, owner: U.admin, assigned_to: U.contractor, crew: [U.manager], client_token: 'demo-token-1', client_name: 'Miller Family (example)', client_phone: '8015550199', client_email: 'miller@example.com', title: '200A panel upgrade', service: 'panel', details: 'Old Federal Pacific panel, breakers not tripping reliably. Replace with 200A panel, AFCI/GFCI where code needs it, whole-home surge protector. City permit and inspection. Power company disconnect booked for panel day.', address: '480 N 100 E, American Fork, UT', start_date: day(-5), end_date: day(9), status: 'progress', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
+        { id: p1, owner: U.admin, assigned_to: U.contractor, crew: [U.manager], client_token: 'demo-token-1', client_name: 'Miller Family (example)', client_phone: '8015550199', client_email: 'miller@example.com', title: '200A panel upgrade', service: 'panel', details: 'Old Federal Pacific panel, breakers not tripping reliably. Replace with 200A panel, AFCI/GFCI where code needs it, whole-home surge protector. City permit and inspection. Power company disconnect booked for panel day.', address: '480 N 100 E, American Fork, UT', start_date: day(-16), end_date: day(6), status: 'progress', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
         { id: p2, owner: U.admin, assigned_to: null, crew: [U.manager], client_token: 'demo-token-2', client_name: 'John Smith (example)', client_phone: '8015550142', client_email: '', title: 'Level 2 EV charger in the garage', service: 'ev', details: '50A circuit, about 35 ft run from the panel to the garage wall. Customer supplies the charger.', address: 'Lehi, UT', start_date: day(3), end_date: day(4), status: 'estimate_sent', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
         { id: p3, owner: U.admin, assigned_to: U.contractor, crew: [], client_token: 'demo-token-3', client_name: 'Gomez Family (example)', client_phone: '', client_email: '', title: 'Landscape lighting on the rock terraces', service: 'outdoor', details: 'Low-voltage uplights on three terraces, transformer with timer, new GFCI outdoor outlet.', address: 'Alpine, UT', start_date: day(-40), end_date: day(-33), status: 'done', completed_at: new Date(Date.now() - 33 * 864e5).toISOString(), tax_rate: 0, review_status: 'approved', contract_amount: 0, created_at: now() }],
       leads: [
@@ -40,22 +40,26 @@
     const add = (t, r) => db[t].push({ id: uid(), created_at: now(), ...r });
     [['lab', '200A panel replacement, labor', 1, 1850], ['mat', '200A panel, breakers and AFCI/GFCI', 1, 1240], ['mat', 'Whole-home surge protector', 1, 385], ['lab', 'City permit and inspection', 1, 225]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p1, kind, description, qty, price, sort: i }));
     [['lab', '50A EV circuit, 35 ft run', 1, 780], ['mat', 'Wire, breaker and NEMA 14-50 outlet', 1, 210]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p2, kind, description, qty, price, sort: i }));
-    [['Site visit and quote', true, day(-5)], ['City permit pulled', true, day(-3)], ['Power company disconnect booked', true, day(-1)], ['Panel day: swap and label every circuit', false, day(2)], ['City inspection', false, day(5)], ['Reconnect and walkthrough with you', false, day(9)]].forEach(([title, done, due_date], i) => add('steps', { project_id: p1, title, done, due_date, sort: i }));
-    [['200A main breaker panel', 1, 'unit', true], ['AFCI/GFCI breakers', 8, 'units', true], ['Surge protector', 1, 'unit', false]].forEach(([name, qty, unit, purchased], i) => add('materials', { project_id: p1, name, qty, unit, purchased, purchased_on: purchased ? day(-2) : null, sort: i }));
-    add('payments', { project_id: p1, paid_on: day(-3), note: 'Deposit', amount: 1200 });
+    const ago = (d, h = 0) => new Date(Date.now() - d * 864e5 - h * 36e5).toISOString();
+    [['Site visit and quote', true, day(-16), ago(16)], ['City permit pulled', true, day(-9), ago(9)], ['Power company disconnect booked', true, day(-5), ago(5)], ['Panel day: new panel in, every circuit labeled, power back on', true, day(-1), ago(1, 4)], ['City inspection', false, day(3)], ['Final walkthrough with you', false, day(6)]].forEach(([title, done, due_date, done_at], i) => add('steps', { project_id: p1, title, done, due_date, sort: i, ...(done_at ? { done_at } : {}) }));
+    [['200A main breaker panel', 1, 'unit', true], ['AFCI/GFCI breakers', 8, 'units', true], ['Surge protector', 1, 'unit', true]].forEach(([name, qty, unit, purchased], i) => add('materials', { project_id: p1, name, qty, unit, purchased, purchased_on: purchased ? day(-2) : null, sort: i }));
+    add('payments', { project_id: p1, paid_on: day(-15), note: 'Deposit', amount: 1200 });
+    add('payments', { project_id: p1, paid_on: day(-1), note: 'Panel day', amount: 1800 });
     add('payments', { project_id: p3, paid_on: day(-40), note: 'Deposit', amount: 900 });
     add('payments', { project_id: p3, paid_on: day(-33), note: 'Final payment', amount: 2300 });
     [['lab', 'Landscape lighting install, 14 fixtures', 1, 1900], ['mat', 'Fixtures, transformer and timer', 1, 1300]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p3, kind, description, qty, price, sort: i }));
     [['Terraces lit at dusk', 'landscape-lighting']].forEach(([caption, f], i) => add('photos', { project_id: p3, path: `demo/${f}`, caption, kind: 'after', shared: true, taken_at: new Date(Date.now() - (33 + i) * 864e5).toISOString() }));
-    [['Old panel and meter on day one', 'panel-job', 'before', -5], ['New conduit run to the panel', 'conduit-install', 'progress', -1]].forEach(([caption, f, kind, d]) => add('photos', { project_id: p1, path: `demo/${f}`, caption, kind, shared: true, taken_at: new Date(Date.now() + d * 864e5).toISOString() }));
+    [['Old panel and meter on day one', 'panel-job', 'before', -16], ['New conduit run to the panel', 'conduit-install', 'progress', -1]].forEach(([caption, f, kind, d]) => add('photos', { project_id: p1, path: `demo/${f}`, caption, kind, shared: true, taken_at: new Date(Date.now() + d * 864e5).toISOString() }));
     ['Fixtures and wiring', 'Timer set and walkthrough'].forEach((title, i) => add('steps', { project_id: p3, title, done: true, due_date: day(-38 + i * 5), sort: i }));
-    add('change_orders', { project_id: p1, title: 'Add a 50A EV charger circuit in the garage', details: 'You asked about an EV charger. Cheaper to run it now while the panel is open.', kind: 'lab', amount: 650, status: 'pending' });
-    [['Deposit', 1200], ['Panel day', 1800], ['After city inspection', 700]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
+    add('change_orders', { project_id: p1, created_at: ago(1, 3), title: 'Add a 50A EV charger circuit in the garage', details: 'You asked about an EV charger. Cheaper to run it now while the panel is open.', kind: 'lab', amount: 650, status: 'pending' });
+    [['Deposit', 1200], ['Panel day', 1800], ['After city inspection', 817.81]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
     add('budget', { project_id: p1, category: 'Materials', amount: 1700, sort: 0 });
     add('expenses', { project_id: p1, spent_on: day(-2), description: 'Panel and breakers', category: 'Materials', vendor: 'Codale Electric Supply', amount: 1180, tax_cat: 'materials' });
-    add('updates', { project_id: p1, body: 'Permit is approved and the power company confirmed the disconnect. Panel day is set. Power will be off about 6 hours.', photos: [] });
-    add('comments', { project_id: p1, author: 'client', name: 'Mrs. Miller', body: 'Thank you! Should we unplug the fridge before you turn the power off?', seen: false });
-    add('comments', { project_id: p1, author: 'contractor', name: 'Jake', body: 'Not needed, just keep it closed. We will check every circuit with you when power is back.', seen: true });
+    add('updates', { project_id: p1, body: 'Permit application is in with the city. We will text you as soon as it is approved.', photos: [], created_at: ago(14) });
+    add('updates', { project_id: p1, body: 'Your new 200A panel is in, every circuit is labeled and the power is back on. City inspection is booked for Friday.', photos: [], created_at: ago(1, 2) });
+    add('comments', { project_id: p1, author: 'client', name: 'Mrs. Miller', body: 'Should we unplug the fridge before you turn the power off?', seen: true, created_at: ago(6) });
+    add('comments', { project_id: p1, author: 'contractor', name: 'Jake', body: 'Not needed, just keep it closed. We check every circuit with you when the power is back.', seen: true, created_at: ago(5, 20) });
+    add('comments', { project_id: p1, author: 'contractor', name: 'Jake', body: 'Power is back on. If anything does not work when you get home, send me a message here and we fix it before the inspection.', seen: true, created_at: ago(1, 1) });
     /* past jobs so the owner dashboard has six months of history */
     const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     [['Basement finish wiring: bedrooms and theater room', 'repair', 'Nguyen Family (example)', 'Spanish Fork, UT', 160, 7800, [[152, 2000], [118, 5800]], 2400],
@@ -69,7 +73,7 @@
       add('expenses', { project_id: id, spent_on: daysAgo(ago - 3), description: 'Wire, devices and fixtures', category: '', vendor: 'Codale Electric Supply', amount: cost, tax_cat: 'materials' });
       add('steps', { project_id: id, title: 'Final walkthrough', done: true, due_date: daysAgo(pays[1][0]), sort: 0 });
     });
-    add('tasks', { project_id: p1, title: 'Label every circuit on the new panel', assigned_to: U.contractor, due_date: day(2), done: false });
+    add('tasks', { project_id: p1, title: 'Be on site for the city inspection', assigned_to: U.contractor, due_date: day(3), done: false });
     return { db, U };
   }
 
