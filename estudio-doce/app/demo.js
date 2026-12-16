@@ -7,7 +7,7 @@
   if (!q.has('demo')) return;
   if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'doce-demo-db-v1', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'doce-demo-db-v2', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -41,19 +41,21 @@
     [['lab', 'Preproducción, guion y plan de rodaje', 1, 850000], ['lab', 'Rodaje en mina con drone (por jornada)', 2, 1400000], ['lab', 'Edición, color y sonido', 1, 1200000], ['mat', 'Música con licencia comercial', 1, 180000]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p1, kind, description, qty, price, sort: i }));
     [['lab', 'Animación 3D del edificio, 45 s', 1, 1900000], ['lab', 'Video de lanzamiento para redes', 1, 650000]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p2, kind, description, qty, price, sort: i }));
     [['lab', 'Plan mensual de redes (12 posts + 4 reels)', 1, 780000]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p4, kind, description, qty, price, sort: i }));
-    [['Reunión inicial y brief', true, day(-20)], ['Guion aprobado por el cliente', true, day(-14)], ['Rodaje jornada 1: planta', true, day(-4)], ['Rodaje jornada 2: rajo y drone', true, day(-2)], ['Primer corte para revisión', false, day(2)], ['Ajustes y versión final', false, day(8)], ['Entrega en 4K y versiones para redes', false, day(12)]].forEach(([title, done, due_date], i) => add('steps', { project_id: p1, title, done, due_date, sort: i }));
+    const ago = (d, h = 0) => new Date(Date.now() - d * 864e5 - h * 36e5).toISOString();
+    [['Reunión inicial y brief', true, day(-20), ago(20)], ['Guion aprobado por el cliente', true, day(-14), ago(14)], ['Rodaje jornada 1: planta', true, day(-4), ago(4)], ['Rodaje jornada 2: rajo y drone', true, day(-2), ago(2, 3)], ['Primer corte para revisión', false, day(2)], ['Ajustes y versión final', false, day(8)], ['Entrega en 4K y versiones para redes', false, day(12)]].forEach(([title, done, due_date, done_at], i) => add('steps', { project_id: p1, title, done, due_date, done_at: done_at || null, sort: i }));
     [['Calendario de diciembre aprobado', true, day(-12)], ['Sesión de fotos en la flota', true, day(-6)], ['Publicaciones semana 3', false, day(3)], ['Informe mensual de resultados', false, day(16)]].forEach(([title, done, due_date], i) => add('steps', { project_id: p4, title, done, due_date, sort: i }));
     [['Video institucional 3 min (4K)', 1, 'video', false], ['Versión corta 60 s', 1, 'video', false], ['Reels verticales', 6, 'reels', false], ['Fotos de las jornadas', 40, 'fotos', true]].forEach(([name, qty, unit, purchased], i) => add('materials', { project_id: p1, name, qty, unit, purchased, purchased_on: purchased ? day(-1) : null, sort: i }));
     add('payments', { project_id: p1, paid_on: day(-19), note: 'Anticipo 50%', amount: 2515000 });
+    add('payments', { project_id: p1, paid_on: day(-1), note: 'Pago del 25%: rodaje terminado', amount: 1257500 });
     add('payments', { project_id: p4, paid_on: day(-14), note: 'Mes de diciembre', amount: 780000 });
     add('payments', { project_id: p3, paid_on: day(-62), note: 'Anticipo', amount: 900000 });
     add('payments', { project_id: p3, paid_on: day(-18), note: 'Saldo', amount: 900000 });
     [['lab', 'Cobertura de foto y video', 1, 1200000], ['lab', 'Video resumen 90 s y galería', 1, 600000]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p3, kind, description, qty, price, sort: i }));
     [['Video resumen entregado', 'evento'], ['Retratos de los invitados', 'retrato'], ['Ambientación del salón', 'interior']].forEach(([caption, f], i) => add('photos', { project_id: p3, path: `demo/${f}`, caption, kind: 'after', shared: true, taken_at: new Date(Date.now() - (21 + i) * 864e5).toISOString() }));
     [['Rodaje jornada 1, equipo en planta', 'equipo', 'progress', -4], ['Planta de procesos', 'planta', 'progress', -4], ['Toma de drone sobre la cordillera', 'cordillera', 'progress', -2], ['Detalle de trabajo en terreno', 'terreno', 'progress', -2]].forEach(([caption, f, kind, d]) => add('photos', { project_id: p1, path: `demo/${f}`, caption, kind, shared: true, taken_at: new Date(Date.now() + d * 864e5).toISOString() }));
-    ['Cobertura del evento', 'Edición y entrega'].forEach((title, i) => add('steps', { project_id: p3, title, done: true, due_date: day(-30 + i * 9), sort: i }));
-    add('change_orders', { project_id: p1, title: 'Subtítulos en inglés para inversores', details: 'Versión del video institucional con subtítulos en inglés, pedida para la presentación a inversores.', kind: 'lab', amount: 220000, status: 'pending' });
-    [['Anticipo 50%', 2515000], ['Primer corte 25%', 1257500], ['Entrega final 25%', 1257500]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
+    ['Cobertura del evento', 'Edición y entrega'].forEach((title, i) => add('steps', { project_id: p3, title, done: true, due_date: day(-30 + i * 9), done_at: ago(30 - i * 9), sort: i }));
+    add('change_orders', { project_id: p1, created_at: ago(0, 3), title: 'Subtítulos en inglés para inversores', details: 'Versión del video institucional con subtítulos en inglés, pedida para la presentación a inversores.', kind: 'lab', amount: 220000, status: 'pending' });
+    [['Anticipo 50%', 2515000], ['Fin del rodaje 25%', 1257500], ['Entrega final 25%', 1257500]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
     add('budget', { project_id: p1, category: 'Viáticos y traslados', amount: 600000, sort: 0 });
     add('budget', { project_id: p1, category: 'Alquiler de equipo', amount: 300000, sort: 1 });
     add('expenses', { project_id: p1, spent_on: day(-4), description: 'Combustible y viáticos a Calingasta', category: 'Viáticos y traslados', vendor: 'YPF', amount: 185000, tax_cat: 'travel' });
@@ -61,9 +63,10 @@
     add('expenses', { project_id: p1, spent_on: day(-1), description: 'Editor y colorista freelance', category: '', vendor: 'Freelance (ejemplo)', amount: 950000, tax_cat: 'contract' });
     add('expenses', { project_id: p3, spent_on: day(-40), description: 'Segundo camarógrafo y fotógrafo', category: '', vendor: 'Freelance (ejemplo)', amount: 620000, tax_cat: 'contract' });
     add('expenses', { project_id: p4, spent_on: day(-6), description: 'Fotógrafo y pauta de prueba', category: '', vendor: 'Freelance (ejemplo)', amount: 260000, tax_cat: 'contract' });
-    add('updates', { project_id: p1, body: 'Terminamos la segunda jornada de rodaje en el rajo, con muy buena luz para el drone. Ya empezamos la edición: el primer corte llega el jueves.', photos: [] });
-    add('comments', { project_id: p1, author: 'client', name: 'Lic. Paula Ríos', body: '¡Gracias! ¿Pueden sumar una toma de la gente de seguridad?', seen: false });
-    add('comments', { project_id: p1, author: 'contractor', name: 'Producción', body: 'Sí, la tenemos de la jornada 1. Va en el primer corte.', seen: true });
+    add('updates', { project_id: p1, body: 'Jornada 1 lista: filmamos la planta de procesos y al equipo de operaciones.', photos: [], created_at: ago(4, 2) });
+    add('updates', { project_id: p1, body: 'Terminamos la segunda jornada de rodaje en el rajo, con muy buena luz para el drone. Ya empezamos la edición: el primer corte llega el jueves.', photos: [], created_at: ago(0, 6) });
+    add('comments', { project_id: p1, author: 'client', name: 'Lic. Paula Ríos', body: '¡Gracias! ¿Pueden sumar una toma de la gente de seguridad?', seen: true, created_at: ago(0, 5) });
+    add('comments', { project_id: p1, author: 'contractor', name: 'Producción', body: 'Sí, la tenemos de la jornada 1. Va en el primer corte. Te dejé para aprobar los subtítulos en inglés que pidieron para inversores.', seen: true, created_at: ago(0, 3) });
     /* trabajos anteriores para que el panel del dueño tenga seis meses de historia */
     const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     [['Identidad de marca y papelería', 'marca', 'Cámara de Proveedores (ejemplo)', 'Capital, San Juan', 160, 1650000, [[152, 800000], [118, 850000]], 720000],

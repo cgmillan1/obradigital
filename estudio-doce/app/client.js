@@ -4,6 +4,8 @@ const tok = new URLSearchParams(location.search).get('p') || '';
 let b = null, contact = {}, state = 'loading', tab = 'overview', mf = 'all', sending = false;
 let myName = ''; try { myName = localStorage.getItem((BRAND.key + '-name')) || ''; } catch (_) {}
 S.setLang(S.L);
+const SEEN = {}, STORIED = {}; let NEED = [];
+try { localStorage.setItem(BRAND.key + '-visits', String(+(localStorage.getItem(BRAND.key + '-visits') || 0) + 1)); } catch (_) {}
 const keepName = v => { myName = v; try { localStorage.setItem((BRAND.key + '-name'), v); } catch (_) {} };
 
 /* ---------- job closeout (10_job_closeout.sql): finished work, sign-off, balance, rating and Google review ---------- */
@@ -45,6 +47,7 @@ let rvAuto = false;
 function autoRate() {
   const sp = document.getElementById('splash');
   if (sp && !sp.classList.contains('out')) return setTimeout(autoRate, 600);
+  if (document.querySelector('.story')) return setTimeout(autoRate, 1000);
   setTimeout(() => { if (isDone() && !b.project.rating && !document.activeElement?.matches('input,textarea')) rateDialog(); }, 1200);
 }
 
@@ -143,15 +146,26 @@ function whoPays(c) {
   return `<div class="card wpc"><h2>${t('wpT')}</h2>${row(t('wpYou'), t('wpYouS'), youT, youPaid)}${row(t('wpIns'), t('wpInsS'), insT, insPaid)}<p class="sub" style="margin:10px 0 0">${t('wpNote')}</p></div>`;
 }
 function overview(c) {
-  const nx = b.steps.find(s => !s.done), u = b.updates[0], pend = b.change_orders.filter(x => x.status === 'pending');
+  const nx = b.steps.find(s => !s.done), pend = b.change_orders.filter(x => x.status === 'pending'), ts = S.cn.ts;
+  NEED = pend.map(x => ({ txt: x.title, sub: money(x.amount), btn: t('changes'), go: { tab: 'changes' } }));
+  const prev = SEEN[b.project.id], since = prev ? prev.at : Date.now(), F = S.cn.feed(b, contact), fresh = F.filter(e => e.at > since);
+  const newsBar = fresh.length ? `<button class="card newsbar" data-story>${S.cn.ico('photos')}<span><b>${fresh.length === 1 ? t('cnNews1') : t('cnNews').replace('{n}', fresh.length)}</b></span><span class="nb-go">${t('cnSee')} ›</span></button>` : '';
+  const prog = `<div class="card prog"><h2>${t('cnProgT')}</h2><div class="prog-row"><b class="prog-pct">${c.pct}%</b><div class="prog-main"><div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${t('cnStepsDone').replace('{a}', c.sd).replace('{b}', b.steps.length)}</small></div></div>
+    ${nx ? `<p class="prog-now"><small>${t('cnStepNow')}</small><b>${esc(nx.title)}</b></p>` : b.steps.length ? `<p class="prog-now"><b>${t('cnDoneAll')}</b></p>` : ''}<div class="acts"><button class="btn2" data-tab="updates">${t('cnHistory')}</button></div></div>`;
+  const allPh = F.filter(e => e.k === 'photos').flatMap(e => e.u.photos.map(p => ({ p, at: e.at })));
+  const phCard = `<div class="card phc"><div class="hd2"><h2>${t('cnPhotosCard')}</h2>${allPh.length > 6 ? `<button class="linkbtn" data-tab="updates">${t('cnSeeAll').replace('{n}', allPh.length)}</button>` : ''}</div>
+    ${allPh.length ? `<div class="phgrid">${allPh.slice(0, 6).map(x => { const u = API.photoUrl(x.p); return `<button class="ph" data-photo="${esc(u)}" aria-label="${t('open')}"><img src="${esc(u)}" alt="" loading="lazy">${x.at > since ? `<span class="newpill">${t('cnNew')}</span>` : ''}</button>`; }).join('')}</div>` : `<p class="sub">${t('cnNoPhotos')}</p>`}</div>`;
+  let acc = 0, nextPay = null; for (const m of (b.milestones || []).slice().sort((x, y) => x.sort - y.sort)) { acc += +m.amount || 0; if (acc > c.paid + 0.5) { nextPay = { label: m.label, due: Math.min(+m.amount || 0, acc - c.paid) }; break; } }
+  const pc = c.tot ? Math.min(100, Math.round(c.paid / c.tot * 100)) : 0;
+  const payCard = c.tot ? `<div class="card payc"><h2>${t('cnPayCard')}</h2><p class="payc-l">${t('cnPaidOf').replace('{a}', `<b class="pos">${money(c.paid)}</b>`).replace('{b}', `<b>${money(c.tot)}</b>`)}</p><div class="bar"><i style="width:${pc}%;background:var(--ok)"></i></div>
+    ${nextPay ? `<div class="payc-next"><span><small>${t('cnNextPay')}</small><b>${money(nextPay.due)}</b><em>${esc(nextPay.label)}</em></span></div>` : c.bal < 1 ? `<p class="payc-next"><b class="pos">✓ ${t('cnAllPaid')}</b></p>` : ''}
+    <div class="acts"><button class="btn2" data-tab="pays">${t('cnSeePays')}</button></div></div>` : '';
+  const feedCard = `<div class="card feedc"><div class="hd2"><h2>${t('cnFeedT')}</h2>${F.length > 4 ? `<button class="linkbtn" data-tab="updates">${t('cnFeedAll')}</button>` : ''}</div>
+    ${F.length ? `<ul class="evl">${F.slice(0, 4).map(e => `<li><button data-evtab="${S.cn.evTab(e)}">${S.cn.ico(e.k)}<span><b>${esc(S.cn.evTitle(e))}</b>${S.cn.evSub(e) ? `<small class="clamp1">${esc(S.cn.evSub(e))}</small>` : ''}</span><span class="ev-when">${e.at > since ? `<span class="newpill">${t('cnNew')}</span>` : ''}<small>${esc(S.cn.ago(e.at))}</small></span></button></li>`).join('')}</ul>` : `<p class="sub">${t('cnNone')}</p>`}</div>`;
   const wp = whoPays(c);
-  return `${howCard()}${isDone() ? closeout(c) : ''}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('coReview')}</button></div>` : ''}
-  ${wp}
-  <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
-  <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>${S.photos((u.photos || []).slice(0, 4))}<button class="btn2" data-tab="updates" style="margin-top:8px">${t('seeAllUpd')}</button>` : `<p class="sub">${t('none')}</p>`}</div></div>
-  ${wp ? '' : `<div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div></div>`}
-  ${b.project.details ? `<details class="card about"><summary><h2>${t('aboutProject')}</h2><span class="clamp">${esc(b.project.details)}</span><span class="more">${t('seeMore')}</span></summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p></details>` : ''}
-  ${contactCard()}`;
+  return `${howCard()}${isDone() ? closeout(c) : ''}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
+  ${wp}${newsBar}${prog}${phCard}${payCard}${feedCard}${S.cn.pushCard(b)}
+  ${b.project.details ? `<div class="card"><h2>${t('aboutProject')}</h2><p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p></div>` : ''}${contactCard()}`;
 }
 function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><p class="sub" style="margin:0 0 10px">${k.name ? esc(k.name) + ' · ' : ''}${t('contactS')}</p><div class="cbtns">${k.phone ? `<a class="btn2" href="tel:${esc(k.phone)}">${t('callUs')}</a><a class="primary" href="https://wa.me/${S.intl(k.phone)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="btn2" data-tab="messages">${t('msgApp')}</button></div></div>`; }
 function estimate(c) {
@@ -189,7 +203,7 @@ function steps() {
   <div class="card"><h2>${t('next')}</h2><p class="sub">${n.length}</p><ol class="tl todo">${n.map((s, i) => li(s, i + 1)).join('') || `<p class="sub">${t('none')}</p>`}</ol></div></div>`;
 }
 function docs() { return `<div class="card"><h2>${t('docs')}</h2><p class="sub">${t('docsClient')}</p>${b.documents.map(x => `<div class="co"><div class="top2"><b>${t('doc_' + x.kind)}${x.file ? ' ✓' : ''}</b><b class="amt">${money(x.total)}</b></div><small class="sub">${fdate(x.created_at)} · ${t('ds_' + x.status)}${x.signed_by ? ' · ' + esc(x.signed_by) : ''}</small><div class="acts">${x.file ? `<a class="primary" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(API.docUrl(x.file))}" target="_blank" rel="noopener">${t('dlSigned')}</a>` : ''}${x.snapshot && x.snapshot.items ? `<button class="btn2" data-dl="${x.id}">${x.file ? t('dlOriginal') : t('download')}</button>` : ''}</div></div>`).join('')}</div>`; }
-function updates() { const ph = b.photos || []; return (ph.length ? `<div class="card"><h2>${t('photosTab')}</h2>${['before', 'progress', 'after'].map(k => { const xs = ph.filter(x => x.kind === k || (k === 'progress' && x.kind === 'issue')); return xs.length ? `<h3 style="margin-top:14px">${t('pk_' + k)}</h3>${S.photos(xs.map(x => x.path))}` : ''; }).join('')}</div>` : '') + `<div class="card"><h2>${t('updates')}</h2><p class="sub">${t('updSub')}</p>${b.updates.map(u => `<div class="upd" style="margin-bottom:22px"><small>${fdate(u.created_at)}</small>${u.body ? `<p>${esc(u.body)}</p>` : ''}${S.photos(u.photos)}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`; }
+function updates(c) { return S.cn.history(b, c, contact, SEEN[b.project.id]); }
 function messages() {
   const who = contact.name || BRAND.short;
   return `<div class="card"><h2>${t('messages')}</h2><p class="sub">${t('msgSub')}</p><div class="chat" id="chat">${b.comments.map(m => `<div class="bub ${m.author === 'client' ? 'me' : ''}"><small>${esc(m.author === 'client' ? (m.name || t('you')) : (m.name || who))} · ${fdate(m.created_at)}</small><p>${esc(m.body)}</p></div>`).join('')}</div>
@@ -210,15 +224,36 @@ async function load() {
     if (!d) { state = 'missing'; return render(); }
     contact = d.contact || {}; b = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, updates: d.updates, photos: d.photos || [], payments: d.payments, milestones: d.milestones, change_orders: d.change_orders, comments: d.comments, documents: d.documents || [] };
     state = 'ok';
+    if (!(b.project.id in SEEN)) { SEEN[b.project.id] = S.cn.lastSeen(b); S.cn.markSeen(b, S.calc(b).pct); }
     if (isDone() && !b.project.rating && !rvAuto && !rvSnoozed()) { rvAuto = true; autoRate(); }
   } catch (e) { console.error(e); if (state !== 'ok') state = 'error'; }
   render();
+  // "What is new since your last visit": once per page load, after the welcome screen, never over the rating popup
+  if (state === 'ok' && tab === 'overview' && !STORIED[b.project.id]) {
+    STORIED[b.project.id] = 1;
+    const L = S.cn.slides(b, S.calc(b), SEEN[b.project.id], contact, NEED);
+    if (L.length) { const when = () => { const sp = document.getElementById('splash'); if (sp && !sp.classList.contains('out')) return setTimeout(when, 300); setTimeout(() => { if (tab === 'overview' && !document.querySelector('.rv, .story')) S.cn.story(L, storyAct); }, 800); }; setTimeout(when, 300); }
+  }
+}
+function storyAct(a) {
+  if (!a || a.close) return;
+  tab = a.need && a.need.go ? a.need.go.tab : a.tab || tab;
+  render(); $('.tabs')?.scrollIntoView({ block: 'start' });
 }
 
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
   else if (d.howok !== undefined) { try { localStorage.setItem(HKEY(), '1'); } catch (_) {} render(); }
+  else if (d.evtab) { S.vt(() => { tab = d.evtab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
+  else if ('story' in d) S.cn.story(S.cn.slides(b, S.calc(b), SEEN[b.project.id], contact, NEED), storyAct);
+  else if (d.push === 'ios') S.toast(t('pushIos'));
+  else if (d.push) {
+    x.disabled = true;
+    try { if (d.push === 'on') { await S.cn.pushOn(tok, b); S.toast(t('pushOk')); } else await S.cn.pushOff(tok, b); }
+    catch (er) { console.error(er); S.toast(t('pushNo')); }
+    render();
+  }
   else if (d.tab) { S.vt(() => { tab = d.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.mf) { mf = d.mf; render(); }
   else if ('reload' in d) { state = b ? 'ok' : 'loading'; render(); load(); }
