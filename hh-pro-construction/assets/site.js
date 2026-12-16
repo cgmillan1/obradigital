@@ -28,7 +28,7 @@
     ph_t:'Casa a la medida, cedar shake', ph_1:'House wrap y flashing', ph_2:'Molduras de ventanas y esquinas', ph_3:'Cedar shake: paredes este y sur', ph_4:'Aleros, sofitos y revisión final', ph_m:'La pared sur ya está lista. Las fotos ya están arriba. Los aleros empiezan el lunes.',
     po_k:'Tu trabajo, en vivo', po_h:'Sabe exactamente cómo va el exterior.',
     po_p:'Cada constructor y dueño de casa recibe un enlace privado. Ve el avance pared por pared, fotos de la obra, pagos y lo que sigue. Escríbele al equipo con un toque. Sin descargar apps, sin contraseña.',
-    po_1:'Fotos y avances diarios de la obra', po_2:'Pagos y saldo en números claros', po_3:'Aprueba cambios desde tu celular', po_4:'English y español', po_b:'Ver una página de ejemplo',
+    po_0:'Cada visita abre con lo nuevo desde la última vez', po_1:'Fotos y avances diarios de la obra', po_2:'Pagos y saldo en números claros', po_3:'Aprueba cambios desde tu celular', po_4:'English y español', po_b:'Ver una página de ejemplo',
     tm_k:'El equipo', tm_h:'Los del siding, en la obra todos los días.', rv_q:'¡Los mejores en todo Utah!', rv_by:'@grovehomesutah, comentario en nuestro Instagram',
     f_k:'Cotización gratis', f_h:'Cuéntanos de la casa. Te contestamos el mismo día.', f_1:'Sin compromiso', f_2:'Constructores: manden planos y su calendario', f_3:'Una cotización por escrito que apruebas desde tu celular',
     q_name:'Nombre o compañía', q_phone:'Teléfono', q_city:'Ciudad', q_what:'¿Qué necesitas?', c_1:'Cedar shake', c_2:'Cedro vertical', c_3:'Lap siding', c_4:'Aleros y sofitos', c_5:'Reparación',
