@@ -5,7 +5,7 @@ window.BRAND = {
   "short": "VZ Landscaping",
   "key": "vzlandscaping",
   "initials": "VZ",
-  "logo": "icons/logo.png",
+  "logo": "icons/logo.png?v=2",
   "tagline": {
     "es": "Luces permanentes y de Navidad, jardinería y más",
     "en": "Permanent and Christmas lighting, landscaping and more"

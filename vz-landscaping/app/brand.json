@@ -12,7 +12,7 @@
     "accent": "#F9BF2C",
     "header": "#121214"
   },
-  "logo": "icons/logo.png",
+  "logo": "icons/logo.png?v=2",
   "services": [
     {
       "id": "permanent",
