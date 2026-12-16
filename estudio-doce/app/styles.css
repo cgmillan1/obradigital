@@ -2,7 +2,7 @@
 /* VOICE: premium remodeling crew, warm and trustworthy, bilingual.
    IDEA: a job-site binder: estimate sheet, materials list, punch list.
    PICTURE: the C Plus badge and a big copper progress ring on the client hero.
-   COLOUR and TYPE: brand black, copper, brushed silver; Barlow + Montserrat.
+   COLOUR and TYPE: brand black, copper, brushed silver; Jost + Poppins.
    LAYOUT: sticky header, hero, section tabs, one calm column of cards. */
 :root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#0B0D12);--card:light-dark(#ffffff,#18181b);--ink:light-dark(#17171a,#ecebe8);--mute:light-dark(#62605c,#a4a29d);--line:light-dark(#e2ded8,#2a2a2e);--cu:#b86e14;--cu2:light-dark(#137F8C,#29B6C6);--ok:light-dark(#2f7d4f,#62c48a);--soft:light-dark(#fbf3e6,#231c12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +17,7 @@ header.top{position:sticky;top:0;z-index:20;background:#0B0D12;color:#ecebe8;bor
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
 .brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
 .brand svg{width:42px;height:42px}
-.brand b{font:700 17px Montserrat,sans-serif;letter-spacing:.06em}
+.brand b{font:700 17px Jost,sans-serif;letter-spacing:.06em}
 .brand small{display:block;font-size:12px;color:#a4a29d;letter-spacing:.02em}
 .seg{display:flex;border:1px solid #3a3a3f;border-radius:999px;overflow:hidden}
 .seg button{background:none;border:0;padding:8px 14px;min-height:40px;color:#c9c7c2;font-weight:600}
@@ -103,17 +103,17 @@ footer button{background:none;border:0;color:var(--mute);text-decoration:underli
 .hint{font-size:14px;color:var(--mute);margin:6px 0 0}
 .sample{font-size:13px;color:var(--mute);margin-top:6px}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#24201d 0,#0a0a0b 70%);color:#ecebe8;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .7s}
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#24201d 0,#0a0a0b 70%);color:#ecebe8;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .35s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .mk{width:min(170px,40vw);height:auto;overflow:visible}
-#splash .towers{transform-origin:0 8px;animation:rise .9s .2s cubic-bezier(.2,.7,.1,1) both}@keyframes rise{from{transform:scaleY(0)}}
-#splash .roof{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .9s 1s cubic-bezier(.6,0,.2,1) forwards}
+#splash .towers{transform-origin:0 8px;animation:rise .5s .05s cubic-bezier(.2,.7,.1,1) both}@keyframes rise{from{transform:scaleY(0)}}
+#splash .roof{stroke-dasharray:120;stroke-dashoffset:120;animation:draw .5s .25s cubic-bezier(.6,0,.2,1) forwards}
 
-#splash .wm{width:min(330px,78vw);margin-top:18px;opacity:0;animation:up .8s 1.9s forwards}
+#splash .wm{width:min(330px,78vw);margin-top:18px;opacity:0;animation:up .5s .3s forwards}
 
-#splash h2{font:700 clamp(24px,5vw,38px)/1.15 "Jost";margin:26px 0 8px;opacity:0;animation:up .8s 2.8s forwards}
-#splash p{font-size:clamp(17px,3vw,22px);color:#29B6C6;margin:0;opacity:0;animation:up .8s 3.6s forwards}
-#splash .enter{margin-top:28px;opacity:0;animation:up .6s 4.4s forwards}
+#splash h2{font:700 clamp(24px,5vw,38px)/1.15 "Jost";margin:26px 0 8px;opacity:0;animation:up .5s .5s forwards}
+#splash p{font-size:clamp(17px,3vw,22px);color:#29B6C6;margin:0;opacity:0;animation:up .5s .65s forwards}
+#splash .enter{margin-top:28px;opacity:0;animation:up .4s .8s forwards}
 #splash .skip{position:absolute;top:14px;right:14px;background:none;border:1px solid #3a3a3f;color:#a4a29d;border-radius:999px;padding:8px 16px;min-height:40px}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
@@ -282,16 +282,16 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .npf legend b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cuf);color:#fff;font-size:16px}
 .npf label{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:14px}
 .npf label i{color:#b23a26;font-style:normal}
-.npf input,.npf select,.npf textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif;min-height:46px}
+.npf input,.npf select,.npf textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Poppins,sans-serif;min-height:46px}
 .npf textarea,.tarea{resize:vertical;line-height:1.5}
 .npf [aria-invalid=true],.ed [aria-invalid=true]{border-color:#b23a26;box-shadow:0 0 0 2px rgba(178,58,38,.2)}
 .ferr{display:block;color:#b23a26;font-weight:600;font-size:14px;margin-top:4px}.ferr:empty{display:none}
 .npbar{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:10px;background:var(--card);padding:14px 0 4px;border-top:1px solid var(--line);margin-top:8px}
 .npbar .primary{min-width:180px}
-.tarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif}
+.tarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Poppins,sans-serif}
 .pclient{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:-2px 0 14px;font-size:15px;color:var(--mute)}
 .pclient b{color:var(--ink)}.pclient a{color:var(--cu2);font-weight:600;text-decoration:none}
-.linkbtn{background:none;border:0;color:var(--cu2);font:600 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
+.linkbtn{background:none;border:0;color:var(--cu2);font:600 15px Poppins,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
 .cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.cbtns a{text-decoration:none}
 @media(max-width:600px){.npbar .btn2,.npbar .primary{flex:1}}
 
@@ -483,7 +483,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .card h2{font-size:21px;line-height:1.15}
 .sub{font-size:14px;line-height:1.45;margin:2px 0 12px}
 .secthead{margin:4px 0 12px}
-.kpi b{font-family:"Jost",Barlow,system-ui,sans-serif;font-size:24px}
+.kpi b{font-family:"Jost",system-ui,sans-serif;font-size:24px}
 .kpis{gap:10px}
 
 /* status chips: one row that scrolls sideways instead of 3 wrapped rows */
@@ -499,7 +499,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .sum .sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .sum .st{background:var(--soft);border-radius:12px;padding:12px 14px}
 .sum .st small{display:block;color:var(--mute);font-size:13px;font-weight:600}
-.sum .st b{display:block;font:700 26px "Jost",Barlow,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .st b{display:block;font:700 26px "Jost",system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sum .st em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .st.pos b,.ln.pos b{color:var(--ok)}.st.neg b,.ln.neg b{color:#d0503a}
 .lns{display:flex;flex-direction:column}

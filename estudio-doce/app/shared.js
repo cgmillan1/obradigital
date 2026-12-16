@@ -121,7 +121,7 @@ S.splash = function () {
   d.innerHTML = `<button class="skip">${t('skip')}</button><div>${S.MARK('s')}<div>${S.WORD('s')}</div><h2>${t('thanks')}</h2><p>${t('dream')}</p><button class="primary enter">${t('enter')}</button></div>`;
   document.body.appendChild(d);
   d.setAttribute('aria-modal', 'true');
-  const close = () => { removeEventListener('keydown', key); d.classList.add('out'); setTimeout(() => d.remove(), 700); document.querySelector('main, .tabs button, h1')?.focus?.(); };
+  const close = () => { removeEventListener('keydown', key); d.classList.add('out'); setTimeout(() => d.remove(), 350); document.querySelector('main, .tabs button, h1')?.focus?.(); };
   const key = e => { if (e.key === 'Escape') close(); };
   addEventListener('keydown', key);
   d.querySelector('.skip').onclick = close; d.querySelector('.enter').onclick = close; d.querySelector('.skip').focus();

@@ -10,18 +10,16 @@
   burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.hidden = !o; nav.classList.add('solid'); });
   mnav.addEventListener('click', e => { if (e.target.tagName === 'A') { burger.setAttribute('aria-expanded', 'false'); mnav.hidden = true; } });
 
-  /* aparecer al hacer scroll */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  $$('.rv').forEach(el => io.observe(el));
-
   /* hero: tomas reales del reel, se reproduce una vez y queda en el equipo */
   const vid = $('#heroVid'), himg = $('#heroImg'), tags = $$('.hero-tags li');
   const SEG = 3.3; // segundos por toma en hero.mp4: cordillera, planta, terreno, render, evento, equipo
   const setTag = i => tags.forEach((li, k) => li.classList.toggle('on', k === i));
   const save = navigator.connection && navigator.connection.saveData;
-  const still = () => { himg.src = 'assets/photos/equipo.webp'; setTag(5); };
+  const still = () => { himg.src = 'assets/photos/hero-last.webp'; setTag(5); };
   if (reduce || save) { vid.remove(); still(); }
   else {
+    /* el video (390 KB) empieza a bajar recién cuando la página ya cargó, así no frena la primera pantalla */
+    const start = () => {
     vid.src = vid.dataset.src;
     vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
     vid.addEventListener('timeupdate', () => setTag(Math.min(5, Math.floor((vid.currentTime + .3) / SEG))));
@@ -29,6 +27,8 @@
     vid.addEventListener('error', () => { vid.remove(); still(); }, { once: true });
     const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); still(); });
     setTag(0);
+    };
+    if (document.readyState === 'complete') setTimeout(start, 200); else addEventListener('load', () => setTimeout(start, 200), { once: true });
   }
 
   /* portal de ejemplo: el anillo cuenta hasta 57 */

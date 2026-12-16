@@ -7,5 +7,8 @@
     window.__pdfLibLoading = true;
     var s = document.createElement('script'); s.src = 'vendor/jspdf.umd.min.js?v=9'; document.head.appendChild(s);
   };
-  addEventListener('load', function () { setTimeout(window.__loadPdfLib, 900); });
+  /* el lector de PDF (400 KB) ya no se baja al abrir: se baja cuando la persona empieza a usar la página, o después de 8 s */
+  var go = function () { removeEventListener('pointerdown', go); removeEventListener('keydown', go); setTimeout(window.__loadPdfLib, 300); };
+  addEventListener('pointerdown', go, { once: true }); addEventListener('keydown', go, { once: true });
+  addEventListener('load', function () { setTimeout(window.__loadPdfLib, 8000); });
 })();

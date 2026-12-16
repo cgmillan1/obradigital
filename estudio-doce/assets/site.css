@@ -1,8 +1,6 @@
 /* Estudio Doce · demo de sitio. Marca: negro #0B0D12, turquesa #29B6C6, azul #2A4F9A. Títulos Jost, texto Poppins (como su web). */
-@font-face{font-family:"Jost";src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Jost";src:url(fonts/jost-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Jost";src:url(fonts/jost-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Poppins";src:url(fonts/poppins-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Poppins";src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -29,13 +27,13 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 .btn svg{width:18px;height:18px;fill:currentColor}
 /* luz que gira solo por el borde */
 .glow{position:relative;isolation:isolate}
-.glow::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#fff 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 3.2s linear infinite;pointer-events:none;opacity:.85}
+.glow::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#fff 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 3.2s linear 3;pointer-events:none;opacity:.85}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spin{to{--a:360deg}}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(11,13,18,.86);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav.solid{background:rgba(11,13,18,.94);border-color:var(--line)}
 .nav-in{display:flex;align-items:center;gap:28px;height:72px}
 .brand img{width:112px;height:auto}
 .links{display:flex;gap:26px;margin-left:auto}
@@ -61,11 +59,11 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 .hero h1{font-size:clamp(40px,7vw,86px);font-weight:700;max-width:17ch}
 .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.ln>span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
-.ln:nth-child(2)>span{animation-delay:.12s}
+.ln>span{display:inline-block;transform:translateY(105%);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(2)>span{animation-delay:.06s}
 @keyframes rise{to{transform:none}}
-.lead{max-width:56ch;color:#D3D9E0;font-size:clamp(16px,1.6vw,19px);margin:22px 0 30px;opacity:0;animation:fade .8s .45s forwards}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .8s .6s forwards}
+.lead{max-width:56ch;color:#D3D9E0;font-size:clamp(16px,1.6vw,19px);margin:22px 0 30px;opacity:0;animation:fade .5s .15s forwards}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .5s .25s forwards}
 @keyframes fade{to{opacity:1}}
 .hero-tags{position:absolute;z-index:2;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0 20px}
 .hero-tags li{font-size:12px;color:var(--mut);padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(11,13,18,.5);transition:color .3s,border-color .3s}
@@ -79,7 +77,7 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 .sectors li{font:600 18px "Jost",sans-serif;color:#C9D1DA}
 
 /* secciones */
-.sec{padding:clamp(72px,10vw,120px) 0}
+.sec{padding:clamp(72px,10vw,120px) 0;content-visibility:auto;contain-intrinsic-size:auto 900px}
 .dark2{background:var(--bg2)}
 .sec h2{font-size:clamp(32px,4.6vw,54px);font-weight:700;max-width:18ch}
 .sub{color:var(--mut);max-width:62ch;font-size:17px;margin:16px 0 0}
@@ -87,14 +85,14 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 .area{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
 .area::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--grad);transform:scaleX(.18);transform-origin:left;transition:transform .5s}
 .area:hover::after{transform:scaleX(1)}
-.tag{font:500 20px "Jost",sans-serif;color:var(--mut);margin:0 0 18px}.tag b{color:var(--acc);font-weight:700}
+.tag{font:600 20px "Jost",sans-serif;color:var(--mut);margin:0 0 18px}.tag b{color:var(--acc);font-weight:700}
 .area h3{font-size:24px;margin-bottom:10px}
 .area p{color:var(--mut);margin:0 0 16px}
 .area ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .area li{padding-left:22px;position:relative;font-size:15px}.area li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--acc)}
 
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
-.tile{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.tile{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#1B222B}
 .tile.t-big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
 .tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .tile:hover img{transform:scale(1.04)}
@@ -127,7 +125,7 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 .ph-card{background:#fff;border:1px solid #E2E2DC;border-radius:14px;padding:10px 12px;display:grid}
 .ph-card small{font-size:11px;color:#5B6573}.ph-card b{font-size:14px}
 .ph-card.hl{border-color:#29B6C6}.ph-card i{font-style:normal;margin-top:8px;justify-self:start;background:#29B6C6;color:#061114;font-weight:600;font-size:12px;padding:6px 12px;border-radius:8px}
-.ph-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.ph-photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#C9D3DA}
 .ph-photo img{width:100%;height:100%;object-fit:cover}.ph-photo span{position:absolute;left:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px}
 
 /* contacto */
@@ -159,7 +157,7 @@ h1,h2,h3{font-family:"Jost",system-ui,sans-serif;line-height:1.08;margin:0;text-
 /* barra del celular */
 .mbar{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;gap:10px;transform:translateY(140%);transition:transform .35s}
 .mbar.show{transform:none}
-.mbar .btn{flex:1;backdrop-filter:blur(10px)}
+.mbar .btn{flex:1}.mbar .btn-ghost{background:rgba(11,13,18,.92)}
 
 /* reel */
 dialog#reel{border:0;padding:0;background:#000;border-radius:16px;width:min(1100px,94vw);overflow:visible}
@@ -167,9 +165,7 @@ dialog#reel::backdrop{background:rgba(0,0,0,.85)}
 dialog#reel video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
 dialog#reel .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:26px;cursor:pointer}
 
-/* aparecer al hacer scroll */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+/* el contenido ya no se esconde esperando el scroll: se ve apenas carga */
 
 @media (max-width:960px){
   .links,.nav-cta{display:none}.burger{display:block}
@@ -188,6 +184,6 @@ dialog#reel .x{position:absolute;top:-52px;right:0;width:44px;height:44px;border
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .ln>span,.lead,.ctas,.rv{transform:none;opacity:1}
+  .ln>span,.lead,.ctas{transform:none;opacity:1}
   html{scroll-behavior:auto}
 }

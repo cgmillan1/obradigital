@@ -12,8 +12,10 @@
 <meta property="og:title" content="Estudio Doce | Comunicación empresarial">
 <meta property="og:description" content="Video, identidad y redes para empresas del sector productivo, industrial y minero de San Juan.">
 <meta property="og:image" content="assets/photos/equipo.webp">
+<link rel="preload" href="assets/photos/hero-poster.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Estudio Doce","url":"https://estudiodoce.net/","areaServed":"San Juan, Argentina","address":{"@type":"PostalAddress","addressRegion":"San Juan","addressCountry":"AR"},"description":"Estudio audiovisual de comunicación empresarial para los sectores productivo, industrial y minero."}
 </script>
@@ -44,8 +46,8 @@
 <!-- HERO: tomas reales del reel 2025 -->
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
-    <img id="heroImg" src="assets/photos/hero-poster.jpg" alt="" fetchpriority="high">
-    <video id="heroVid" muted playsinline preload="none" data-src="assets/photos/hero.mp4" poster="assets/photos/hero-poster.jpg"></video>
+    <img id="heroImg" src="assets/photos/hero-poster.webp" alt="" width="960" height="540" fetchpriority="high" decoding="async">
+    <video id="heroVid" muted playsinline preload="none" data-src="assets/photos/hero.mp4" poster="assets/photos/hero-poster.webp"></video>
     <div class="shade"></div>
   </div>
   <span class="corner tl">/estudiodoce.</span><span class="corner tr">San Juan · 2026</span>
@@ -107,12 +109,12 @@
     <h2 class="rv">Del rajo a la sala de reuniones.</h2>
     <p class="sub rv">Cuadros de nuestro reel 2025. Cada proyecto empieza con una pregunta: ¿qué tiene que entender quien lo mira?</p>
     <div class="grid">
-      <figure class="tile t-big rv"><img loading="lazy" src="assets/photos/equipo.webp" alt="Equipo de Estudio Doce filmando a trabajadores con casco y chaleco en un sitio minero"><figcaption><b>Institucional minero</b><span>Rodaje en sitio, con inducción y EPP</span></figcaption></figure>
-      <figure class="tile rv"><img loading="lazy" src="assets/photos/planta.webp" alt="Planta de procesos industrial vista desde arriba"><figcaption><b>Planta de procesos</b><span>Cobertura industrial</span></figcaption></figure>
-      <figure class="tile rv"><img loading="lazy" src="assets/photos/cordillera.webp" alt="Cordillera nevada filmada con drone"><figcaption><b>Cordillera</b><span>Tomas aéreas con drone</span></figcaption></figure>
-      <figure class="tile rv"><img loading="lazy" src="assets/photos/render.webp" alt="Render 3D de un conjunto de edificios"><figcaption><b>Render 3D</b><span>Lanzamiento inmobiliario</span></figcaption></figure>
-      <figure class="tile rv"><img loading="lazy" src="assets/photos/terreno.webp" alt="Persona trabajando una lámina sobre tierra roja"><figcaption><b>Trabajo en terreno</b><span>Procesos contados de cerca</span></figcaption></figure>
-      <figure class="tile rv"><img loading="lazy" src="assets/photos/obra.webp" alt="Detalle de una ventana y muro de piedra"><figcaption><b>Obra y arquitectura</b><span>Detalle y materialidad</span></figcaption></figure>
+      <figure class="tile t-big rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/equipo-sm.webp" srcset="assets/photos/equipo-sm.webp 640w, assets/photos/equipo.webp 1200w" sizes="(max-width:960px) 100vw, 66vw" alt="Equipo de Estudio Doce filmando a trabajadores con casco y chaleco en un sitio minero"><figcaption><b>Institucional minero</b><span>Rodaje en sitio, con inducción y EPP</span></figcaption></figure>
+      <figure class="tile rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/planta-sm.webp" srcset="assets/photos/planta-sm.webp 640w, assets/photos/planta.webp 1200w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt="Planta de procesos industrial vista desde arriba"><figcaption><b>Planta de procesos</b><span>Cobertura industrial</span></figcaption></figure>
+      <figure class="tile rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/cordillera-sm.webp" srcset="assets/photos/cordillera-sm.webp 640w, assets/photos/cordillera.webp 1200w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt="Cordillera nevada filmada con drone"><figcaption><b>Cordillera</b><span>Tomas aéreas con drone</span></figcaption></figure>
+      <figure class="tile rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/render-sm.webp" srcset="assets/photos/render-sm.webp 640w, assets/photos/render.webp 1200w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt="Render 3D de un conjunto de edificios"><figcaption><b>Render 3D</b><span>Lanzamiento inmobiliario</span></figcaption></figure>
+      <figure class="tile rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/terreno-sm.webp" srcset="assets/photos/terreno-sm.webp 640w, assets/photos/terreno.webp 1200w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt="Persona trabajando una lámina sobre tierra roja"><figcaption><b>Trabajo en terreno</b><span>Procesos contados de cerca</span></figcaption></figure>
+      <figure class="tile rv"><img loading="lazy" decoding="async" width="1200" height="507" src="assets/photos/obra-sm.webp" srcset="assets/photos/obra-sm.webp 640w, assets/photos/obra.webp 1200w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt="Detalle de una ventana y muro de piedra"><figcaption><b>Obra y arquitectura</b><span>Detalle y materialidad</span></figcaption></figure>
     </div>
     <div class="reel-cta rv">
       <button class="btn btn-ghost btn-lg" id="openReel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver reel 2025</button>
@@ -150,14 +152,14 @@
       <a class="btn btn-acc btn-lg" href="app/proyecto.html?demo">Ver un portal de ejemplo</a>
     </div>
     <div class="phone rv" aria-hidden="true">
-      <div class="ph-top"><img src="assets/img/logo-blanco.png" alt=""><small>Mi proyecto</small></div>
+      <div class="ph-top"><img src="assets/img/logo-blanco.png" alt="" width="62" height="19" loading="lazy"><small>Mi proyecto</small></div>
       <div class="ph-body">
         <p class="ph-k">Minera Andina (ejemplo)</p>
         <p class="ph-t">Video institucional 2026</p>
         <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" id="ring"/></svg><b><span id="ringN">0</span>%</b></div>
         <div class="ph-card hl"><small>Esperando tu aprobación</small><b>Subtítulos en inglés</b><i>Revisar y aprobar</i></div>
         <div class="ph-card"><small>Próxima etapa</small><b>Primer corte para revisión</b></div>
-        <div class="ph-photo"><img src="assets/photos/cordillera.webp" alt=""><span>Toma de drone, jornada 2</span></div>
+        <div class="ph-photo"><img src="assets/photos/cordillera-sm.webp" alt="" loading="lazy" decoding="async" width="640" height="270"><span>Toma de drone, jornada 2</span></div>
       </div>
     </div>
   </div>
@@ -232,9 +234,9 @@
 
 <dialog id="reel" aria-label="Reel 2025 de Estudio Doce">
   <button class="x" id="closeReel" type="button" aria-label="Cerrar">×</button>
-  <video id="reelVid" controls playsinline preload="none" poster="assets/photos/hero-poster.jpg" data-src="https://estudiodoce.net/wp-content/uploads/2025/07/video-web.mp4"></video>
+  <video id="reelVid" controls playsinline preload="none" poster="assets/photos/hero-poster.webp" data-src="https://estudiodoce.net/wp-content/uploads/2025/07/video-web.mp4"></video>
 </dialog>
 
-<script src="assets/site.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
