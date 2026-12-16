@@ -13,10 +13,11 @@
 <meta property="og:title" content="Estudio Doce | Comunicación empresarial">
 <meta property="og:description" content="Video, identidad y redes para empresas del sector productivo, industrial y minero de San Juan.">
 <meta property="og:image" content="assets/photos/equipo.webp">
-<link rel="preload" href="assets/photos/hero-poster.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/photos/hero-poster-m.webp" as="image" fetchpriority="high" media="(max-width:620px)">
+<link rel="preload" href="assets/photos/hero-poster.webp" as="image" fetchpriority="high" media="(min-width:621px)">
 <link rel="preload" href="assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Estudio Doce","url":"https://estudiodoce.net/","areaServed":"San Juan, Argentina","address":{"@type":"PostalAddress","addressRegion":"San Juan","addressCountry":"AR"},"description":"Estudio audiovisual de comunicación empresarial para los sectores productivo, industrial y minero."}
 </script>
@@ -47,8 +48,8 @@
 <!-- HERO: tomas reales del reel 2025 -->
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
-    <img id="heroImg" src="assets/photos/hero-poster.webp" alt="" width="960" height="540" fetchpriority="high" decoding="async">
-    <video id="heroVid" muted playsinline preload="none" data-src="assets/photos/hero.mp4" poster="assets/photos/hero-poster.webp"></video>
+    <picture><source media="(max-width:620px)" srcset="assets/photos/hero-poster-m.webp"><img id="heroImg" src="assets/photos/hero-poster.webp" alt="" width="1600" height="636" fetchpriority="high" decoding="async"></picture>
+    <video id="heroVid" muted playsinline loop preload="none"></video>
     <div class="shade"></div>
   </div>
   <span class="corner tl">/estudiodoce.</span><span class="corner tr">San Juan · 2026</span>
@@ -62,7 +63,7 @@
     </div>
   </div>
   <ul class="hero-tags" aria-label="Lo que ves en el video">
-    <li>Cordillera</li><li>Planta</li><li>Terreno</li><li>Render 3D</li><li>Eventos</li><li>Equipo</li>
+    <li>Viñedos</li><li>Cordillera</li><li>Rajo</li><li>Maquinaria</li><li>Nieve</li><li>Dique</li><li>Equipo</li>
   </ul>
 </section>
 
@@ -238,6 +239,6 @@
   <video id="reelVid" controls playsinline preload="none" poster="assets/photos/hero-poster.webp" data-src="https://estudiodoce.net/wp-content/uploads/2025/07/video-web.mp4"></video>
 </dialog>
 
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>

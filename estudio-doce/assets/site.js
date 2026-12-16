@@ -10,25 +10,26 @@
   burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.hidden = !o; nav.classList.add('solid'); });
   mnav.addEventListener('click', e => { if (e.target.tagName === 'A') { burger.setAttribute('aria-expanded', 'false'); mnav.hidden = true; } });
 
-  /* hero: tomas reales del reel, se reproduce una vez y queda en el equipo */
+  /* hero: tomas reales de su reel 2025 en 4K, en movimiento. Cada pantalla baja su versión:
+     celular vertical 772x1372 (2 MB), computadora 2560 px (4,8 MB), pantallas grandes o retina 3456 px (7 MB).
+     El video empieza a bajar cuando la página ya cargó; mientras tanto se ve la portada. */
   const vid = $('#heroVid'), himg = $('#heroImg'), tags = $$('.hero-tags li');
-  const SEG = 3.3; // segundos por toma en hero.mp4: cordillera, planta, terreno, render, evento, equipo
+  const CUTS = [1.04, 2.04, 3.0, 3.76, 4.76, 5.76, 6.6];   // fin de cada toma: viñedos, cordillera, rajo, maquinaria, nieve, dique, equipo
   const setTag = i => tags.forEach((li, k) => li.classList.toggle('on', k === i));
-  const save = navigator.connection && navigator.connection.saveData;
-  const still = () => { himg.src = 'assets/photos/hero-last.webp'; setTag(5); };
+  const save = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
+  const still = () => { if (innerWidth > 620) himg.src = 'assets/photos/hero-last.webp'; setTag(6); };
+  const pick = () => innerWidth <= 620 ? 'hero-m.mp4' : (screen.width * (devicePixelRatio || 1) >= 3000 && innerWidth >= 1200 ? 'hero-k.mp4' : 'hero-d.mp4');
   if (reduce || save) { vid.remove(); still(); }
   else {
-    /* el video (390 KB) empieza a bajar recién cuando la página ya cargó, así no frena la primera pantalla */
     const start = () => {
-    vid.src = vid.dataset.src;
-    vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
-    vid.addEventListener('timeupdate', () => setTag(Math.min(5, Math.floor((vid.currentTime + .3) / SEG))));
-    vid.addEventListener('ended', () => setTag(5));
-    vid.addEventListener('error', () => { vid.remove(); still(); }, { once: true });
-    const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); still(); });
-    setTag(0);
+      vid.src = 'assets/photos/' + pick();
+      vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
+      vid.addEventListener('timeupdate', () => { const t = vid.currentTime; setTag(Math.max(0, CUTS.findIndex(c => t < c))); });
+      vid.addEventListener('error', () => { vid.remove(); still(); }, { once: true });
+      const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); still(); });
+      setTag(0);
     };
-    if (document.readyState === 'complete') setTimeout(start, 200); else addEventListener('load', () => setTimeout(start, 200), { once: true });
+    if (document.readyState === 'complete') setTimeout(start, 150); else addEventListener('load', () => setTimeout(start, 150), { once: true });
   }
 
   /* portal de ejemplo: el anillo cuenta hasta 57 */
