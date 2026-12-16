@@ -5,7 +5,7 @@ window.BRAND = {
   "short": "H&H Pro Construction",
   "key": "hhproconstruction",
   "initials": "HH",
-  "logo": "icons/logo.png",
+  "logo": "icons/logo.png?v=2",
   "tagline": {"es": "Siding y exteriores para casas a la medida", "en": "Siding and exteriors for custom homes"},
   "colors": {
     "accent": "#D7192A",
