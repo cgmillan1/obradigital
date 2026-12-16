@@ -1,0 +1,59 @@
+{
+  "name": "Bulldog Restoration & Construction",
+  "short": "Bulldog",
+  "key": "bulldog",
+  "initials": "BR",
+  "tagline": {
+    "es": "Restauración por fuego, agua y tormenta, y remodelaciones",
+    "en": "Fire, water & storm restoration and remodels"
+  },
+  "lang": "en",
+  "colors": {
+    "accent": "#F2553A",
+    "header": "#17191C"
+  },
+  "logo": "logo.png",
+  "services": [
+    {
+      "id": "water",
+      "es": "Daños por agua",
+      "en": "Water damage"
+    },
+    {
+      "id": "fire",
+      "es": "Fuego y humo",
+      "en": "Fire & smoke"
+    },
+    {
+      "id": "storm",
+      "es": "Daños por tormenta",
+      "en": "Storm damage"
+    },
+    {
+      "id": "remodel",
+      "es": "Remodelación",
+      "en": "Remodel"
+    },
+    {
+      "id": "finish",
+      "es": "Acabados",
+      "en": "Finish work"
+    },
+    {
+      "id": "other",
+      "es": "Otro",
+      "en": "Other"
+    }
+  ],
+  "panel_title": {
+    "es": "Centro de trabajos",
+    "en": "Job center"
+  },
+  "app_label": "Crew",
+  "description": "Jobs, crews, insurance claims and homeowner updates",
+  "phone": "(520) 252-3963",
+  "email": "info@restorewithbulldog.com",
+  "city": "Phoenix, Arizona",
+  "session_recording": false,
+  "sms_updates": true
+}
