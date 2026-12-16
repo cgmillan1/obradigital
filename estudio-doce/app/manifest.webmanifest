@@ -1,0 +1,19 @@
+{
+  "name": "Estudio Doce Equipo",
+  "short_name": "Estudio Doce",
+  "description": "Jobs, crews, insurance claims and homeowner updates",
+  "start_url": "admin.html",
+  "scope": "./",
+  "id": "admin.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

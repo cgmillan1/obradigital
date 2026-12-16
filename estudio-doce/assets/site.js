@@ -1,0 +1,68 @@
+/* Estudio Doce · demo de sitio: menú, video del hero, aparecer al hacer scroll, portal de ejemplo, formulario y reel. */
+(function () {
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* menú y barra fija */
+  const nav = $('#nav'), mbar = $('#mbar'), burger = $('#burger'), mnav = $('#mnav');
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > 40); mbar.classList.toggle('show', y > innerHeight * .7); };
+  addEventListener('scroll', onScroll, { passive: true });
+  burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.hidden = !o; nav.classList.add('solid'); });
+  mnav.addEventListener('click', e => { if (e.target.tagName === 'A') { burger.setAttribute('aria-expanded', 'false'); mnav.hidden = true; } });
+
+  /* aparecer al hacer scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* hero: tomas reales del reel, se reproduce una vez y queda en el equipo */
+  const vid = $('#heroVid'), himg = $('#heroImg'), tags = $$('.hero-tags li');
+  const SEG = 3.3; // segundos por toma en hero.mp4: cordillera, planta, terreno, render, evento, equipo
+  const setTag = i => tags.forEach((li, k) => li.classList.toggle('on', k === i));
+  const save = navigator.connection && navigator.connection.saveData;
+  const still = () => { himg.src = 'assets/photos/equipo.webp'; setTag(5); };
+  if (reduce || save) { vid.remove(); still(); }
+  else {
+    vid.src = vid.dataset.src;
+    vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
+    vid.addEventListener('timeupdate', () => setTag(Math.min(5, Math.floor((vid.currentTime + .3) / SEG))));
+    vid.addEventListener('ended', () => setTag(5));
+    vid.addEventListener('error', () => { vid.remove(); still(); }, { once: true });
+    const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); still(); });
+    setTag(0);
+  }
+
+  /* portal de ejemplo: el anillo cuenta hasta 57 */
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const pct = 57; $('#ring').style.strokeDashoffset = 314 * (1 - pct / 100);
+    const n = $('#ringN'), t0 = performance.now();
+    const tick = t => { const p = Math.min(1, (t - t0) / 2000); n.textContent = Math.round(pct * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    reduce ? (n.textContent = pct) : requestAnimationFrame(tick);
+  }), { threshold: .4 }).observe($('.phone'));
+
+  /* formulario: en la demo la consulta llega al panel del estudio (pestaña Leads) */
+  const f = $('#qform');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    [['q_name', v => v.trim().length > 1], ['q_phone', v => v.replace(/\D/g, '').length >= 10]].forEach(([id, test]) => {
+      const el = $('#' + id), good = test(el.value); el.closest('.fld').classList.toggle('err', !good); if (!good && ok) { el.focus(); ok = false; }
+    });
+    if (!ok) return;
+    const d = Object.fromEntries(new FormData(f));
+    const lead = { name: d.name.trim(), phone: d.phone.replace(/\D/g, ''), email: (d.email || '').trim(), city: 'San Juan', service: d.service, message: (d.company ? 'Empresa: ' + d.company.trim() + '. ' : '') + (d.message || '').trim(), lang: 'es' };
+    try { const k = 'doce-demo-newleads', a = JSON.parse(localStorage.getItem(k) || '[]'); a.push(lead); localStorage.setItem(k, JSON.stringify(a)); } catch (_) {}
+    $('#qok').hidden = false; $('#qok b').focus?.();
+  });
+
+  /* reel 2025 en una ventana */
+  const dlg = $('#reel'), rv = $('#reelVid');
+  $('#openReel').addEventListener('click', () => { if (!rv.src) rv.src = rv.dataset.src; dlg.showModal(); rv.play().catch(() => {}); });
+  const close = () => { rv.pause(); dlg.close(); };
+  $('#closeReel').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => rv.pause());
+  rv.addEventListener('error', () => { dlg.close(); location.hash = 'trabajos'; }, { once: true });
+
+  onScroll();
+})();
