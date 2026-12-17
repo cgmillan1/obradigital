@@ -7,7 +7,7 @@
   if (!q.has('demo')) return;
   if (/proyecto/.test(location.pathname) && !q.get('p')) { q.set('p', 'demo-token-1'); try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (_) {} }
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'doce-demo-db-v2', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'doce-demo-db-v3', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -18,7 +18,7 @@
     const U = { admin: 'u-admin', manager: 'u-manager', contractor: 'u-carlos' };
     const p1 = 'demo-p1', p2 = 'demo-p2', p3 = 'demo-p3', p4 = 'demo-p4';   // ids fijos para los videos de recorrido
     const db = {
-      settings: [{ owner: U.admin, company: B.name, contact_name: 'Producción (ejemplo)', phone: '2645550100', email: 'contacto@example.com', legal_name: 'Estudio Doce (ejemplo)', license_no: 'CUIT 30-00000000-0 (ejemplo)', address: 'San Juan, Argentina', warranty: 'Cada pieza incluye 2 rondas de cambios sin costo.', extra_terms: 'Precios sin IVA. Los derechos de uso de las piezas pasan al cliente al cancelar el saldo.', share_pct: 0, google_review_url: 'https://g.page/r/example/review', pay_link: '', pay_note: 'Transferencia o Mercado Pago' }],
+      settings: [{ owner: U.admin, company: B.name, contact_name: 'Producción', phone: '2645550100', email: 'estudiodoce.contacto@gmail.com', legal_name: 'Estudio Doce (ejemplo)', license_no: 'CUIT 30-00000000-0 (ejemplo)', address: 'Laprida 670 Oeste, San Juan', warranty: 'Cada pieza incluye 2 rondas de cambios sin costo.', extra_terms: 'Precios sin IVA. Los derechos de uso de las piezas pasan al cliente al cancelar el saldo.', share_pct: 0, google_review_url: 'https://g.page/r/example/review', pay_link: '', pay_note: 'Transferencia o Mercado Pago' }],
       team: [
         { user_id: U.admin, name: 'Dirección (ejemplo)', email: 'direccion@example.com', role: 'admin', active: true, created_at: now() },
         { user_id: U.manager, name: 'Productora (ejemplo)', email: 'produccion@example.com', role: 'manager', active: true, created_at: now() },

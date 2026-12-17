@@ -1,4 +1,4 @@
-/* Estudio Doce · demo de sitio: menú, video del hero, aparecer al hacer scroll, portal de ejemplo, formulario y reel. */
+/* Estudio Doce · demo de sitio (kit de marca 2026): menú, timecode REC, video del hero, aparecer al hacer scroll, portal de ejemplo, formulario y reel. */
 (function () {
   const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,12 +58,26 @@
 
   /* reel 2025 en una ventana */
   const dlg = $('#reel'), rv = $('#reelVid');
-  $('#openReel').addEventListener('click', () => { if (!rv.src) rv.src = rv.dataset.src; dlg.showModal(); rv.play().catch(() => {}); });
+  $$('[data-reel]').forEach(b => b.addEventListener('click', () => { if (!rv.src) rv.src = rv.dataset.src; dlg.showModal(); rv.play().catch(() => {}); }));
   const close = () => { rv.pause(); dlg.close(); };
   $('#closeReel').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   dlg.addEventListener('close', () => rv.pause());
   rv.addEventListener('error', () => { dlg.close(); location.hash = 'trabajos'; }, { once: true });
+
+  /* REC: el timecode del hero corre como el de una cámara (24 cuadros por segundo) */
+  const tc = $('#tc');
+  if (tc && !reduce) {
+    const t0 = performance.now(), p2 = n => String(n).padStart(2, '0');
+    let last = -1;
+    const run = now => {
+      const f = Math.floor((now - t0) / 1000 * 24) + 1;
+      if (f !== last) { last = f; const s = Math.floor(f / 24); tc.textContent = `${p2(Math.floor(s / 3600))}:${p2(Math.floor(s / 60) % 60)}:${p2(s % 60)}:${p2(f % 24)}`; }
+      if (scrollY < innerHeight) requestAnimationFrame(run);
+      else { const back = () => { if (scrollY < innerHeight) { removeEventListener('scroll', back); requestAnimationFrame(run); } }; addEventListener('scroll', back, { passive: true }); }
+    };
+    requestAnimationFrame(run);
+  }
 
   onScroll();
 })();

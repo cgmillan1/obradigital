@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = 'doce-news1';
+const VERSION = 'doce-kit1';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 /* Engine note: static files match their exact ?v= URL so a deploy is picked up at once. Keep when rerunning pwa_kit.py. */
@@ -45,11 +45,12 @@ const PRECACHE = [
   "demo-photos/render.webp",
   "demo-photos/retrato.webp",
   "demo-photos/terreno.webp",
-  "fonts/jost-latin-600-normal.woff2",
-  "fonts/jost-latin-700-normal.woff2",
-  "fonts/poppins-latin-400-normal.woff2",
-  "fonts/poppins-latin-500-normal.woff2",
-  "fonts/poppins-latin-600-normal.woff2"
+  "fonts/inter-latin-300-normal.woff2",
+  "fonts/inter-latin-400-normal.woff2",
+  "fonts/inter-latin-500-normal.woff2",
+  "fonts/inter-latin-600-normal.woff2",
+  "fonts/instrument-serif-latin-400-italic.woff2",
+  "fonts/jetbrains-mono-latin-500-normal.woff2"
 ];
 
 self.addEventListener('install', (e) => {

@@ -6,25 +6,17 @@ window.BRAND = {
   "initials": "ED",
   "logo": "icons/logo.png",
   "tagline": {
-    "es": "Comunicación empresarial · San Juan",
-    "en": "Comunicación empresarial · San Juan"
+    "es": "Comunicación audiovisual empresarial",
+    "en": "Comunicación audiovisual empresarial"
   },
   "colors": {
-    "accent": "#29B6C6",
-    "accent2": "#29B6C6",
-    "header": "#0B0D12"
+    "accent": "#F03C1E",
+    "accent2": "#F03C1E",
+    "header": "#0D1012"
   },
   "pdf": {
-    "dark": [
-      11,
-      13,
-      18
-    ],
-    "accent": [
-      41,
-      182,
-      198
-    ]
+    "dark": [13, 16, 18],
+    "accent": [240, 60, 30]
   },
   "services": [
     {

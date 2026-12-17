@@ -193,7 +193,7 @@
   }
   new MutationObserver(() => drawCharts()).observe(document.getElementById('app') || document.body, { childList: true });
   addEventListener('resize', () => { clearTimeout(drawCharts.t); drawCharts.t = setTimeout(drawCharts, 150); });
-  const SVC = { audiovisual: ['#2A63B8', 'Video institucional', 'Video institucional'], cobertura: ['#29B6C6', 'Cobertura en terreno', 'Cobertura en terreno'], eventos: ['#7A5CC2', 'Evento corporativo', 'Evento corporativo'], redes: ['#3E9E6E', 'Redes sociales', 'Redes sociales'], marca: ['#E08A2E', 'Identidad de marca', 'Identidad de marca'], web: ['#5B6B7F', 'Página web', 'Página web'], other: ['#8FA1B6', 'Otro', 'Otro'] };
+  const SVC = { audiovisual: ['#2A63B8', 'Video institucional', 'Video institucional'], cobertura: ['#F03C1E', 'Cobertura en terreno', 'Cobertura en terreno'], eventos: ['#7A5CC2', 'Evento corporativo', 'Evento corporativo'], redes: ['#3E9E6E', 'Redes sociales', 'Redes sociales'], marca: ['#E08A2E', 'Identidad de marca', 'Identidad de marca'], web: ['#5F6866', 'Página web', 'Página web'], other: ['#8FA1B6', 'Otro', 'Otro'] };
   /* filters the owner controls; stage and team drive the job list too */
   let counted = false;
   const F = { period: 6, svc: 'all' };
@@ -244,7 +244,7 @@
       <div class="dk"><span>${t('dActive')}</span><b data-count="${active.length}" data-plain>${active.length}</b><em class="mut">${active.map(b => b.project.service).filter((v, i, a) => a.indexOf(v) === i).map(k => `<i class="dot" style="background:${(SVC[k] || SVC.other)[0]}"></i>`).join('')}</em></div>
       ${CH.show ? `<div class="dc wide">${chartBox(Math.max(n, 3), B)}</div>` : `<button type="button" class="dc wide chshow" data-chshow><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>${t('chShow')}</button>`}
 
-      <div class="dc"><h3>${t('dStage')}</h3><div class="stack">${ST.map((k, i) => stc[i] ? `<i class="s-${k}" style="flex:${stc[i]}" title="${esc(t('st_' + k))}: ${stc[i]}"></i>` : '').join('') || '<i style="flex:1;background:#E4E1DA"></i>'}</div>
+      <div class="dc"><h3>${t('dStage')}</h3><div class="stack">${ST.map((k, i) => stc[i] ? `<i class="s-${k}" style="flex:${stc[i]}" title="${esc(t('st_' + k))}: ${stc[i]}"></i>` : '').join('') || '<i style="flex:1;background:#D3D7D3"></i>'}</div>
         <ul class="leg">${ST.map((k, i) => `<li><button type="button" data-jump="status:${k}" class="${X().pf === k ? 'on' : ''}"><i class="s-${k}"></i>${t('st_' + k)}<b>${stc[i]}</b></button></li>`).join('')}</ul>
       <h3 class="h3b">${t('dSvc')}</h3><ul class="hbars">${svc.length ? svc.map(([k, c]) => `<li><button type="button" data-jump="svc:${k}" class="${F.svc === k ? 'on' : ''}"><span>${SVC[k][es ? 2 : 1]}</span><div><i style="--w:${(c / smax * 100).toFixed(0)}%;background:${SVC[k][0]}"></i></div><b>${c}</b></button></li>`).join('') : `<li class="sub">·</li>`}</ul></div>
     </section>`;

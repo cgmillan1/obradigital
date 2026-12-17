@@ -4,13 +4,13 @@
   "key": "estudiodoce",
   "initials": "ED",
   "tagline": {
-    "es": "Comunicación empresarial · San Juan",
-    "en": "Comunicación empresarial · San Juan"
+    "es": "Comunicación audiovisual empresarial",
+    "en": "Comunicación audiovisual empresarial"
   },
   "lang": "es",
   "colors": {
-    "accent": "#29B6C6",
-    "header": "#0B0D12"
+    "accent": "#F03C1E",
+    "header": "#0D1012"
   },
   "logo": "logo.png",
   "services": [
@@ -57,7 +57,7 @@
   "app_label": "Equipo",
   "description": "Proyectos, rodajes, aprobaciones y clientes",
   "phone": "",
-  "email": "",
+  "email": "estudiodoce.contacto@gmail.com",
   "city": "San Juan, Argentina",
   "session_recording": false,
   "sms_updates": false
