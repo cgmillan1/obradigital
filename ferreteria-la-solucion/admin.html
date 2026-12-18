@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel · Ferretería La Solución</title>
+<meta name="claude:search" content="Panel de administración simple para el dueño de una ferretería: pedidos online con estados, calendario de entregas y devoluciones de alquiler, venta rápida de mostrador, carga de productos y stock, y conexiones recomendadas. Demo de backoffice o POS de ferretería.">
+<meta name="theme-color" content="#0B2A5B">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:#F4F6FA}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100dvh}
+.side{background:var(--azul);color:#fff;padding:18px 14px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:6px}
+.side .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}
+.side .brand img{width:44px;height:44px}
+.side .brand b{font-family:var(--display);font-style:italic;font-weight:900;font-size:20px;line-height:1;text-transform:uppercase}
+.side .brand small{display:block;color:var(--amarillo);font-weight:700;font-size:12px}
+.tab{display:flex;align-items:center;gap:12px;border:0;background:none;color:#c9d5ea;padding:12px;border-radius:12px;font-weight:600;text-align:left;position:relative;transition:background .2s,color .2s}
+.tab svg{width:22px;height:22px;flex:0 0 auto}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab[aria-current=page]{background:var(--amarillo);color:var(--azul)}
+.tab .cnt{margin-left:auto;background:var(--rojo);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.side .foot{margin-top:auto;font-size:13px;color:#c9d5ea;padding:8px}
+.side .foot a{color:var(--amarillo)}
+.main{padding:24px 28px 100px;max-width:1100px;width:100%;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h1{font-size:44px;margin:0}
+.top p{margin:2px 0 0;color:var(--texto-suave)}
+.panel{display:none;animation:pin .35s var(--ease)}
+.panel.on{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:16px;padding:16px;box-shadow:var(--sombra)}
+.kpi small{color:var(--texto-suave);font-weight:600}
+.kpi b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:38px;line-height:1.05}
+.kpi.am{background:var(--amarillo)}.kpi.am small{color:var(--azul)}
+.box{background:#fff;border-radius:16px;box-shadow:var(--sombra);padding:16px;margin-bottom:16px}
+.box h2{font-size:24px;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #eef0f3}
+.row:last-child{border-bottom:0}
+.row .ic{width:44px;height:44px;border-radius:12px;background:#FFF0A8;display:grid;place-items:center;flex:0 0 auto;color:var(--azul)}
+.row .ic.az{background:#dbe5f4}.row .ic.rj{background:#fbd9da}
+.row .ic svg{width:28px;height:28px}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tx small{color:var(--texto-suave)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.ord{background:#fff;border-radius:14px;box-shadow:var(--sombra);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:0;width:100%;text-align:left;transition:transform .2s var(--ease),box-shadow .2s}
+.ord:hover{transform:translateY(-2px);box-shadow:var(--sombra-2)}
+.ord .n{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px}
+.ord .who b{display:block}
+.ord .who small{color:var(--texto-suave)}
+.ord .r{text-align:right}
+.ord .r b{display:block;font-size:17px}
+.nuevo-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rojo);margin-right:6px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* calendario */
+.cal-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-h h2{margin:0;flex:1;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dn{font-size:12px;font-weight:700;color:var(--texto-suave);text-align:center;padding:4px}
+.dia{background:#fff;border:1.5px solid #eef0f3;border-radius:12px;min-height:92px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:border-color .2s}
+.dia:hover{border-color:var(--azul)}
+.dia.fuera{opacity:.4}
+.dia.hoy{border-color:var(--amarillo);box-shadow:inset 0 0 0 2px var(--amarillo)}
+.dia.sel{border-color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}
+.dia .d{font-weight:700;font-size:14px}
+.ev{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.ent{background:var(--azul);color:#fff}.ev.ret{background:var(--amarillo);color:var(--azul)}.ev.dev{background:var(--rojo);color:#fff}
+.legend{display:flex;gap:14px;font-size:13px;margin:10px 0;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px}
+/* productos */
+.prow .stk{display:flex;align-items:center;gap:6px}
+.stk button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--borde);background:#fff;font-size:18px;font-weight:700}
+.stk b{min-width:38px;text-align:center;font-size:17px}
+.stk b.low{color:var(--rojo)}
+/* vender */
+.pos{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{background:#fff;border:0;border-radius:14px;box-shadow:var(--sombra);padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s var(--ease)}
+.tile:active{transform:scale(.95)}
+.tile .ic{width:40px;height:40px;border-radius:10px;background:#FFF0A8;display:grid;place-items:center}
+.tile .ic svg{width:26px;height:26px}
+.tile b{font-size:13.5px;line-height:1.25}
+.tile span{font-weight:700}
+.ticket{position:sticky;top:16px}
+.ticket .tot{display:flex;justify-content:space-between;margin:6px 0}
+.ticket .big{font-family:var(--display);font-style:italic;font-weight:900;font-size:40px}
+.pago-m{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pago-m button{border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:10px 6px;font-weight:700;font-size:13px}
+.pago-m button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.tline{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 0;border-bottom:1px solid #eef0f3;font-size:14px}
+.tline .q{display:flex;align-items:center;gap:6px}
+.tline .q button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--borde);background:#fff;font-weight:700}
+/* conexiones */
+.cons{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.con{background:#fff;border-radius:16px;box-shadow:var(--sombra);padding:18px;display:flex;flex-direction:column;gap:8px}
+.con h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.con p{margin:0;color:var(--texto-suave);font-size:14.5px}
+.con .btn{align-self:flex-start;margin-top:auto}
+/* hoja de detalle */
+.velo{position:fixed;inset:0;background:rgba(11,42,91,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.hoja{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#F4F6FA;z-index:61;transform:translateX(102%);transition:transform .4s var(--ease);overflow:auto;box-shadow:var(--sombra-2)}
+.hoja.on{transform:none}
+.hoja-h{position:sticky;top:0;background:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--borde);z-index:2}
+.hoja-h h3{margin:0;font-size:30px}
+.hoja-b{padding:16px 20px 40px}
+.x{border:0;background:#eef0f3;width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1}
+.flujo{display:flex;gap:4px;margin:6px 0 14px}
+.flujo div{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--texto-suave)}
+.flujo div i{display:block;height:6px;border-radius:3px;background:var(--borde);margin-bottom:4px;transition:background .4s}
+.flujo div.on i{background:var(--verde)}
+.flujo div.cur{color:var(--azul)}
+.flujo div.cur i{background:var(--amarillo)}
+.acciones{display:grid;gap:8px;margin-top:12px}
+.ok-pop{position:fixed;inset:0;display:grid;place-items:center;z-index:90;pointer-events:none}
+.ok-pop div{background:var(--azul);color:#fff;border-radius:24px;padding:24px 32px;text-align:center;animation:pop .9s var(--ease) forwards}
+.ok-pop svg{width:64px;height:64px}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}20%{opacity:1;transform:scale(1.04)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+/* móvil */
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .top{flex-wrap:wrap}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pos>div{min-width:0}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:50;justify-content:space-around;gap:0}
+  .side .brand,.side .foot{display:none}
+  .tab{flex-direction:column;gap:2px;font-size:11px;padding:8px 4px;flex:1;align-items:center}
+  .tab .cnt{position:absolute;top:2px;right:10%;margin:0;font-size:10px;padding:0 6px}
+  .main{padding:16px 14px 110px}
+  .top h1{font-size:34px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .pos{grid-template-columns:1fr}
+  .ticket{position:static}
+  .cons{grid-template-columns:1fr}
+  .dia{min-height:64px;padding:4px}
+  .ev{font-size:0;height:6px;padding:0}
+  .ord{grid-template-columns:1fr auto}.ord .n{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Modo demo: todo es de ejemplo y se guarda solo en este navegador. <a href="index.html">Ver la tienda</a> · <a href="#" id="resetDemo">Reiniciar demo</a></div>
+<div class="app">
+  <nav class="side" aria-label="Secciones">
+    <div class="brand"><img src="img/icono-circulo.svg" alt=""><div><b>La Solución</b><small>Panel del dueño</small></div></div>
+    <button class="tab" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+    <button class="tab" data-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg>Pedidos<span class="cnt" id="cntNuevos" hidden></span></button>
+    <button class="tab" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Calendario</button>
+    <button class="tab" data-tab="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Vender</button>
+    <button class="tab" data-tab="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Productos</button>
+    <button class="tab" data-tab="conexiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 0 1 6 6l-1 1M13 18l-1 1a4 4 0 0 1-6-6l1-1"/></svg>Conexiones</button>
+    <div class="foot">Demo de <b>Obra Digital</b></div>
+  </nav>
+
+  <main class="main">
+    <section class="panel" id="p-inicio"></section>
+    <section class="panel" id="p-pedidos"></section>
+    <section class="panel" id="p-calendario"></section>
+    <section class="panel" id="p-vender"></section>
+    <section class="panel" id="p-productos"></section>
+    <section class="panel" id="p-conexiones"></section>
+  </main>
+</div>
+
+<div class="velo" id="velo"></div>
+<aside class="hoja" id="hoja" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

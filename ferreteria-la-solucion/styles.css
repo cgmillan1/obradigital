@@ -1,0 +1,68 @@
+/* Ferretería La Solución · estilos compartidos (tokens del kit de marca) */
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-900-italic.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --amarillo:#FFD200;--amarillo-oscuro:#F5B800;--azul:#0B2A5B;--azul-2:#13407f;--rojo:#D7141A;
+  --carpincho:#D98A35;--crema:#FFFBEA;--blanco:#fff;--texto-suave:#4A5873;--borde:#D9DEE7;--verde:#147a3d;
+  --r-sm:4px;--r-md:8px;--r-lg:16px;--pill:999px;
+  --sombra:0 1px 2px rgba(11,42,91,.06),0 8px 24px rgba(11,42,91,.08);
+  --sombra-2:0 2px 4px rgba(11,42,91,.08),0 18px 40px rgba(11,42,91,.16);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--azul);background:var(--crema);font-size:16px;line-height:1.5}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.display{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.2px;line-height:.95}
+.pico{width:56%;height:56%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--azul-2);outline-offset:2px;border-radius:6px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-md);padding:12px 18px;font-weight:700;line-height:1.2;text-decoration:none;transition:transform .15s var(--ease),background .2s,box-shadow .2s;min-height:44px}
+.btn:active{transform:scale(.97)}
+.btn-am{background:var(--amarillo);color:var(--azul);box-shadow:0 3px 0 var(--amarillo-oscuro)}
+.btn-am:hover{background:#ffdb33}
+.btn-az{background:var(--azul);color:#fff}
+.btn-az:hover{background:var(--azul-2)}
+.btn-rojo{background:var(--rojo);color:#fff}
+.btn-lin{background:#fff;color:var(--azul);border:2px solid var(--azul)}
+.btn-ghost{background:transparent;color:var(--azul);border:1px solid var(--borde)}
+.btn-sm{padding:8px 12px;min-height:36px;font-size:14px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* Insignias */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:var(--pill);padding:3px 10px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap}
+.b-rojo{background:var(--rojo);color:#fff}.b-az{background:var(--azul);color:#fff}.b-am{background:var(--amarillo);color:var(--azul)}
+.b-suave{background:#E8EEF7;color:var(--azul)}.b-verde{background:#DDF3E4;color:var(--verde)}.b-gris{background:#eef0f3;color:var(--texto-suave)}
+
+/* Campos */
+.campo{display:block;margin:0 0 12px}
+.campo>span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.in{width:100%;border:1.5px solid var(--borde);border-radius:var(--r-md);padding:11px 12px;background:#fff;min-height:44px;transition:border-color .2s,box-shadow .2s}
+.in:focus{outline:0;border-color:var(--azul);box-shadow:0 0 0 3px rgba(19,64,127,.15)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--azul);color:#fff;border-radius:var(--pill);padding:12px 20px;font-weight:600;z-index:90;box-shadow:var(--sombra-2);transition:transform .35s var(--ease);max-width:calc(100% - 32px);text-align:center}
+.toast{visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s var(--ease)}
+
+/* Franja de obra */
+.obra{height:14px;background:repeating-linear-gradient(-45deg,var(--azul) 0 12px,var(--amarillo) 12px 28px)}
+
+/* Aviso de demo */
+.demo-bar{background:var(--azul);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.demo-bar a{color:var(--amarillo);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
