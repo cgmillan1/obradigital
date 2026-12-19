@@ -151,7 +151,8 @@ body{background:#F4F6FA}
     <button class="tab" data-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 18H5z"/><path d="M9 7a3 3 0 0 0 6 0"/></svg>Pedidos<span class="cnt" id="cntNuevos" hidden></span></button>
     <button class="tab" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Calendario</button>
     <button class="tab" data-tab="vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Vender</button>
-    <button class="tab" data-tab="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Productos</button>
+    <button class="tab" data-tab="inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>Inventario<span class="cnt" id="cntBajo" hidden></span></button>
+    <button class="tab" data-tab="numeros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Números</button>
     <button class="tab" data-tab="conexiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6l1-1a4 4 0 0 1 6 6l-1 1M13 18l-1 1a4 4 0 0 1-6-6l1-1"/></svg>Conexiones</button>
     <div class="foot">Demo de <b>Obra Digital</b></div>
   </nav>
@@ -161,6 +162,8 @@ body{background:#F4F6FA}
     <section class="panel" id="p-pedidos"></section>
     <section class="panel" id="p-calendario"></section>
     <section class="panel" id="p-vender"></section>
+    <section class="panel" id="p-inventario"></section>
+    <section class="panel" id="p-numeros"></section>
     <section class="panel" id="p-productos"></section>
     <section class="panel" id="p-conexiones"></section>
   </main>
@@ -172,5 +175,6 @@ body{background:#F4F6FA}
 
 <script src="data.js"></script>
 <script src="admin.js"></script>
+<script src="inv.js"></script>
 </body>
 </html>

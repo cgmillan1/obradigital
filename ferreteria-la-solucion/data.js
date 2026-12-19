@@ -1,7 +1,7 @@
 /* Ferretería La Solución · datos y almacenamiento de la demo (todo en el navegador) */
 (function () {
   "use strict";
-  var KEY = "ls_demo_v1";
+  var KEY = "ls_demo_v2";
 
   var CATS = [
     { id: "herramientas", name: "Herramientas", icon: "drill" },
@@ -26,7 +26,7 @@
     { id: "p9", name: "Ladrillo hueco 12x18x33", cat: "construccion", icon: "brick", price: 690, stock: 2400, unit: "unidad" },
     { id: "p10", name: "Cal hidráulica 25 kg", cat: "construccion", icon: "bag", price: 7400, stock: 60, unit: "bolsa" },
     { id: "p11", name: "Lámpara LED 12 W luz fría", cat: "electricidad", icon: "bulb", price: 2900, stock: 200 },
-    { id: "p12", name: "Cable unipolar 2,5 mm (100 m)", cat: "electricidad", icon: "cable", price: 64900, stock: 14 },
+    { id: "p12", name: "Cable unipolar 2,5 mm (por metro)", cat: "electricidad", icon: "cable", price: 690, stock: 420, unit: "metro", um: "m" },
     { id: "p13", name: "Disyuntor diferencial 2x40 A", cat: "electricidad", icon: "switch", price: 42500, stock: 9 },
     { id: "p14", name: "Tomacorriente doble con tapa", cat: "electricidad", icon: "plug", price: 4800, stock: 75 },
     { id: "p15", name: "Canilla monocomando cocina", cat: "plomeria", icon: "faucet", price: 58900, stock: 7, tag: "Nuevo" },
@@ -39,8 +39,10 @@
     { id: "p22", name: "Enduido plástico 4 L", cat: "pintura", icon: "bucket", price: 14200, stock: 22 },
     { id: "p23", name: "Manguera reforzada 15 m", cat: "jardin", icon: "hose", price: 27900, stock: 19 },
     { id: "p24", name: "Pala ancha con mango", cat: "jardin", icon: "shovel", price: 19800, stock: 14 },
-    { id: "p25", name: "Tornillos autoperforantes (x100)", cat: "fijaciones", icon: "screw", price: 5900, stock: 80 },
-    { id: "p26", name: "Tarugos 8 mm (x100)", cat: "fijaciones", icon: "screw", price: 3900, stock: 110 },
+    { id: "p25", name: "Tornillo autoperforante 8 x 1/2\"", cat: "fijaciones", icon: "screw", price: 70, stock: 4200, unit: "unidad", qtyPrice: { min: 100, price: 55 } },
+    { id: "p26", name: "Tarugo nylon 8 mm", cat: "fijaciones", icon: "screw", price: 45, stock: 3000, unit: "unidad", qtyPrice: { min: 100, price: 35 } },
+    { id: "p27", name: "Cadena eslabón 4 mm (por metro)", cat: "fijaciones", icon: "cable", price: 3900, stock: 48.5, unit: "metro", um: "m" },
+    { id: "p28", name: "Clavos punta París 2\" (por kg)", cat: "fijaciones", icon: "screw", price: 6800, stock: 37.5, unit: "kg", um: "kg", tag: "Suelto" },
     // Alquiler: herramientas eléctricas
     { id: "r1", name: "Rotomartillo demoledor 1500 W", cat: "herramientas", icon: "drill", type: "alquiler", day: 18000, week: 90000, deposit: 60000, units: 2, tag: "Alquiler" },
     { id: "r2", name: "Hidrolavadora 2200 W", cat: "herramientas", icon: "hose", type: "alquiler", day: 15000, week: 75000, deposit: 40000, units: 3, tag: "Alquiler" },
@@ -58,6 +60,37 @@
     { id: "z2", name: "Barrios (3 a 8 km)", cost: 6500 },
     { id: "z3", name: "Alrededores (8 a 15 km)", cost: 11000 }
   ];
+
+  // Datos de gestión: costo, margen, código de barras, proveedor, ubicación y stock mínimo
+  var SUPPLIERS = [
+    { id: "s1", name: "Distribuidora Cuyo Herramientas (ejemplo)", phone: "11 5555-0201", cats: ["herramientas", "jardin"] },
+    { id: "s2", name: "Corralón Andino (ejemplo)", phone: "11 5555-0202", cats: ["construccion"] },
+    { id: "s3", name: "Eléctrica del Oeste (ejemplo)", phone: "11 5555-0203", cats: ["electricidad"] },
+    { id: "s4", name: "Sanitarios Norte (ejemplo)", phone: "11 5555-0204", cats: ["plomeria"] },
+    { id: "s5", name: "Pinturerías Mayoristas (ejemplo)", phone: "11 5555-0205", cats: ["pintura"] },
+    { id: "s6", name: "Bulonera Central (ejemplo)", phone: "11 5555-0206", cats: ["fijaciones"] }
+  ];
+  var AISLE = { herramientas: 1, jardin: 1, construccion: 2, electricidad: 3, plomeria: 4, pintura: 5, fijaciones: 6 };
+  function ean13(base12) { var s = 0; for (var i = 0; i < 12; i++) s += (+base12[i]) * (i % 2 ? 3 : 1); return base12 + ((10 - s % 10) % 10); }
+  (function enrich() {
+    var shelfN = {};
+    SEED_PRODUCTS.forEach(function (p, i) {
+      if (p.type === "alquiler") { p.cost = 0; return; }
+      p.margin = p.margin || 45;
+      p.cost = Math.round(p.price / (1 + p.margin / 100) * 100) / 100;
+      if (p.qtyPrice) p.qtyPrice.cost = p.cost;
+      p.barcode = ean13("779" + String(100000000 + i * 7919).slice(-9));
+      p.code = "LS-" + String(1000 + i);
+      p.supplier = SUPPLIERS.filter(function (s) { return s.cats.indexOf(p.cat) >= 0; })[0].id;
+      var a = AISLE[p.cat]; shelfN[a] = (shelfN[a] || 0) + 1;
+      p.loc = "Pasillo " + a + " · Estante " + "ABCDEF"[Math.floor((shelfN[a] - 1) / 2)];
+      p.min = p.um ? Math.round(p.stock * 0.3) : Math.max(3, Math.round(p.stock * 0.25));
+      p.um = p.um || "u";
+      p.priceDate = dayStr(-20 - (i % 15));
+    });
+    // Un par de productos por debajo del mínimo para que se vea el pedido sugerido
+    SEED_PRODUCTS.forEach(function (p) { if (p.id === "p13") p.stock = 2; if (p.id === "p16") p.stock = 14; if (p.id === "p20") p.stock = 6; });
+  })();
   var BIG_SHIPPING = 15000; // flete para máquinas grandes, ida
   var SLOTS = ["9 a 12 h", "12 a 15 h", "15 a 18 h"];
 
@@ -68,13 +101,13 @@
 
   function seedOrders() {
     var P = {}; SEED_PRODUCTS.forEach(function (p) { P[p.id] = p; });
-    function it(id, qty) { var p = P[id]; return { pid: id, name: p.name, qty: qty, price: p.price, type: "venta" }; }
+    function it(id, qty) { var p = P[id]; return { pid: id, name: p.name, qty: qty, price: p.price, cost: p.cost, type: "venta" }; }
     function rent(id, from, days) {
       var p = P[id]; var r = rentalPrice(p, days);
       return { pid: id, name: p.name, qty: 1, price: r, type: "alquiler", from: dayStr(from), to: dayStr(from + days), days: days, deposit: p.deposit };
     }
     var list = [
-      { n: 1041, c: ["Martín Gómez (ejemplo)", "11 5555-0141", "martin@ejemplo.com"], items: [it("p1", 1), it("p25", 2)], f: "delivery", zone: "z2", addr: "Av. San Martín 1234 (ejemplo)", date: 0, slot: 0, status: "nuevo", ago: 0.3 },
+      { n: 1041, c: ["Martín Gómez (ejemplo)", "11 5555-0141", "martin@ejemplo.com"], items: [it("p1", 1), it("p25", 100)], f: "delivery", zone: "z2", addr: "Av. San Martín 1234 (ejemplo)", date: 0, slot: 0, status: "nuevo", ago: 0.3 },
       { n: 1040, c: ["Lucía Fernández (ejemplo)", "11 5555-0140", "lucia@ejemplo.com"], items: [it("p19", 2), it("p20", 2), it("p21", 3)], f: "retiro", date: 0, slot: 1, status: "preparando", ago: 2 },
       { n: 1039, c: ["Constructora Sur (ejemplo)", "11 5555-0139", "obras@ejemplo.com"], items: [rent("r5", 0, 7), it("p7", 20)], f: "delivery", zone: "z3", addr: "Lote 14, Barrio Los Álamos (ejemplo)", date: 0, slot: 0, status: "en_camino", ago: 20 },
       { n: 1038, c: ["Jorge Ruiz (ejemplo)", "11 5555-0138", "jorge@ejemplo.com"], items: [rent("r2", -2, 2)], f: "retiro", date: -2, slot: 0, status: "alquilado", ago: 50 },
@@ -98,11 +131,47 @@
   }
 
   function seedSales() {
+    var r = 7; function rnd() { r = (r * 16807) % 2147483647; return (r - 1) / 2147483646; }
+    var venta = SEED_PRODUCTS.filter(function (p) { return p.type !== "alquiler"; });
+    var weights = { p7: 5, p11: 4, p25: 5, p26: 4, p28: 4, p12: 4, p17: 3, p4: 2, p21: 3, p20: 2, p14: 3, p9: 3, p3: 1, p1: 1 };
+    var pool = []; venta.forEach(function (p) { for (var k = 0; k < (weights[p.id] || 1); k++) pool.push(p); });
+    var methods = ["Efectivo", "Efectivo", "Débito", "Mercado Pago QR", "Mercado Pago QR", "Transferencia", "Crédito"];
+    var out = [], id = 1;
+    for (var d = -30; d <= 0; d++) {
+      var date = new Date(); date.setDate(date.getDate() + d);
+      if (date.getDay() === 0) continue; // domingo cerrado
+      var n = d === 0 ? 4 : 7 + Math.floor(rnd() * 10);
+      for (var k = 0; k < n; k++) {
+        var lines = 1 + Math.floor(rnd() * 3), items = [], seen = {};
+        for (var j = 0; j < lines; j++) {
+          var p = pool[Math.floor(rnd() * pool.length)]; if (seen[p.id]) continue; seen[p.id] = 1;
+          var q = p.um === "m" ? 5 + Math.floor(rnd() * 20) : p.um === "kg" ? Math.round((0.5 + rnd() * 2.5) * 2) / 2 : p.qtyPrice ? 20 + Math.floor(rnd() * 120) : p.cat === "construccion" ? 1 + Math.floor(rnd() * 10) : 1 + Math.floor(rnd() * 3);
+          var unit = p.qtyPrice && q >= p.qtyPrice.min ? p.qtyPrice.price : p.price;
+          items.push({ pid: p.id, name: p.name, qty: q, price: unit, cost: p.cost });
+        }
+        var hour = 8 + Math.floor(rnd() * 11), min = Math.floor(rnd() * 60);
+        var t = new Date(date); t.setHours(d === 0 ? Math.min(hour, new Date().getHours() - 1 < 8 ? 9 : new Date().getHours() - 1) : hour, min, 0, 0);
+        var total = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        out.push({ id: "s" + (id++), created: t.toISOString(), items: items, total: Math.round(total), method: methods[Math.floor(rnd() * methods.length)], customer: "c0", paid: Math.round(total) });
+      }
+    }
+    // dos ventas fiadas
+    out.push({ id: "s" + (id++), created: new Date(Date.now() - 6 * 86400e3).toISOString(), items: [{ pid: "p12", name: "Cable unipolar 2,5 mm (por metro)", qty: 100, price: 690, cost: byIdSeed("p12").cost }, { pid: "p13", name: "Disyuntor diferencial 2x40 A", qty: 1, price: 38250, cost: byIdSeed("p13").cost }], total: 107250, method: "Cuenta corriente", customer: "c2", paid: 20000 });
+    out.push({ id: "s" + (id++), created: new Date(Date.now() - 19 * 86400e3).toISOString(), items: [{ pid: "p19", name: "Látex interior blanco 20 L", qty: 1, price: 96500, cost: byIdSeed("p19").cost }], total: 96500, method: "Cuenta corriente", customer: "c3", paid: 0 });
+    return out.sort(function (a, b) { return a.created < b.created ? 1 : -1; });
+  }
+  function byIdSeed(id) { return SEED_PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
+  function seedCustomers() {
     return [
-      { id: "s1", created: new Date(Date.now() - 1.2 * 3600e3).toISOString(), items: [{ pid: "p4", name: "Martillo carpintero 27 mm", qty: 1, price: 12400 }, { pid: "p26", name: "Tarugos 8 mm (x100)", qty: 2, price: 3900 }], total: 20200, method: "Efectivo" },
-      { id: "s2", created: new Date(Date.now() - 3.5 * 3600e3).toISOString(), items: [{ pid: "p7", name: "Cemento Portland 50 kg", qty: 10, price: 11200 }], total: 112000, method: "Mercado Pago QR" },
-      { id: "s3", created: new Date(Date.now() - 26 * 3600e3).toISOString(), items: [{ pid: "p11", name: "Lámpara LED 12 W luz fría", qty: 10, price: 2900 }], total: 29000, method: "Débito" }
+      { id: "c0", name: "Consumidor final", gremio: 0 },
+      { id: "c1", name: "Constructora Sur (ejemplo)", phone: "11 5555-0139", gremio: 10, limit: 1500000, moves: [] },
+      { id: "c2", name: "Raúl, electricista (ejemplo)", phone: "11 5555-0301", gremio: 10, limit: 300000, moves: [{ date: new Date(Date.now() - 6 * 86400e3).toISOString(), type: "venta", amount: 87250, ref: "Venta mostrador" }] },
+      { id: "c3", name: "Carlos, vecino (ejemplo)", phone: "11 5555-0302", gremio: 0, limit: 100000, moves: [{ date: new Date(Date.now() - 19 * 86400e3).toISOString(), type: "venta", amount: 96500, ref: "Venta mostrador" }, { date: new Date(Date.now() - 9 * 86400e3).toISOString(), type: "pago", amount: 40000, ref: "Pagó en efectivo" }] }
     ];
+  }
+  function seedExpenses() {
+    function e(d, cat, amount, note) { return { id: "g" + d + cat.length, date: dayStr(d), cat: cat, amount: amount, note: note }; }
+    return [e(-28, "Alquiler del local", 450000, "Diciembre (ejemplo)"), e(-22, "Luz", 68000, "Factura bimestral (ejemplo)"), e(-15, "Sueldos", 520000, "Ayudante de mostrador (ejemplo)"), e(-9, "Fletes", 35000, "Retiro en corralón (ejemplo)"), e(-4, "Internet y teléfono", 28000, "(ejemplo)"), e(-2, "Otros", 12500, "Bolsas y cinta (ejemplo)")];
   }
 
   function rentalPrice(p, days) {
@@ -124,7 +193,7 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* almacenamiento no disponible: la demo sigue en memoria */ } }
   function reset(silent) {
-    state = { v: 1, products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), nextN: 1042 };
+    state = { v: 2, products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), customers: seedCustomers(), expenses: seedExpenses(), suppliers: JSON.parse(JSON.stringify(SUPPLIERS)), moves: [], counts: [{ id: "k1", date: dayStr(-7), zone: "Pasillo 3", items: 3, diffValue: -4800, note: "Faltaban 2 tomacorrientes" }], labelsPrinted: dayStr(-10), nextN: 1042 };
     save();
     if (!silent) location.reload();
   }
@@ -133,6 +202,9 @@
   function money(n) {
     return "$ " + Math.round(n).toLocaleString("es-AR");
   }
+  function qtyFmt(q, um) { return um === "m" ? (+q).toLocaleString("es-AR") + " m" : um === "kg" ? (+q).toLocaleString("es-AR") + " kg" : String(+q); }
+  function unitPrice(p, q) { return p.qtyPrice && q >= p.qtyPrice.min ? p.qtyPrice.price : p.price; }
+  function priceFromCost(cost, margin, round) { round = round || 10; return Math.max(round, Math.round(cost * (1 + margin / 100) / round) * round); }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
@@ -167,9 +239,10 @@
   }
 
   window.LS = {
+    KEY: KEY, SUPPLIERS: SUPPLIERS,
     CATS: CATS, ZONES: ZONES, SLOTS: SLOTS, BIG_SHIPPING: BIG_SHIPPING,
     load: load, save: save, reset: reset, byId: byId, get state() { return state || load(); },
-    money: money, esc: esc, icon: icon, rentalPrice: rentalPrice, shippingFor: shippingFor, dayStr: dayStr,
+    money: money, esc: esc, qtyFmt: qtyFmt, unitPrice: unitPrice, priceFromCost: priceFromCost, ean13: ean13, icon: icon, rentalPrice: rentalPrice, shippingFor: shippingFor, dayStr: dayStr,
     statusLabel: {
       nuevo: "Nuevo", preparando: "Preparando", listo: "Listo para retirar", en_camino: "En camino",
       entregado: "Entregado", alquilado: "Alquilado (afuera)", devuelto: "Devuelto", cancelado: "Cancelado"

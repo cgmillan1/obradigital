@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var S = LS.load();
+  Object.defineProperty(window, "__S", { get: function () { return S; } });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var money = LS.money, esc = LS.esc, icon = LS.icon, L = LS.statusLabel;
@@ -53,7 +54,7 @@
     var afuera = S.orders.filter(function (o) { return o.status === "alquilado"; });
     var vuelven = [];
     S.orders.forEach(function (o) { if (o.status === "alquilado") o.items.forEach(function (i) { if (i.type === "alquiler" && i.to <= today) vuelven.push({ o: o, i: i }); }); });
-    var bajo = S.products.filter(function (p) { return p.type !== "alquiler" && p.stock <= 8; });
+    var bajo = S.products.filter(function (p) { return p.type !== "alquiler" && p.stock <= (p.min || 0); });
     var h = '<div class="top"><div><h1 class="display">¡Buen día!</h1><p>' + cap(fmtDate(today, true)) + '</p></div><button class="btn btn-am" data-go="vender">+ Registrar venta</button></div>';
     h += '<div class="kpis"><div class="kpi am"><small>Vendido hoy</small><b data-count="' + ventasHoy + '">' + money(ventasHoy) + '</b></div><div class="kpi"><small>Pedidos nuevos</small><b>' + nuevos.length +
       '</b></div><div class="kpi"><small>Entregas y retiros hoy</small><b>' + hoyEnt.length + '</b></div><div class="kpi"><small>Alquileres afuera</small><b>' + afuera.length + "</b></div></div>";
@@ -63,7 +64,7 @@
       .concat(vuelven.map(function (x) { return row(x.o, "az", "Vuelve: " + x.i.name, x.o.customer.name + " · " + (x.i.to < today ? "atrasado desde el " + fmtDate(x.i.to) : "hoy")); }));
     h += tareas.length ? tareas.join("") : '<p style="color:var(--texto-suave)">Nada pendiente. ¡A tomar unos mates!</p>';
     h += "</div>";
-    if (bajo.length) h += '<div class="box"><h2 class="display">Poco stock</h2>' + bajo.map(function (p) { return '<div class="row"><div class="ic">' + icon(p.icon, "") + '</div><div class="tx"><b>' + esc(p.name) + "</b><small>Quedan " + p.stock + '</small></div><button class="btn btn-ghost btn-sm" data-go="productos">Reponer</button></div>'; }).join("") + "</div>";
+    if (bajo.length) h += '<div class="box"><h2 class="display">Poco stock</h2>' + bajo.map(function (p) { return '<div class="row"><div class="ic">' + icon(p.icon, "") + '</div><div class="tx"><b>' + esc(p.name) + "</b><small>Quedan " + LS.qtyFmt(p.stock, p.um) + " · mínimo " + LS.qtyFmt(p.min, p.um) + '</small></div><button class="btn btn-ghost btn-sm" data-go="inventario">Pedir</button></div>'; }).join("") + "</div>";
     $("#p-inicio").innerHTML = h;
   };
   function row(o, cls, title, sub) {
@@ -172,47 +173,6 @@
     $$(".dia").forEach(function (b) { b.onclick = function () { selDay = b.dataset.day; render.calendario(); }; });
   };
 
-  /* ---------- Vender (mostrador) ---------- */
-  var ticket = [], pagoM = "Efectivo", posQ = "";
-  render.vender = function () {
-    var list = S.products.filter(function (p) { return p.type !== "alquiler" && (!posQ || p.name.toLowerCase().indexOf(posQ) >= 0); });
-    var hoy = S.sales.filter(function (s) { return s.created.slice(0, 10) === today; });
-    var h = '<div class="top"><div><h1 class="display">Vender</h1><p>Para lo que se vende en el mostrador. Tocá los productos y registrá la venta. El stock se descuenta solo.</p></div></div>';
-    h += '<div class="pos"><div><input class="in" id="posQ" type="search" placeholder="Buscar producto" value="' + esc(posQ) + '" style="margin-bottom:12px"><div class="tiles">' +
-      list.map(function (p) { return '<button class="tile" data-tp="' + p.id + '"' + (p.stock <= 0 ? " disabled style=\"opacity:.4\"" : "") + '><span class="ic">' + icon(p.icon, "") + "</span><b>" + esc(p.name) + "</b><span>" + money(p.price) + '</span><small style="color:var(--texto-suave)">Stock ' + p.stock + "</small></button>"; }).join("") + "</div></div>";
-    var tot = ticket.reduce(function (s, t) { return s + t.price * t.qty; }, 0);
-    h += '<div class="ticket box"><h2 class="display">Venta</h2>' + (ticket.length ? ticket.map(function (t) {
-      return '<div class="tline"><span><b>' + esc(t.name) + "</b><br>" + money(t.price) + '</span><span class="q"><button data-tm="' + t.pid + '" aria-label="Quitar uno">−</button><b>' + t.qty + '</b><button data-tpl="' + t.pid + '" aria-label="Sumar uno">+</button></span></div>';
-    }).join("") : '<p style="color:var(--texto-suave)">Tocá un producto para sumarlo.</p>') +
-      '<div class="tot"><span>Total</span></div><div class="big">' + money(tot) + "</div>" +
-      '<div class="pago-m">' + ["Efectivo", "Débito", "Crédito", "Mercado Pago QR", "Transferencia"].map(function (m) { return '<button data-pm="' + m + '" aria-pressed="' + (m === pagoM) + '">' + m + "</button>"; }).join("") + "</div>" +
-      '<button class="btn btn-am btn-block" id="regVenta"' + (ticket.length ? "" : " disabled") + ' style="font-size:17px">Registrar venta</button>' +
-      (ticket.length ? '<button class="btn btn-ghost btn-block btn-sm" id="limpiar" style="margin-top:6px">Vaciar</button>' : "") + "</div></div>";
-    h += '<div class="box"><h2 class="display">Ventas de mostrador de hoy</h2>' + (hoy.length ? hoy.map(function (s) {
-      return '<div class="row"><div class="ic">' + icon("bag", "") + '</div><div class="tx"><b>' + esc(s.items.map(function (i) { return (i.qty > 1 ? i.qty + " × " : "") + i.name; }).join(", ")) + "</b><small>" + fmtTime(s.created) + " · " + esc(s.method) + "</small></div><b>" + money(s.total) + "</b></div>";
-    }).join("") : '<p style="color:var(--texto-suave)">Todavía no hay ventas de mostrador hoy.</p>') + "</div>";
-    $("#p-vender").innerHTML = h;
-    var q = $("#posQ"); q.oninput = function () { posQ = q.value.trim().toLowerCase(); var pos = q.selectionStart; render.vender(); var n = $("#posQ"); n.focus(); n.setSelectionRange(pos, pos); };
-  };
-  $("#p-vender").addEventListener("click", function (e) {
-    var t = e.target.closest("[data-tp],[data-tm],[data-tpl],[data-pm],#regVenta,#limpiar"); if (!t) return;
-    if (t.dataset.tp || t.dataset.tpl) {
-      var id = t.dataset.tp || t.dataset.tpl, p = LS.byId(id), l = ticket.filter(function (x) { return x.pid === id; })[0];
-      if ((l ? l.qty : 0) >= p.stock) { toast("No hay más stock"); return; }
-      if (l) l.qty++; else ticket.push({ pid: id, name: p.name, qty: 1, price: p.price });
-      if (t.animate && !reduce) t.animate([{ transform: "scale(.94)" }, { transform: "scale(1)" }], { duration: 180 });
-    } else if (t.dataset.tm) { var m = ticket.filter(function (x) { return x.pid === t.dataset.tm; })[0]; m.qty--; if (!m.qty) ticket = ticket.filter(function (x) { return x !== m; }); }
-    else if (t.dataset.pm) pagoM = t.dataset.pm;
-    else if (t.id === "limpiar") ticket = [];
-    else if (t.id === "regVenta") {
-      var tot = ticket.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
-      ticket.forEach(function (x) { var p = LS.byId(x.pid); p.stock = Math.max(0, p.stock - x.qty); });
-      S.sales.unshift({ id: "s" + Date.now(), created: new Date().toISOString(), items: ticket, total: tot, method: pagoM });
-      LS.save(); ticket = []; pop("Venta de " + money(tot) + " registrada");
-    }
-    render.vender();
-  });
-
   /* ---------- Productos ---------- */
   var prodQ = "", prodT = "venta";
   render.productos = function () {
@@ -249,27 +209,48 @@
         '<label class="campo"><span>Depósito en garantía</span><input class="in" name="deposit" type="number" min="0" inputmode="numeric" value="' + (p.deposit || "") + '"></label><label class="campo"><span>Cuántas unidades tenés</span><input class="in" name="units" type="number" min="1" inputmode="numeric" value="' + (p.units || 1) + '"></label></div>' +
         '<label class="campo" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="big"' + (p.big ? " checked" : "") + "> <span style=\"margin:0\">Máquina grande (lleva flete)</span></label>";
     } else {
-      h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo"><span>Precio</span><input class="in" name="price" type="number" min="0" inputmode="numeric" value="' + (p.price || "") + '"></label><label class="campo"><span>Stock</span><input class="in" name="stock" type="number" min="0" inputmode="numeric" value="' + (p.stock || 0) + '"></label></div>';
+      var sup = LS.state.suppliers || LS.SUPPLIERS;
+      h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+        '<label class="campo"><span>Costo (lo que te sale)</span><input class="in" name="cost" type="number" min="0" step="any" inputmode="decimal" value="' + (p.cost || "") + '"></label>' +
+        '<label class="campo"><span>Margen %</span><input class="in" name="margin" type="number" min="0" step="any" inputmode="decimal" value="' + (p.margin != null ? p.margin : 45) + '"></label>' +
+        '<label class="campo"><span>Precio de venta</span><input class="in" name="price" type="number" min="0" step="any" inputmode="decimal" value="' + (p.price || "") + '"></label>' +
+        '<label class="campo"><span>Se vende por</span><select class="in" name="um"><option value="u"' + (p.um !== "m" && p.um !== "kg" ? " selected" : "") + '>Unidad</option><option value="m"' + (p.um === "m" ? " selected" : "") + '>Metro</option><option value="kg"' + (p.um === "kg" ? " selected" : "") + '>Kilo</option></select></label>' +
+        '<label class="campo"><span>Stock actual</span><input class="in" name="stock" type="number" min="0" step="any" inputmode="decimal" value="' + (p.stock || 0) + '"></label>' +
+        '<label class="campo"><span>Stock mínimo (avisa)</span><input class="in" name="min" type="number" min="0" step="any" inputmode="decimal" value="' + (p.min || 0) + '"></label>' +
+        '<label class="campo"><span>Código de barras</span><input class="in" name="barcode" inputmode="numeric" value="' + esc(p.barcode || "") + '" placeholder="Escanealo o escribilo"></label>' +
+        '<label class="campo"><span>Ubicación</span><input class="in" name="loc" value="' + esc(p.loc || "") + '" placeholder="Pasillo 2 · Estante B"></label></div>' +
+        '<label class="campo"><span>Proveedor</span><select class="in" name="supplier">' + sup.map(function (s) { return '<option value="' + s.id + '"' + (s.id === p.supplier ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + "</select></label>" +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo"><span>Precio por cantidad: desde</span><input class="in" name="qmin" type="number" min="0" inputmode="numeric" value="' + (p.qtyPrice ? p.qtyPrice.min : "") + '" placeholder="Ej: 100"></label><label class="campo"><span>a cuánto c/u</span><input class="in" name="qprice" type="number" min="0" step="any" inputmode="decimal" value="' + (p.qtyPrice ? p.qtyPrice.price : "") + '"></label></div>';
     }
     h += '<label class="campo"><span>Etiqueta (opcional)</span><input class="in" name="tag" value="' + esc(p.tag || "") + '" placeholder="Oferta, Nuevo, Más vendido"></label>';
     h += '<div class="campo"><span>Dibujo (en la versión real se sube la foto del producto)</span><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(52px,1fr))">' + iconOpts.map(function (ic) { return '<button type="button" class="tile" data-ic="' + ic + '" aria-pressed="' + (ic === p.icon) + '" style="align-items:center;padding:8px;' + (ic === p.icon ? "outline:3px solid var(--azul)" : "") + '"><span class="ic">' + icon(ic, "") + "</span></button>"; }).join("") + "</div></div>";
     h += '<button class="btn btn-am btn-block" type="submit" style="font-size:17px">Guardar</button>' + (id ? '<button type="button" class="btn btn-ghost btn-block" id="borrarP" style="margin-top:8px">Quitar de la tienda</button>' : "") + "</form></div>";
     var hoja = $("#hoja"); hoja.innerHTML = h; hoja.classList.add("on"); hoja.setAttribute("aria-hidden", "false"); $("#velo").classList.add("on");
     var draft = JSON.parse(JSON.stringify(p));
-    function grab() { var f = $("#fp"); ["name", "cat", "price", "stock", "day", "week", "deposit", "units", "tag"].forEach(function (k) { if (f[k]) draft[k] = f[k].type === "number" ? +f[k].value : f[k].value; }); if (f.big) draft.big = f.big.checked; }
+    function grab() {
+      var f = $("#fp");
+      ["name", "cat", "price", "stock", "day", "week", "deposit", "units", "tag", "cost", "margin", "min", "barcode", "loc", "supplier", "um"].forEach(function (k) { if (f[k]) draft[k] = f[k].type === "number" ? +f[k].value : f[k].value; });
+      if (f.big) draft.big = f.big.checked;
+      if (f.qmin) { if (+f.qmin.value > 1 && +f.qprice.value > 0) draft.qtyPrice = { min: +f.qmin.value, price: +f.qprice.value }; else delete draft.qtyPrice; }
+    }
     $$("[data-ty]", hoja).forEach(function (b) { b.onclick = function () { grab(); draft.type = b.dataset.ty === "alquiler" ? "alquiler" : undefined; editProduct(id, draft); }; });
     $$("[data-ic]", hoja).forEach(function (b) { b.onclick = function () { grab(); draft.icon = b.dataset.ic; $$("[data-ic]", hoja).forEach(function (x) { x.style.outline = x === b ? "3px solid var(--azul)" : ""; }); }; });
+    var fpf = $("#fp");
+    function autoPrice() { if (fpf.cost && +fpf.cost.value > 0) { fpf.price.value = LS.priceFromCost(+fpf.cost.value, +fpf.margin.value || 0, +fpf.cost.value < 200 ? 1 : 10); } }
+    function autoMargin() { if (fpf.cost && +fpf.cost.value > 0 && +fpf.price.value > 0) fpf.margin.value = Math.round((fpf.price.value / fpf.cost.value - 1) * 1000) / 10; }
+    if (fpf.cost) { fpf.cost.addEventListener("input", autoPrice); fpf.margin.addEventListener("input", autoPrice); fpf.price.addEventListener("input", autoMargin); }
     $("#fp").onsubmit = function (e) {
       e.preventDefault(); grab();
       if (draft.name.trim().length < 3) { toast("Escribí el nombre del producto"); return; }
       if (draft.type === "alquiler" ? !(draft.day > 0) : !(draft.price > 0)) { toast("Poné el precio"); return; }
+      if (draft.type !== "alquiler") { var orig = LS.byId(draft.id); if (!orig || orig.price !== draft.price) draft.priceDate = LS.dayStr(0); if (!draft.code) draft.code = "LS-" + String(Date.now()).slice(-5); }
       if (draft.type === "alquiler") { if (!draft.week) draft.week = draft.day * 5; if (!draft.units) draft.units = 1; if (!draft.tag) draft.tag = draft.big ? "Máquina grande" : "Alquiler"; }
       else if (draft.tag === "") delete draft.tag;
       var ex = LS.byId(draft.id);
-      if (ex) Object.assign(ex, draft); else S.products.unshift(draft);
-      LS.save(); closeHoja(); prodT = draft.type === "alquiler" ? "alquiler" : "venta"; render.productos(); pop(ex ? "Producto guardado" : "Producto agregado a la tienda");
+      if (ex) Object.assign(ex, draft); else LS.state.products.unshift(draft);
+      LS.save(); closeHoja(); prodT = draft.type === "alquiler" ? "alquiler" : "venta"; (render[current] || render.productos)(); pop(ex ? "Producto guardado" : "Producto agregado a la tienda");
     };
-    var b = $("#borrarP"); if (b) b.onclick = function () { twice(b, "Tocá de nuevo para quitarlo", function () { S.products = S.products.filter(function (x) { return x.id !== p.id; }); LS.save(); closeHoja(); render.productos(); toast("Producto quitado"); }); };
+    var b = $("#borrarP"); if (b) b.onclick = function () { twice(b, "Tocá de nuevo para quitarlo", function () { LS.state.products.splice(LS.state.products.indexOf(LS.byId(p.id)), 1); LS.save(); closeHoja(); render[current](); toast("Producto quitado"); }); };
   }
   /* ---------- Conexiones ---------- */
   var CONS = [
@@ -300,13 +281,15 @@
 
   /* ---------- Pedidos nuevos desde la tienda en otra pestaña ---------- */
   addEventListener("storage", function (e) {
-    if (e.key !== "ls_demo_v1") return;
+    if (e.key !== LS.KEY) return;
     var before = S.orders.length; S = LS.load(); badgeCount(); render[current]();
     if (S.orders.length > before) toast("¡Entró un pedido nuevo!");
   });
 
   addEventListener("hashchange", function () { var h = location.hash.slice(1); if (render[h] && h !== current) go(h); });
+  window.ADM = { render: render, go: go, toast: toast, pop: pop, closeHoja: closeHoja, editProduct: editProduct, fmtDate: fmtDate, fmtTime: fmtTime, cap: cap, twice: twice, today: today, current: function () { return current; },
+    openHoja: function (html) { var hoja = $("#hoja"); hoja.innerHTML = html; hoja.classList.add("on"); hoja.setAttribute("aria-hidden", "false"); $("#velo").classList.add("on"); hoja.scrollTop = 0; } };
   badgeCount();
-  var start = (location.hash || "").slice(1);
-  go(render[start] ? start : "inicio");
+  function boot() { var start = (location.hash || "").slice(1); go(render[start] ? start : "inicio"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 })();

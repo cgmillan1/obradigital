@@ -90,7 +90,7 @@
       if (alq) { var f = freeUnits(p, LS.dayStr(0), 1); stock = f > 0 ? '<span class="badge stock b-verde">' + f + " disponible" + (f > 1 ? "s" : "") + " hoy</span>" : '<span class="badge stock b-gris">Reservado hoy</span>'; }
       else stock = p.stock <= 0 ? '<span class="badge stock b-gris">Sin stock</span>' : p.stock <= 8 ? '<span class="badge stock b-rojo">Quedan ' + p.stock + "</span>" : "";
       var precio = alq ? '<div class="precio">' + money(p.day) + " <small>por día</small></div><div style=\"font-size:13px;color:var(--texto-suave)\">" + money(p.week) + " por semana · depósito " + money(p.deposit) + "</div>"
-        : '<div class="precio">' + money(p.price) + (p.unit ? " <small>por " + esc(p.unit) + "</small>" : "") + (p.was ? "<s>" + money(p.was) + "</s>" : "") + "</div>";
+        : '<div class="precio">' + money(p.price) + (p.unit ? " <small>por " + esc(p.unit) + "</small>" : "") + (p.was ? "<s>" + money(p.was) + "</s>" : "") + "</div>" + (p.qtyPrice ? '<div style="font-size:13px;color:var(--texto-suave)">Desde ' + p.qtyPrice.min + " u: " + money(p.qtyPrice.price) + " c/u</div>" : "");
       var btn = alq ? '<button class="btn btn-az" data-rent="' + p.id + '">Elegir días</button>'
         : '<button class="btn btn-am" data-add="' + p.id + '"' + (p.stock <= 0 ? " disabled" : "") + ">Agregar</button>";
       return '<article class="card" style="animation-delay:' + Math.min(i, 12) * 40 + 'ms"><div class="pic' + (alq ? " alq" : "") + '">' + tag + stock + LS.icon(p.icon) +
@@ -129,7 +129,7 @@
   }
   function lineTotal(c) {
     var p = LS.byId(c.pid);
-    return c.type === "alquiler" ? LS.rentalPrice(p, c.days) * c.qty : p.price * c.qty;
+    return c.type === "alquiler" ? LS.rentalPrice(p, c.days) * c.qty : LS.unitPrice(p, c.qty) * c.qty;
   }
   function totals(fulfil, zone) {
     var sub = 0, dep = 0;
@@ -145,7 +145,7 @@
     }
     $("#cartList").innerHTML = cart.map(function (c) {
       var p = LS.byId(c.pid), alq = c.type === "alquiler";
-      var meta = alq ? fmtDate(c.from) + " al " + fmtDate(addDays(c.from, c.days)) + " · " + c.days + " día" + (c.days > 1 ? "s" : "") + "<br>Depósito " + money(p.deposit) + " (se devuelve)" : money(p.price) + " c/u";
+      var meta = alq ? fmtDate(c.from) + " al " + fmtDate(addDays(c.from, c.days)) + " · " + c.days + " día" + (c.days > 1 ? "s" : "") + "<br>Depósito " + money(p.deposit) + " (se devuelve)" : money(LS.unitPrice(p, c.qty)) + (p.um === "m" ? " el metro" : p.um === "kg" ? " el kg" : " c/u") + (p.qtyPrice && c.qty < p.qtyPrice.min ? " · desde " + p.qtyPrice.min + ": " + money(p.qtyPrice.price) : "");
       var q = alq ? "" : '<div class="qty"><button data-dec="' + c.key + '" aria-label="Quitar uno">−</button><span>' + c.qty + '</span><button data-inc="' + c.key + '" aria-label="Sumar uno">+</button></div>';
       return '<div class="li"><div class="mini' + (alq ? " alq" : "") + '">' + LS.icon(p.icon, "") + '</div><div><h4>' + esc(p.name) + (alq ? ' <span class="badge b-az">Alquiler</span>' : "") +
         '</h4><div class="meta">' + meta + "</div>" + q + '</div><div style="text-align:right"><b>' + money(lineTotal(c)) + '</b><br><button class="del" data-del="' + c.key + '">Quitar</button></div></div>';
@@ -298,7 +298,7 @@
       items: cart.map(function (c) {
         var p = LS.byId(c.pid);
         return c.type === "alquiler" ? { pid: p.id, name: p.name, qty: 1, price: LS.rentalPrice(p, c.days), type: "alquiler", from: c.from, to: addDays(c.from, c.days), days: c.days, deposit: p.deposit }
-          : { pid: p.id, name: p.name, qty: c.qty, price: p.price, type: "venta" };
+          : { pid: p.id, name: p.name, qty: c.qty, price: LS.unitPrice(p, c.qty), cost: p.cost, type: "venta" };
       }),
       fulfil: co.fulfil, zone: co.fulfil === "delivery" ? co.zone : null, address: co.fulfil === "delivery" ? co.address : "",
       date: co.date, slot: co.slot, subtotal: t.sub, shipping: t.ship, deposit: t.dep, total: t.total,
