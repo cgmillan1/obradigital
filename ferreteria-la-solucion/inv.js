@@ -113,7 +113,7 @@
   /* ================= VENDER ================= */
   css("vender-css", [
     ".vcats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.vcats::-webkit-scrollbar{display:none}",
-    ".vcats .chip{flex:0 0 auto}",
+    ".vcats .chip{flex:0 0 auto}",".pos>*{min-width:0}",".kpis>*{min-width:0}","@media (max-width:1250px) and (min-width:901px){.kpis.k5{grid-template-columns:repeat(3,1fr)}}",
     ".vsec{font-weight:700;font-size:13px;color:var(--texto-suave);margin:4px 0 8px;text-transform:uppercase;letter-spacing:.3px}",
     ".tile.inT{outline:3px solid var(--amarillo);position:relative}",
     ".tile .qb{position:absolute;top:8px;right:8px;background:var(--azul);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:1px 8px}",
