@@ -229,7 +229,10 @@
     } else {
       h += '<div class="cuenta">' + cart.map(function (c) { var p = LS.byId(c.pid); return '<div class="tot"><span>' + (c.qty > 1 ? c.qty + " × " : "") + esc(p.name) + (c.type === "alquiler" ? " (" + c.days + " d)" : "") + "</span><span>" + money(lineTotal(c)) + "</span></div>"; }).join("") + "<hr style=\"border:0;border-top:1px solid var(--borde)\">" + sumRows(t, true) + "</div>";
       h += '<div class="nota"><b>' + (co.fulfil === "delivery" ? "Delivery a " + esc(co.address) : "Retiro en el local") + "</b><br>" + fmtDate(co.date) + ", " + esc(co.slot) + " · " + esc(co.name) + ", " + esc(co.phone) + "</div>";
-      h += '<button class="btn btn-am btn-block btn-glow" id="cPay" style="font-size:18px;padding:16px">Pagar ' + money(t.total) + " con Mercado Pago</button>";
+      var cashTxt = co.fulfil === "delivery" ? "Efectivo al recibir" : "Efectivo al retirar";
+      h += '<div class="campo"><span>¿Cómo pagás?</span><div class="opciones"><button class="op" data-pg="mp" aria-pressed="' + (co.payWith !== "cash") + '"><b>Mercado Pago</b><small>Tarjeta, débito o dinero en cuenta</small></button><button class="op" data-pg="cash" aria-pressed="' + (co.payWith === "cash") + '"><b>' + cashTxt + '</b><small>Pagás cuando ' + (co.fulfil === "delivery" ? "te lo llevamos" : "lo retirás") + '</small></button></div></div>';
+      if (co.payWith === "cash") h += '<div class="nota">Tené el monto justo si podés. ' + (t.dep ? "El depósito del alquiler también se paga en efectivo y se devuelve al traer la máquina. " : "") + 'Te confirmamos el pedido por WhatsApp.</div><button class="btn btn-am btn-block btn-glow" id="cCash" style="font-size:18px;padding:16px">Confirmar pedido · ' + money(t.total) + " en efectivo</button>";
+      else h += '<button class="btn btn-am btn-block btn-glow" id="cPay" style="font-size:18px;padding:16px">Pagar ' + money(t.total) + " con Mercado Pago</button>";
       h += '<button class="btn btn-ghost btn-block" id="cBack" style="margin-top:8px">Volver</button>';
     }
     h += "</div>";
@@ -256,6 +259,8 @@
     });
     var b = $("#cBack"); if (b) b.addEventListener("click", function () { keep(); co.step--; drawCheckout(); });
     var p = $("#cPay"); if (p) p.addEventListener("click", openPay);
+    $$("[data-pg]").forEach(function (b) { b.addEventListener("click", function () { co.payWith = b.dataset.pg; drawCheckout(); }); });
+    var cc = $("#cCash"); if (cc) cc.addEventListener("click", function () { finish("cash", totals(co.fulfil, co.zone)); });
   }
   function keep() {
     var v = function (id) { var el = $(id); return el ? el.value.trim() : null; };
@@ -302,14 +307,14 @@
       }),
       fulfil: co.fulfil, zone: co.fulfil === "delivery" ? co.zone : null, address: co.fulfil === "delivery" ? co.address : "",
       date: co.date, slot: co.slot, subtotal: t.sub, shipping: t.ship, deposit: t.dep, total: t.total,
-      pay: { method: "Mercado Pago · " + method, status: "aprobado", ref: "MP-DEMO-" + (88231000 + n) }, status: "nuevo", notes: ""
+      pay: method === "cash" ? { method: co.fulfil === "delivery" ? "Efectivo al recibir" : "Efectivo al retirar", status: "a cobrar", ref: "" } : { method: "Mercado Pago · " + method, status: "aprobado", ref: "MP-DEMO-" + (88231000 + n) }, status: "nuevo", notes: ""
     };
     order.items.forEach(function (i) { if (i.type === "venta") { var p = S.products.filter(function (x) { return x.id === i.pid; })[0]; if (p) p.stock = Math.max(0, p.stock - i.qty); } });
     S.orders.unshift(order); LS.save();
     cart = []; saveCart(); updateCount(); renderGrid();
     $("#modal").classList.remove("pago");
     openModal('<div class="mb" style="padding-top:24px"><div class="ok"><svg class="check" viewBox="0 0 88 88" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle class="c1" cx="44" cy="44" r="38" stroke="#147a3d" stroke-width="6"/><path class="c2" d="M27 45l12 12 22-24" stroke="#147a3d" stroke-width="7"/></svg>' +
-      '<h3 class="display" style="font-size:40px;margin:10px 0 4px" id="mTitle">¡Pago aprobado!</h3><p style="margin:0 0 4px">Pedido <b>#' + n + "</b> · " + money(t.total) + "</p><p style=\"color:var(--texto-suave);margin:0 0 16px\">" +
+      '<h3 class="display" style="font-size:40px;margin:10px 0 4px" id="mTitle">' + (method === "cash" ? "¡Pedido confirmado!" : "¡Pago aprobado!") + '</h3><p style="margin:0 0 4px">Pedido <b>#' + n + "</b> · " + money(t.total) + (method === "cash" ? " en efectivo" : "") + "</p><p style=\"color:var(--texto-suave);margin:0 0 16px\">" +
       (co.fulfil === "delivery" ? "Te lo llevamos el " : "Podés retirarlo el ") + fmtDate(co.date) + ", " + esc(co.slot) + ". Te escribimos por WhatsApp al " + esc(co.phone) + ".</p>" +
       '<button class="btn btn-az btn-block" data-close>Listo</button><a class="btn btn-ghost btn-block" style="margin-top:8px" href="admin.html#pedidos">Ver cómo le llega al dueño</a></div></div>');
     confetti();

@@ -28,7 +28,7 @@
   /* ---------- Navegación ---------- */
   var current = "inicio";
   function go(tab) {
-    current = tab;
+    current = tab; closeHoja();
     $$(".tab").forEach(function (t) { if (t.dataset.tab === tab) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
     $$(".panel").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + tab); });
     render[tab]();
@@ -47,8 +47,8 @@
   /* ---------- Inicio ---------- */
   var render = {};
   render.inicio = function () {
-    var ventasHoy = S.sales.filter(function (s) { return s.created.slice(0, 10) === today; }).reduce(function (a, s) { return a + s.total; }, 0) +
-      S.orders.filter(function (o) { return o.created.slice(0, 10) === today; }).reduce(function (a, o) { return a + o.subtotal + o.shipping; }, 0);
+    var ventasHoy = S.sales.filter(function (s) { return LS.localDay(s.created) === today; }).reduce(function (a, s) { return a + s.total; }, 0) +
+      S.orders.filter(function (o) { return LS.localDay(o.created) === today; }).reduce(function (a, o) { return a + o.subtotal + o.shipping; }, 0);
     var nuevos = S.orders.filter(function (o) { return o.status === "nuevo"; });
     var hoyEnt = S.orders.filter(function (o) { return o.date === today && !done(o) && ["nuevo", "preparando", "listo", "en_camino"].indexOf(o.status) >= 0; });
     var afuera = S.orders.filter(function (o) { return o.status === "alquilado"; });
@@ -77,11 +77,11 @@
   render.pedidos = function () {
     var f = { activos: function (o) { return !done(o); }, nuevo: function (o) { return o.status === "nuevo"; }, alquileres: function (o) { return hasRental(o) && o.status !== "devuelto"; }, cerrados: done, todos: function () { return true; } };
     var list = S.orders.filter(f[filtro]);
-    var h = '<div class="top"><div><h1 class="display">Pedidos</h1><p>Los pedidos de la web llegan pagados. Tocá uno para avanzar el estado.</p></div></div>';
+    var h = '<div class="top"><div><h1 class="display">Pedidos</h1><p>Los pedidos de la web llegan pagados con Mercado Pago o para cobrar en efectivo. Tocá uno para avanzar el estado.</p></div></div>';
     h += '<div class="chips">' + [["activos", "En curso"], ["nuevo", "Nuevos"], ["alquileres", "Alquileres"], ["cerrados", "Terminados"], ["todos", "Todos"]].map(function (c) { return '<button class="chip" data-f="' + c[0] + '" aria-pressed="' + (filtro === c[0]) + '">' + c[1] + "</button>"; }).join("") + "</div>";
     h += list.length ? list.map(function (o) {
       var qty = o.items.reduce(function (s, i) { return s + i.qty; }, 0);
-      return '<button class="ord" data-order="' + o.id + '"><span class="n">#' + o.n + '</span><span class="who"><b>' + esc(o.customer.name) + "</b><small>" + qty + " artículo" + (qty > 1 ? "s" : "") + (hasRental(o) ? " · incluye alquiler" : "") + " · " + (o.fulfil === "delivery" ? "Delivery" : "Retira") + " " + fmtDate(o.date) + ", " + esc(o.slot) + '</small></span><span class="r"><b>' + money(o.total) + "</b>" + badge(o.status) + "</span></button>";
+      return '<button class="ord" data-order="' + o.id + '"><span class="n">#' + o.n + '</span><span class="who"><b>' + esc(o.customer.name) + "</b><small>" + qty + " artículo" + (qty > 1 ? "s" : "") + (hasRental(o) ? " · incluye alquiler" : "") + " · " + (o.fulfil === "delivery" ? "Delivery" : "Retira") + " " + fmtDate(o.date) + ", " + esc(o.slot) + (o.pay.status === "a cobrar" ? ' · <b style="color:var(--rojo)">a cobrar en efectivo</b>' : "") + '</small></span><span class="r"><b>' + money(o.total) + "</b>" + badge(o.status) + "</span></button>";
     }).join("") : '<div class="box" style="text-align:center;color:var(--texto-suave)">No hay pedidos en esta lista.</div>';
     $("#p-pedidos").innerHTML = h;
   };
@@ -109,15 +109,17 @@
     }).join("") +
       '<div class="tot" style="display:flex;justify-content:space-between;margin-top:8px"><span>Envío</span><span>' + (o.shipping ? money(o.shipping) : "Gratis") + "</span></div>" + (o.deposit ? '<div style="display:flex;justify-content:space-between"><span>Depósito</span><span>' + money(o.deposit) + "</span></div>" : "") +
       '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:6px"><span>Total</span><span>' + money(o.total) + "</span></div></div>";
-    h += '<div class="box"><h2 class="display" style="font-size:20px">Pago</h2><span class="badge b-verde">Aprobado</span> ' + esc(o.pay.method) + '<br><small style="color:var(--texto-suave)">Operación ' + esc(o.pay.ref) + "</small>" +
+    var aCobrar = o.pay.status === "a cobrar";
+    h += '<div class="box"><h2 class="display" style="font-size:20px">Pago</h2>' + (aCobrar ? '<span class="badge b-rojo">A cobrar ' + money(o.total) + "</span> " : o.pay.status === "cobrado" ? '<span class="badge b-verde">Cobrado</span> ' : '<span class="badge b-verde">Aprobado</span> ') + esc(o.pay.method) + "<br>" + (o.pay.ref ? '<small style="color:var(--texto-suave)">Operación ' + esc(o.pay.ref) + "</small>" : aCobrar ? '<small style="color:var(--texto-suave)">Se cobra en efectivo al entregar. Sin comisión.</small><button class="btn btn-am btn-sm" id="cobrarEf" style="margin-top:8px;display:block">Marcar cobrado en efectivo</button>' : '<small style="color:var(--texto-suave)">Cobrado en efectivo. Sin comisión.</small>') +
       (o.deposit && o.status === "devuelto" ? '<div class="badge b-az" style="margin-top:8px">Depósito devuelto</div>' : o.deposit ? '<p style="font-size:13px;color:var(--texto-suave);margin:8px 0 0">Al registrar la devolución en buen estado, el depósito se devuelve desde Mercado Pago.</p>' : "") + "</div>";
     if (!done(o) && o.status === "nuevo") h += '<button class="btn btn-ghost btn-block" id="cancelar">Cancelar pedido</button>';
     h += "</div>";
     var hoja = $("#hoja"); hoja.innerHTML = h; hoja.classList.add("on"); hoja.setAttribute("aria-hidden", "false"); $("#velo").classList.add("on");
     setTimeout(function () { $("#hoja .x").focus(); }, 60);
     var av = $("#avanzar"); if (av) av.addEventListener("click", function () {
-      o.status = nx; LS.save(); pop(L[nx]); badgeCount(); render[current](); openOrder(o.id);
+      o.status = nx; if (o.pay.status === "a cobrar" && (nx === "entregado" || nx === "retirado" || nx === "devuelto")) { o.pay.status = "cobrado"; o.pay.paidAt = new Date().toISOString(); } LS.save(); pop(L[nx]); badgeCount(); render[current](); openOrder(o.id);
     });
+    var ce = $("#cobrarEf"); if (ce) ce.addEventListener("click", function () { o.pay.status = "cobrado"; o.pay.paidAt = new Date().toISOString(); LS.save(); pop("Cobrado en efectivo"); render[current](); openOrder(o.id); });
     var cn = $("#cancelar"); if (cn) cn.addEventListener("click", function () {
       twice(cn, "Tocá de nuevo para cancelar (se devuelve el pago)", function () {
       o.status = "cancelado"; o.items.forEach(function (i) { var p = LS.byId(i.pid); if (p && i.type === "venta") p.stock += i.qty; });
@@ -286,7 +288,7 @@
     if (S.orders.length > before) toast("¡Entró un pedido nuevo!");
   });
 
-  addEventListener("hashchange", function () { var h = location.hash.slice(1); if (render[h] && h !== current) go(h); });
+  addEventListener("hashchange", function () { var h = location.hash.slice(1); closeHoja(); if (render[h] && h !== current) go(h); });
   window.ADM = { render: render, go: go, toast: toast, pop: pop, closeHoja: closeHoja, editProduct: editProduct, fmtDate: fmtDate, fmtTime: fmtTime, cap: cap, twice: twice, today: today, current: function () { return current; },
     openHoja: function (html) { var hoja = $("#hoja"); hoja.innerHTML = html; hoja.classList.add("on"); hoja.setAttribute("aria-hidden", "false"); $("#velo").classList.add("on"); hoja.scrollTop = 0; } };
   badgeCount();

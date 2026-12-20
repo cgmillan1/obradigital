@@ -94,11 +94,32 @@
   var BIG_SHIPPING = 15000; // flete para máquinas grandes, ida
   var SLOTS = ["9 a 12 h", "12 a 15 h", "15 a 18 h"];
 
+  function localDay(iso) { var d = new Date(iso); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function dayStr(offset) {
     var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset);
     return d.toISOString().slice(0, 10);
   }
 
+  // Comisiones de ejemplo (Mercado Pago Argentina, dic 2026, + IVA). Se pueden cambiar en Números.
+  var FEES = [
+    { k: "efectivo", name: "Efectivo", pct: 0, iva: false, dias: "Al instante" },
+    { k: "transf", name: "Transferencia", pct: 0, iva: false, dias: "Al instante" },
+    { k: "qr", name: "Mercado Pago QR (dinero en cuenta)", pct: 0.8, iva: true, dias: "Al instante" },
+    { k: "debito", name: "Débito (Point)", pct: 2.99, iva: true, dias: "Al instante" },
+    { k: "credito", name: "Crédito (Point)", pct: 5.99, iva: true, dias: "Al instante" },
+    { k: "mpweb", name: "Mercado Pago web (tarjetas)", pct: 6.29, iva: true, dias: "Al instante" }
+  ];
+  function feeKey(m) {
+    m = String(m || "").toLowerCase();
+    if (m.indexOf("efectivo") >= 0) return "efectivo";
+    if (m.indexOf("transfer") >= 0) return "transf";
+    if (m.indexOf("qr") >= 0) return "qr";
+    if (m.indexOf("débito") >= 0 || m.indexOf("debito") >= 0) return m.indexOf("mercado pago ·") >= 0 ? "mpweb" : "debito";
+    if (m.indexOf("crédito") >= 0 || m.indexOf("credito") >= 0) return m.indexOf("mercado pago ·") >= 0 ? "mpweb" : "credito";
+    if (m.indexOf("mercado pago") >= 0) return "mpweb";
+    return "";
+  }
+  function feeRate(k) { var st = state || {}; var f = (st.fees || FEES).filter(function (x) { return x.k === k; })[0]; return f ? f.pct * (f.iva ? 1.21 : 1) / 100 : 0; }
   function seedOrders() {
     var P = {}; SEED_PRODUCTS.forEach(function (p) { P[p.id] = p; });
     function it(id, qty) { var p = P[id]; return { pid: id, name: p.name, qty: qty, price: p.price, cost: p.cost, type: "venta" }; }
@@ -150,7 +171,8 @@
           items.push({ pid: p.id, name: p.name, qty: q, price: unit, cost: p.cost });
         }
         var hour = 8 + Math.floor(rnd() * 11), min = Math.floor(rnd() * 60);
-        var t = new Date(date); t.setHours(d === 0 ? Math.min(hour, new Date().getHours() - 1 < 8 ? 9 : new Date().getHours() - 1) : hour, min, 0, 0);
+        var t = new Date(date); t.setHours(hour, min, 0, 0);
+        if (d === 0) { var lim = Date.now() - (k + 1) * 23 * 60e3; if (t.getTime() > lim) t = new Date(lim); var open = new Date(); open.setHours(8, 0, 0, 0); if (t < open) continue; }
         var total = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
         out.push({ id: "s" + (id++), created: t.toISOString(), items: items, total: Math.round(total), method: methods[Math.floor(rnd() * methods.length)], customer: "c0", paid: Math.round(total) });
       }
@@ -189,11 +211,12 @@
   function load() {
     try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
     if (!state || !state.products) reset(true);
+    else if (!state.fees) { state.fees = JSON.parse(JSON.stringify(FEES)); save(); }
     return state;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* almacenamiento no disponible: la demo sigue en memoria */ } }
   function reset(silent) {
-    state = { v: 2, products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), customers: seedCustomers(), expenses: seedExpenses(), suppliers: JSON.parse(JSON.stringify(SUPPLIERS)), moves: [], counts: [{ id: "k1", date: dayStr(-7), zone: "Pasillo 3", items: 3, diffValue: -4800, note: "Faltaban 2 tomacorrientes" }], labelsPrinted: dayStr(-10), nextN: 1042 };
+    state = { v: 2, fees: JSON.parse(JSON.stringify(FEES)), products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), customers: seedCustomers(), expenses: seedExpenses(), suppliers: JSON.parse(JSON.stringify(SUPPLIERS)), moves: [], counts: [{ id: "k1", date: dayStr(-7), zone: "Pasillo 3", items: 3, diffValue: -4800, note: "Faltaban 2 tomacorrientes" }], labelsPrinted: dayStr(-10), nextN: 1042 };
     save();
     if (!silent) location.reload();
   }
@@ -239,6 +262,7 @@
   }
 
   window.LS = {
+    FEES: FEES, feeKey: feeKey, feeRate: feeRate, localDay: localDay,
     KEY: KEY, SUPPLIERS: SUPPLIERS,
     CATS: CATS, ZONES: ZONES, SLOTS: SLOTS, BIG_SHIPPING: BIG_SHIPPING,
     load: load, save: save, reset: reset, byId: byId, get state() { return state || load(); },

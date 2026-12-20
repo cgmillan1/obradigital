@@ -36,6 +36,10 @@
     ".cam .bx{background:#000;border-radius:16px;overflow:hidden;width:min(480px,100%);position:relative}",
     ".cam video,.cam #camReader{width:100%;display:block}",
     ".cam .aim{position:absolute;left:12%;right:12%;top:38%;height:24%;border:3px solid var(--amarillo);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}",
+    ".cam.h5 .aim{display:none}",
+    ".feeline{display:flex;justify-content:space-between;font-size:13px;font-weight:700;background:#FFF4D6;color:#7a5a00;border-radius:10px;padding:7px 12px;margin:-2px 0 10px}.feeline.cero{background:#DDF3E4;color:var(--verde)}",
+    ".cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp th{text-align:left;font-size:12px;color:var(--texto-suave);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--borde)}.cmp td{padding:8px 4px;border-bottom:1px solid #eef1f6;vertical-align:top}.cmp .num{text-align:right;white-space:nowrap}.cmp small{color:var(--texto-suave)}",
+    ".c100{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:6px 10px;align-items:center;font-size:14px}.c100 i{display:block;height:12px;border-radius:6px;background:var(--verde)}.c100 i.m{background:var(--amarillo-oscuro)}.c100 i.a{background:var(--rojo)}.c100 b{text-align:right;white-space:nowrap}",
     ".cam .bar{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff}",
     ".tq{width:78px;text-align:center;padding:6px;min-height:36px;border:1.5px solid var(--borde);border-radius:8px}",
     ".tline2{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid #eef0f3;font-size:14px;align-items:center}",
@@ -89,25 +93,31 @@
     $("#camX", box).onclick = close;
     function fail(msg) { $("#camMsg", box).textContent = msg; }
     function got(code) { if (stop) return; if (navigator.vibrate) navigator.vibrate(60); close(); onCode(code); }
-    if ("BarcodeDetector" in window && navigator.mediaDevices) {
+    function native() {
       var det = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "code_128", "code_39", "upc_a"] });
       navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (st) {
         stream = st; var v = $("video", box); v.srcObject = st; v.play();
         (function loop() { if (stop) return; det.detect(v).then(function (r) { if (r && r[0]) got(r[0].rawValue); else setTimeout(loop, 180); }).catch(function () { setTimeout(loop, 300); }); })();
       }).catch(function () { fail("No hay permiso para la cámara. Usá el lector o escribí el código."); });
-    } else {
+    }
+    function lib() {
       // iPhone y otros: librería que lee códigos con la cámara
       $("#camReader", box).innerHTML = "";
-      var sc = document.createElement("script"); sc.src = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
+      var sc = document.createElement("script"); sc.src = "vendor/html5-qrcode.min.js";
       sc.onload = function () {
         try {
-          h5 = new window.Html5Qrcode("camReader");
-          h5.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 260, height: 110 } }, function (t) { got(t); }, function () {}).catch(function () { fail("No hay permiso para la cámara. Usá el lector o escribí el código."); });
+          var F = window.Html5QrcodeSupportedFormats || {}; var fm = ["EAN_13", "EAN_8", "UPC_A", "CODE_128", "CODE_39"].map(function (k) { return F[k]; }).filter(function (x) { return x !== undefined; });
+          box.classList.add("h5");
+          h5 = new window.Html5Qrcode("camReader", fm.length ? { formatsToSupport: fm, verbose: false } : undefined);
+          h5.start({ facingMode: "environment" }, { fps: 12, qrbox: function (w, h) { return { width: Math.floor(w * 0.82), height: Math.floor(h * 0.5) }; } }, function (t) { got(t); }, function () {}).catch(function () { fail("No hay permiso para la cámara. Usá el lector o escribí el código."); });
         } catch (e) { fail("La cámara no está disponible acá. Usá el lector o escribí el código."); }
       };
       sc.onerror = function () { fail("No se pudo abrir la cámara acá. Usá el lector o escribí el código."); };
       document.head.appendChild(sc);
     }
+    if ("BarcodeDetector" in window && navigator.mediaDevices && window.BarcodeDetector.getSupportedFormats) {
+      window.BarcodeDetector.getSupportedFormats().then(function (f) { if (f && f.indexOf("ean_13") >= 0) native(); else lib(); }).catch(lib);
+    } else lib();
   }
 
   /* ================= VENDER ================= */
@@ -243,6 +253,7 @@
     }).join("") : '<p style="color:var(--texto-suave)">Tocá un producto o escaneá su código.</p>';
     h += (t.desc ? '<div class="tot"><span>Descuento gremio</span><span>− ' + money(t.desc) + "</span></div>" : "") + '<div class="tot"><span>Total</span></div><div class="big">' + money(t.total) + "</div>";
     h += '<div class="pago-m">' + ["Efectivo", "Débito", "Crédito", "Mercado Pago QR", "Transferencia", "Cuenta corriente"].map(function (m) { return '<button data-pm="' + m + '" aria-pressed="' + (m === V.method) + '">' + (m === "Cuenta corriente" ? "Fiado (cta. cte.)" : m) + "</button>"; }).join("") + "</div>";
+    if (t.total && V.method !== "Cuenta corriente") { var fk = LS.feeKey(V.method), fr = LS.feeRate(fk), fc = Math.round(t.total * fr); h += '<div class="feeline' + (fc ? "" : " cero") + '"><span>' + (fc ? "Comisión aprox. " + money(fc) : "Sin comisión") + '</span><span>Te queda ' + money(t.total - fc) + "</span></div>"; }
     if (V.method === "Efectivo" && t.total) {
       var cash = +V.cash || 0;
       h += '<label class="campo"><span>Paga con (opcional, para el vuelto)</span><input class="in" id="vCash" type="number" min="0" inputmode="numeric" value="' + esc(V.cash) + '" placeholder="Ej: 20000"></label>';
@@ -257,7 +268,7 @@
     }
     var label = fiado ? (payNow > 0 ? "Cobrar " + money(payNow) + " y fiar " + money(t.total - payNow) : "Fiar " + money(t.total)) : "Cobrar " + money(t.total);
     h += '<button class="btn btn-am btn-block" id="regVenta"' + (V.lines.length && !(fiado && V.cust === "c0") ? "" : " disabled") + ' style="font-size:18px;padding:16px">' + label + "</button>" + (V.lines.length ? '<button class="btn btn-ghost btn-block btn-sm" id="limpiar" style="margin-top:6px">Vaciar venta</button>' : "") + "</div></div>";
-    var hoy = s.sales.filter(function (x) { return x.created.slice(0, 10) === today(); });
+    var hoy = s.sales.filter(function (x) { return LS.localDay(x.created) === today(); });
     var byM = {}; hoy.forEach(function (x) { var m = x.method === "Cuenta corriente" ? "Fiado" : x.method; byM[m] = (byM[m] || 0) + (x.method === "Cuenta corriente" ? x.total - x.paid : x.total); if (x.method === "Cuenta corriente" && x.paid) byM.Efectivo = (byM.Efectivo || 0) + x.paid; });
     var totHoy = hoy.reduce(function (a, x) { return a + x.total; }, 0);
     h += '<div class="box"><h2 class="display">Caja de hoy · ' + money(totHoy) + "</h2>" + (Object.keys(byM).length ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' + Object.keys(byM).map(function (m) { return '<span class="badge ' + (m === "Fiado" ? "b-rojo" : "b-suave") + '" style="font-size:13px;padding:5px 12px">' + esc(m) + " " + money(byM[m]) + "</span>"; }).join("") + "</div>" : "") +
@@ -541,7 +552,7 @@
       var rd = new FileReader(); rd.onload = function () { setPriceData(parseCSV(String(rd.result)), sid); }; rd.readAsText(f, "utf-8"); return;
     }
     function go() { var rd = new FileReader(); rd.onload = function () { try { var wb = window.XLSX.read(new Uint8Array(rd.result), { type: "array" }); var ws = wb.Sheets[wb.SheetNames[0]]; setPriceData(window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" }), sid); } catch (e) { A.toast("No pude leer ese Excel. Probá guardarlo como CSV."); } }; rd.readAsArrayBuffer(f); }
-    if (window.XLSX) go(); else { A.toast("Abriendo el Excel…"); var sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = go; sc.onerror = function () { A.toast("No pude abrir Excel acá. Probá con CSV."); }; document.head.appendChild(sc); }
+    if (window.XLSX) go(); else { A.toast("Abriendo el Excel…"); var sc = document.createElement("script"); sc.src = "vendor/xlsx.full.min.js"; sc.onload = go; sc.onerror = function () { A.toast("No pude abrir Excel acá. Probá con CSV."); }; document.head.appendChild(sc); }
   }
   function parseCSV(t) {
     var sep = (t.split("\n")[0].match(/;/g) || []).length > (t.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
@@ -617,7 +628,7 @@
   }
   function drawBarcodes() {
     function draw() { $$("svg[data-bc]").forEach(function (el) { var c = el.dataset.bc; if (!c) return; try { window.JsBarcode(el, c, { format: c.length === 13 ? "EAN13" : "CODE128", height: 34, fontSize: 11, margin: 0, displayValue: true, background: "transparent" }); } catch (e) { try { window.JsBarcode(el, c, { format: "CODE128", height: 34, fontSize: 11, margin: 0 }); } catch (e2) {} } }); }
-    if (window.JsBarcode) draw(); else { var sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"; sc.onload = draw; document.head.appendChild(sc); }
+    if (window.JsBarcode) draw(); else { var sc = document.createElement("script"); sc.src = "vendor/JsBarcode.all.min.js"; sc.onload = draw; document.head.appendChild(sc); }
   }
 
   /* ================= NÚMEROS ================= */
@@ -625,7 +636,7 @@
   R.numeros = function () {
     var s = S(), days = N.per === "hoy" ? 1 : +N.per, from = LS.dayStr(-(days - 1));
     if (N.per === "mes") { var d0 = new Date(); from = new Date(d0.getFullYear(), d0.getMonth(), 1, 12).toISOString().slice(0, 10); days = d0.getDate(); }
-    var inP = function (iso) { return iso.slice(0, 10) >= from; };
+    var inP = function (iso) { return LS.localDay(iso) >= from; };
     var sales = s.sales.filter(function (x) { return inP(x.created); });
     var orders = s.orders.filter(function (o) { return o.status !== "cancelado" && inP(o.created); });
     var rev = 0, cost = 0, byDay = {}, byProd = {}, ch = { "Mostrador": 0, "Tienda online": 0, "Alquileres": 0 }, byM = {};
@@ -637,6 +648,11 @@
     }
     sales.forEach(function (x) { var dk = new Date(x.created).toLocaleDateString("en-CA"); x.items.forEach(function (i) { addItem(i, dk, "Mostrador"); }); var m = x.method === "Cuenta corriente" ? "Fiado" : x.method; byM[m] = (byM[m] || 0) + x.total; });
     orders.forEach(function (o) { var dk = new Date(o.created).toLocaleDateString("en-CA"); o.items.forEach(function (i) { addItem(i, dk, i.type === "alquiler" ? "Alquileres" : "Tienda online"); }); byM["Mercado Pago (web)"] = (byM["Mercado Pago (web)"] || 0) + o.subtotal; });
+    // comisiones por medio de pago
+    var byFee = {}; function addFee(method, amt, when) { var k = LS.feeKey(method); if (!k) return; byFee[k] = byFee[k] || { cob: 0, com: 0, n: 0 }; byFee[k].cob += amt; byFee[k].com += amt * LS.feeRate(k); byFee[k].n++; }
+    sales.forEach(function (x) { if (x.method !== "Cuenta corriente") addFee(x.method, x.total); });
+    orders.forEach(function (o) { if (o.pay.status !== "a cobrar") addFee(o.pay.method, o.total); });
+    var comTot = Object.keys(byFee).reduce(function (a, k) { return a + byFee[k].com; }, 0);
     var gastos = s.expenses.filter(function (g) { return g.date >= from; }), gTot = gastos.reduce(function (a, g) { return a + g.amount; }, 0);
     var bruta = rev - cost, neta = bruta - gTot, n = sales.length + orders.length;
     var fiado = s.customers.reduce(function (a, c) { return a + Math.max(0, balance(c)); }, 0);
@@ -652,6 +668,14 @@
     var chMax = Math.max.apply(null, Object.keys(ch).map(function (k) { return ch[k]; }).concat([1]));
     var mMax = Math.max.apply(null, Object.keys(byM).map(function (k) { return byM[k]; }).concat([1]));
     h += '<div class="pos two"><div class="box"><h2 class="display">Por dónde vendiste</h2>' + Object.keys(ch).map(function (k) { return '<div class="hbar"><span>' + k + '</span><div><i style="width:' + (ch[k] / chMax * 100) + '%"></i></div><b>' + money(ch[k]) + "</b></div>"; }).join("") + '</div><div class="box"><h2 class="display">Cómo te pagaron</h2>' + Object.keys(byM).sort(function (a, b) { return byM[b] - byM[a]; }).map(function (k) { return '<div class="hbar"><span>' + esc(k) + '</span><div><i style="width:' + (byM[k] / mMax * 100) + "%;background:" + (k === "Fiado" ? "var(--rojo)" : "var(--azul)") + '"></i></div><b>' + money(byM[k]) + "</b></div>"; }).join("") + "</div></div>";
+    var FE = s.fees || LS.FEES, cobTot = Object.keys(byFee).reduce(function (a, k) { return a + byFee[k].cob; }, 0);
+    h += '<div class="box" id="cmpPagos"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><h2 class="display" style="margin:0">Efectivo, tarjetas o Mercado Pago</h2><p style="margin:4px 0 0;color:var(--texto-suave)">Lo que te cobra cada medio y lo que te queda de verdad.</p></div><button class="btn btn-ghost btn-sm" id="editFees">Cambiar comisiones</button></div>';
+    h += '<div class="kpis" style="margin:14px 0"><div class="kpi"><small>Cobraste</small><b>' + money(cobTot) + '</b></div><div class="kpi"><small>Se fue en comisiones</small><b style="color:var(--rojo)">' + money(comTot) + '</b><small>' + (cobTot ? (comTot / cobTot * 100).toFixed(1).replace(".", ",") : "0") + '% de lo cobrado</small></div></div>';
+    h += '<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Medio</th><th class="num">Cobraste</th><th class="num">Comisión</th><th class="num">Te queda</th></tr></thead><tbody>' + FE.map(function (f) { var b = byFee[f.k] || { cob: 0, com: 0, n: 0 }; return "<tr><td><b>" + esc(f.name) + "</b><br><small>" + (f.pct ? String(f.pct).replace(".", ",") + "%" + (f.iva ? " + IVA" : "") : "Sin comisión") + " · " + esc(f.dias) + "</small></td><td class=\"num\">" + money(b.cob) + '</td><td class="num" style="color:' + (b.com ? "var(--rojo)" : "var(--verde)") + '">' + (b.com ? "−" + money(b.com) : "$ 0") + '</td><td class="num"><b>' + money(b.cob - b.com) + "</b></td></tr>"; }).join("") + "</tbody></table></div>";
+    var maxR = Math.max.apply(null, FE.map(function (f) { return LS.feeRate(f.k); }).concat([0]));
+    h += '<h3 style="margin:18px 0 8px;font-size:16px">Por cada $ 100.000 que vendés, te quedan:</h3><div class="c100">' + FE.map(function (f) { var r = LS.feeRate(f.k), q = 100000 * (1 - r); return "<span>" + esc(f.name.replace(/ \(.*\)/, "")) + '</span><div><i class="' + (r === 0 ? "" : r >= maxR * 0.7 ? "a" : "m") + '" style="width:' + (q / 1000) + '%"></i></div><b>' + money(q) + "</b>"; }).join("") + "</div>";
+    if (maxR > 0) h += '<div class="nota" style="margin-top:12px">Si le hacés hasta <b>' + Math.floor(maxR * 100) + '% de descuento</b> a quien paga en efectivo o transferencia, igual te queda más que cobrando con la comisión más cara. El efectivo tiene otros costos: ir al banco, cambio y riesgo de robo.</div>';
+    h += '<p style="font-size:12px;color:var(--texto-suave);margin:8px 0 0">Comisiones de ejemplo de Mercado Pago (diciembre 2026, acreditación al instante). Cargá las de tu banco y tu cuenta. No incluye retenciones de impuestos.</p></div>';
     var top = Object.keys(byProd).map(function (k) { return byProd[k]; }).sort(function (a, b) { return b.g - a.g; }).slice(0, 10);
     h += '<div class="box"><h2 class="display">Lo que más ganancia te deja</h2><table class="tbl"><thead><tr><th>Producto</th><th class="num">Vendido</th><th class="num">Ventas</th><th class="num">Ganancia</th></tr></thead><tbody>' + top.map(function (t) { return "<tr><td>" + esc(t.name) + '</td><td class="num">' + qf(round2(t.q), t.um) + '</td><td class="num">' + money(t.r) + '</td><td class="num"><b>' + money(t.g) + "</b></td></tr>"; }).join("") + "</tbody></table></div>";
     h += '<div class="pos two"><div class="box"><h2 class="display">Plata en la calle</h2><div class="big" style="font-family:var(--display);font-style:italic;font-weight:900;font-size:40px;color:var(--rojo)">' + money(fiado) + '</div><p style="color:var(--texto-suave);margin:4px 0 10px">Lo que te deben los clientes con cuenta corriente.</p><button class="btn btn-ghost btn-sm" id="goCC">Ver quién debe</button></div><div class="box"><h2 class="display">Tu stock vale</h2><div class="big" style="font-family:var(--display);font-style:italic;font-weight:900;font-size:40px">' + money(stockV) + '</div><p style="color:var(--texto-suave);margin:4px 0 0">a costo. Vendido todo a precio de lista serían ' + money(stockP) + ".</p></div></div>";
@@ -661,7 +685,14 @@
     $$("[data-per]").forEach(function (b) { b.onclick = function () { N.per = b.dataset.per; R.numeros(); }; });
     $("#goCC").onclick = openCC;
     $("#newG").onclick = openGasto;
+    $("#editFees").onclick = openFees;
   };
+  function openFees() {
+    var s = S(); s.fees = s.fees || JSON.parse(JSON.stringify(LS.FEES));
+    var h = '<div class="hoja-h"><h3 class="display">Comisiones</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div><div class="hoja-b"><p style="margin-top:0;color:var(--texto-suave)">Poné el porcentaje que te cobra cada medio. Está en tu resumen de Mercado Pago o del banco.</p>' + s.fees.map(function (f, i) { return '<label class="campo"><span>' + esc(f.name) + (f.iva ? " (+ IVA)" : "") + '</span><input class="in" type="number" step="0.01" min="0" max="30" inputmode="decimal" data-fee="' + i + '" value="' + f.pct + '"></label>'; }).join("") + '<button class="btn btn-am btn-block" id="feeOk">Guardar</button></div>';
+    A.openHoja(h);
+    $("#feeOk").onclick = function () { $$("[data-fee]").forEach(function (inp) { var v = parseFloat(String(inp.value).replace(",", ".")); if (!isNaN(v) && v >= 0 && v <= 30) s.fees[+inp.dataset.fee].pct = v; }); LS.save(); A.closeHoja(); A.pop("Comisiones guardadas"); R.numeros(); };
+  }
   function openGasto() {
     var cats = ["Alquiler del local", "Luz", "Agua y gas", "Sueldos", "Fletes", "Internet y teléfono", "Impuestos", "Mantenimiento", "Otros"];
     var h = '<div class="hoja-h"><h3 class="display">Cargar gasto</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div><div class="hoja-b"><form id="fg">' +
