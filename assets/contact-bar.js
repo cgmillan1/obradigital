@@ -1,4 +1,4 @@
-/* Obra Digital: barra fija de contacto en celular (Llamar, WhatsApp, Concepto gratis).
+/* Obra Digital: barra fija de contacto en celular (Llamar, WhatsApp, Agendar llamada).
    Uso: <script src="/assets/contact-bar.js" data-from="trade-roofers" defer></script> */
 (function(){
   var s=document.currentScript,from=(s&&s.dataset.from)||'site';
@@ -16,7 +16,7 @@
   function draw(){var e=es();
     bar.innerHTML='<a href="tel:'+PHONE+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'+(e?'Llamar':'Call')+'</a>'+
      '<a class="wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(e?msgEs:msgEn)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>'+
-     '<a class="go" href="/book/?from='+encodeURIComponent(from)+'">'+(e?'Concepto gratis':'Free concept')+'</a>'}
+     '<a class="go" href="/book/?from='+encodeURIComponent(from)+'">'+(e?'Agendar llamada':'Book a call')+'</a>'}
   function mount(){draw();document.body.appendChild(bar);document.body.classList.add('has-obar');
     new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
