@@ -26,7 +26,7 @@ a{color:inherit}
 .me b{display:block;font-weight:600}
 .me small{color:var(--muted)}
 h1{font:900 clamp(34px,4.6vw,54px)/1 Archivo,sans-serif;margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
-h1 span{color:var(--or)}
+h1>span>span{color:var(--or)}
 .lead{color:var(--muted);font-size:17px;margin:0 0 24px;max-width:46ch}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .meta span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
@@ -57,38 +57,47 @@ ol span{color:var(--muted);font-size:15px}
 .qf .send{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.qf button{font:700 16px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:14px 20px;cursor:pointer}
 .qf .wa{background:#1F8A4C;color:#fff}.qf .tx{background:var(--ch);color:#fff}.qf .err{color:#B3261E;font-weight:600;min-height:1.4em;margin:8px 0 0}
 @media(max-width:600px){.qf .g2{grid-template-columns:1fr}}
+html[lang=en] [lang=es]:not(html),html[lang=es] [lang=en]:not(html){display:none!important}
+.top .lg{display:flex;gap:4px;position:relative;z-index:1;background:#2c2c30;border-radius:99px;padding:3px}
+.top .lg button{font:700 13px Inter,system-ui,sans-serif;border:0;border-radius:99px;padding:7px 12px;min-height:34px;cursor:pointer;background:transparent;color:#B5B0AA}
+.top .lg button[aria-pressed=true]{background:#fff;color:var(--ch)}
+ol b span{color:inherit;font-size:inherit}
+.qf .ch span span{border:0;padding:0;background:none;border-radius:0;display:inline}
+.top .r{display:flex;align-items:center;gap:14px}
+@media(max-width:600px){.top .r>span{display:none}}
 </style>
 </head>
 <body>
-<div class="top"><img src="../assets/obra-horizontal-dark.svg" alt="Obra Digital"><span>Websites and job apps for Utah contractors</span></div>
+<div class="top"><img src="../assets/obra-horizontal-dark.svg" alt="Obra Digital"><div class="r"><span><span lang="en">Websites and job apps for Utah contractors</span><span lang="es">Páginas web y apps para contratistas en Utah</span></span><div class="lg" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></div></div>
 <main class="wrap">
  <section>
-  <div class="me"><img src="../assets/obra-avatar.png" alt=""><div><b>Cristian Millan</b><small>Founder, Obra Digital</small></div></div>
-  <h1>Let's talk about your <span>website.</span></h1>
-  <p class="lead">A quick phone call to walk through the concept I made for your business and see if it's a good fit. No pressure, no sales pitch.</p>
-  <div class="meta"><span>15 minutes</span><span>Phone call</span><span>Free</span><span>Weeknights 5:30 to 8:30 pm</span><span>Saturday mornings</span></div>
+  <div class="me"><img src="../assets/obra-avatar.png" alt=""><div><b>Cristian Millan</b><small><span lang="en">Founder, Obra Digital</span><span lang="es">Fundador, Obra Digital</span></small></div></div>
+  <h1><span lang="en">Let's talk about your <span>website.</span></span><span lang="es">Hablemos de tu <span>página web.</span></span></h1>
+  <p class="lead"><span lang="en">A free phone call to see what a website and app with your name and colors would look like, and whether it's a good fit. No pressure, no sales pitch.</span><span lang="es">Una llamada gratis para ver cómo se vería una página web y una app con tu nombre y tus colores, y si te conviene. Sin presión y sin venta forzada.</span></p>
+  <div class="meta"><span lang="en">15 minutes</span><span lang="es">15 minutos</span><span lang="en">Phone call</span><span lang="es">Llamada por teléfono</span><span lang="en">Free</span><span lang="es">Gratis</span><span lang="en">Weeknights 5:30 to 8:30 pm</span><span lang="es">Lunes a viernes de 5:30 a 8:30 pm</span><span lang="en">Saturday mornings</span><span lang="es">Sábados en la mañana</span></div>
   <ol>
-   <li><div><b>Pick a time</b><span>Weeknights after work or Saturday morning.</span></div></li>
-   <li><div><b>Tell me about your business</b><span>Your phone and your website or Instagram, so I come prepared.</span></div></li>
-   <li><div><b>I call you</b><span>At the number you leave. You'll get an invite and a reminder.</span></div></li>
+   <li><div><b><span lang="en">Pick a time</span><span lang="es">Elige un horario</span></b><span><span lang="en">Weeknights after work or Saturday morning.</span><span lang="es">Entre semana después del trabajo o el sábado en la mañana.</span></span></div></li>
+   <li><div><b><span lang="en">Tell me about your business</span><span lang="es">Cuéntame de tu negocio</span></b><span><span lang="en">Your phone and your website or Instagram, so I come prepared.</span><span lang="es">Tu teléfono y tu web o Instagram, así llego preparado.</span></span></div></li>
+   <li><div><b><span lang="en">I call you</span><span lang="es">Te llamo</span></b><span><span lang="en">At the number you leave. You'll get an invite and a reminder.</span><span lang="es">Al número que dejes. Te llega una invitación y un recordatorio.</span></span></div></li>
   </ol>
-  <p style="margin:22px 0 0"><a href="#qf" style="color:var(--orx);font-weight:700">Rather text? Answer 6 quick questions instead.</a></p>
-  <p class="es"><b>¿Prefieres en español?</b> Agenda igual y dímelo en las preguntas. Hablamos español.</p>
+  <p style="margin:22px 0 0"><a href="#qf" style="color:var(--orx);font-weight:700"><span lang="en">Rather text? Answer 6 quick questions instead.</span><span lang="es">¿Prefieres escribir? Responde 6 preguntas rápidas.</span></a></p>
+  <p class="es" lang="en"><b>¿Prefieres en español?</b> <a href="?lang=es" data-lang="es" style="color:var(--orx);font-weight:700">Ver esta página en español</a>. Hablamos español.</p>
+  <p class="es" lang="es"><b>Prefer English?</b> <a href="?lang=en" data-lang="en" style="color:var(--orx);font-weight:700">See this page in English</a>.</p>
  </section>
  <section>
   <div class="cal"><div class="bar"></div><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TleKOPvmve0QF4rXAChXb2a0nyloeL_lLZ2nt2D01EToVJB07ePc0FEVZIuRIujwxYygHVuaq?gv=true" title="Book a 15 minute call with Obra Digital" loading="lazy"></iframe></div>
-  <p class="alt">Calendar not loading? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TleKOPvmve0QF4rXAChXb2a0nyloeL_lLZ2nt2D01EToVJB07ePc0FEVZIuRIujwxYygHVuaq" target="_blank" rel="noopener">Open it in a new tab</a> or email <a href="mailto:cristian@obradigitalutah.com">cristian@obradigitalutah.com</a></p>
+  <p class="alt"><span lang="en">Calendar not loading?</span><span lang="es">¿No carga el calendario?</span> <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TleKOPvmve0QF4rXAChXb2a0nyloeL_lLZ2nt2D01EToVJB07ePc0FEVZIuRIujwxYygHVuaq" target="_blank" rel="noopener"><span lang="en">Open it in a new tab</span><span lang="es">Ábrelo en otra pestaña</span></a> <span lang="en">or email</span><span lang="es">o escribe a</span> <a href="mailto:cristian@obradigitalutah.com">cristian@obradigitalutah.com</a></p>
 
   <form class="qf" id="qf" novalidate>
-   <h2>Rather text than call?</h2>
-   <p>Answer these and send them to my phone. I reply the same day. <b>¿En español?</b> Escríbelo como quieras.</p>
-   <div class="g2"><label>Business name<input name="biz" autocomplete="organization" required></label><label>City<input name="city" autocomplete="address-level2" placeholder="Lehi, Orem, Draper..." required></label></div>
-   <label>Trade<select name="trade" required><option value="">Choose one</option><option>Roofing</option><option>Landscaping</option><option>Basements and remodels</option><option>Decks and fences</option><option>Concrete</option><option>Painting</option><option>HVAC, plumbing or electrical</option><option>Other</option></select></label>
-   <label>Current website <small>(leave empty if you don't have one)</small><input name="site" inputmode="url" placeholder="yourbusiness.com"></label>
-   <fieldset><legend>What do you need?</legend><div class="ch"><label><input type="radio" name="need" value="Website"><span>Website</span></label><label><input type="radio" name="need" value="Job app"><span>Job app</span></label><label><input type="radio" name="need" value="Website and job app"><span>Both</span></label><label><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
-   <fieldset><legend>When do you want it?</legend><div class="ch"><label><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label><input type="radio" name="when" value="In 1 to 3 months"><span>1 to 3 months</span></label><label><input type="radio" name="when" value="Just looking"><span>Just looking</span></label></div></fieldset>
-   <div class="g2"><label>Your name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
-   <div class="send"><button class="wa" type="submit" data-via="wa">Send by WhatsApp</button><button class="tx" type="submit" data-via="sms">Send by text</button></div>
+   <h2><span lang="en">Rather text than call?</span><span lang="es">¿Prefieres escribir en vez de llamar?</span></h2>
+   <p><span lang="en">Answer these and send them to my phone. I reply the same day.</span><span lang="es">Responde esto y mándamelo al celular. Te contesto el mismo día.</span></p>
+   <div class="g2"><label><span lang="en">Business name</span><span lang="es">Nombre del negocio</span><input name="biz" autocomplete="organization" required></label><label><span lang="en">City</span><span lang="es">Ciudad</span><input name="city" autocomplete="address-level2" placeholder="Lehi, Orem, Draper..." required></label></div>
+   <label><span lang="en">Trade</span><span lang="es">Rubro</span><select name="trade" required><option value="" data-es="Elige uno">Choose one</option><option value="Roofing" data-es="Techos">Roofing</option><option value="Landscaping" data-es="Jardinería y paisajismo">Landscaping</option><option value="Basements and remodels" data-es="Basements y remodelación">Basements and remodels</option><option value="Decks and fences" data-es="Decks y cercas">Decks and fences</option><option value="Concrete" data-es="Concreto">Concrete</option><option value="Painting" data-es="Pintura">Painting</option><option value="HVAC, plumbing or electrical" data-es="HVAC, plomería o electricidad">HVAC, plumbing or electrical</option><option value="Other" data-es="Otro">Other</option></select></label>
+   <label><span lang="en">Current website</span><span lang="es">Página web actual</span> <small><span lang="en">(leave empty if you don't have one)</span><span lang="es">(déjalo vacío si no tienes)</span></small><input name="site" inputmode="url" placeholder="yourbusiness.com" data-es-ph="tunegocio.com"></label>
+   <fieldset><legend><span lang="en">What do you need?</span><span lang="es">¿Qué necesitas?</span></legend><div class="ch"><label><input type="radio" name="need" value="Website"><span><span lang="en">Website</span><span lang="es">Página web</span></span></label><label><input type="radio" name="need" value="Job app"><span>App</span></label><label><input type="radio" name="need" value="Website and job app"><span><span lang="en">Both</span><span lang="es">Las dos</span></span></label><label><input type="radio" name="need" value="Not sure yet"><span><span lang="en">Not sure yet</span><span lang="es">No sé todavía</span></span></label></div></fieldset>
+   <fieldset><legend><span lang="en">When do you want it?</span><span lang="es">¿Para cuándo lo quieres?</span></legend><div class="ch"><label><input type="radio" name="when" value="As soon as possible"><span><span lang="en">As soon as possible</span><span lang="es">Lo antes posible</span></span></label><label><input type="radio" name="when" value="In 1 to 3 months"><span><span lang="en">1 to 3 months</span><span lang="es">En 1 a 3 meses</span></span></label><label><input type="radio" name="when" value="Just looking"><span><span lang="en">Just looking</span><span lang="es">Solo estoy viendo</span></span></label></div></fieldset>
+   <div class="g2"><label><span lang="en">Your name</span><span lang="es">Tu nombre</span><input name="name" autocomplete="name" required></label><label><span lang="en">Phone</span><span lang="es">Teléfono</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
+   <div class="send"><button class="wa" type="submit" data-via="wa"><span lang="en">Send by WhatsApp</span><span lang="es">Enviar por WhatsApp</span></button><button class="tx" type="submit" data-via="sms"><span lang="en">Send by text</span><span lang="es">Enviar por mensaje</span></button></div>
    <p class="err" id="qerr" role="alert"></p>
   </form>
  </section>
@@ -97,11 +106,23 @@ ol span{color:var(--muted);font-size:15px}
 <script data-goatcounter="https://obradigitalutah.goatcounter.com/count" data-goatcounter-settings='{"path":"book"}' async src="https://gc.zgo.at/count.js"></script>
 <script src="../assets/obra-track.js" data-page="book" defer></script>
 <script src="../assets/contact-bar.js" data-from="book" defer></script>
-<script>(function(){var f=document.getElementById('qf'),via='wa';f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via})});
+<script>(function(){
+var L='en';try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('obraLang');if(q==='es'||q==='en')L=q;else if(s==='es'||s==='en')L=s;else if(/^es\b/i.test(navigator.language||''))L='es'}catch(e){}
+var opts=[].slice.call(document.querySelectorAll('option[data-es]'));opts.forEach(function(o){o.dataset.en=o.textContent});
+var site=document.querySelector('[name=site]');
+function setLang(l){L=l;document.documentElement.lang=l;try{localStorage.setItem('obraLang',l)}catch(e){}
+ document.title=l==='es'?'Agenda una llamada | Obra Digital':'Book a call | Obra Digital';
+ opts.forEach(function(o){o.textContent=o.dataset[l]});site.placeholder=l==='es'?site.dataset.esPh:'yourbusiness.com';
+ document.querySelectorAll('.top .lg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+ document.getElementById('qerr').textContent=''}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();setLang(b.dataset.lang)})});
+setLang(L);
+var f=document.getElementById('qf'),via='wa';f.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via})});
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),need=['biz','city','trade','name','phone'].filter(function(k){return !String(d.get(k)||'').trim()});
- if(need.length){document.getElementById('qerr').textContent='Please fill in: '+need.map(function(k){return {biz:'business name',city:'city',trade:'trade',name:'your name',phone:'phone'}[k]}).join(', ')+'.';f.querySelector('[name='+need[0]+']').focus();return}
+ var N=L==='es'?{biz:'nombre del negocio',city:'ciudad',trade:'rubro',name:'tu nombre',phone:'teléfono'}:{biz:'business name',city:'city',trade:'trade',name:'your name',phone:'phone'};
+ if(need.length){document.getElementById('qerr').textContent=(L==='es'?'Completa: ':'Please fill in: ')+need.map(function(k){return N[k]}).join(', ')+'.';f.querySelector('[name='+need[0]+']').focus();return}
  document.getElementById('qerr').textContent='';
- var m='Free concept request\nBusiness: '+d.get('biz')+'\nTrade: '+d.get('trade')+'\nCity: '+d.get('city')+'\nWebsite: '+(d.get('site')||'none')+'\nNeeds: '+(d.get('need')||'not sure')+'\nWhen: '+(d.get('when')||'not said')+'\nName: '+d.get('name')+'\nPhone: '+d.get('phone');
+ var m='Free concept request ('+L.toUpperCase()+')\nBusiness: '+d.get('biz')+'\nTrade: '+d.get('trade')+'\nCity: '+d.get('city')+'\nWebsite: '+(d.get('site')||'none')+'\nNeeds: '+(d.get('need')||'not sure')+'\nWhen: '+(d.get('when')||'not said')+'\nName: '+d.get('name')+'\nPhone: '+d.get('phone');
  var u=via==='wa'?'https://wa.me/18017194237?text='+encodeURIComponent(m):'sms:+18017194237'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(m);
  location.href=u})})();</script>
 </body>
