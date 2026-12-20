@@ -201,7 +201,7 @@
   function editProduct(id, preset) {
     var p = preset || (id ? LS.byId(id) : null) || { id: "n" + Date.now(), name: "", cat: "herramientas", icon: "wrench", price: 0, stock: 0, type: prodT === "alquiler" ? "alquiler" : undefined, day: 0, week: 0, deposit: 0, units: 1 };
     var alq = p.type === "alquiler";
-    var iconOpts = ["drill", "grinder", "hammer", "wrench", "screwdriver", "tape", "bag", "brick", "bulb", "cable", "switch", "plug", "faucet", "pipe", "bucket", "roller", "brush", "hose", "shovel", "screw", "mixer", "scaffold"];
+    var iconOpts = ["drill", "grinder", "hammer", "saw", "wrench", "screwdriver", "tape", "bag", "brick", "bulb", "cable", "switch", "plug", "faucet", "pipe", "bucket", "roller", "brush", "hose", "shovel", "screw", "mixer", "scaffold"];
     var h = '<div class="hoja-h"><h3 class="display">' + (id ? "Editar" : "Nuevo producto") + '</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div><div class="hoja-b"><form id="fp">';
     h += '<div class="chips"><button type="button" class="chip" data-ty="venta" aria-pressed="' + !alq + '">Para vender</button><button type="button" class="chip" data-ty="alquiler" aria-pressed="' + alq + '">Para alquilar</button></div>';
     h += '<label class="campo"><span>Nombre</span><input class="in" name="name" required value="' + esc(p.name) + '" placeholder="Ej: Taladro percutor 650 W"></label>';

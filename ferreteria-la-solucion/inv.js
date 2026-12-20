@@ -412,26 +412,31 @@
   /* ---------- Entró mercadería ---------- */
   function invEntrada() {
     var E = I.entry;
-    var h = '<div class="pos two"><label class="drop" id="fotoDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg><b>Sacale una foto a la factura o al remito</b><small>La IA lee proveedor, productos, cantidades y costos. Vos revisás y confirmás.</small><input type="file" id="fotoIn" accept="image/*,application/pdf" capture="environment" hidden></label>' +
+    var h = '<div class="pos two"><div style="display:grid;gap:12px"><label class="drop" id="prodDrop" style="border-color:var(--amarillo-oscuro);background:#FFFBEA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14l3-5 2 3 3-2v5H8z"/></svg><b>Sacale una foto a los productos</b><small>Poné la mercadería en el mostrador. La IA reconoce cada cosa, cuenta y te arma la lista para aprobar.</small><input type="file" id="prodIn" accept="image/*" capture="environment" hidden></label><label class="drop" id="fotoDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg><b>Sacale una foto a la factura o al remito</b><small>La IA lee proveedor, productos, cantidades y costos. Vos revisás y confirmás.</small><input type="file" id="fotoIn" accept="image/*,application/pdf" capture="environment" hidden></label></div>' +
       '<div class="drop" style="cursor:default;text-align:left"><b style="margin-top:0">O cargalo a mano</b><small>Escaneá o buscá el producto y sumalo a la entrada.</small><div class="scan" style="margin-top:10px"><input class="in" id="enQ" type="search" placeholder="Código o nombre" list="enList"><button class="btn btn-az" id="enCam" aria-label="Escanear con la cámara">Cámara</button></div><datalist id="enList">' + venta().map(function (p) { return '<option value="' + esc(p.name) + '">'; }).join("") + "</datalist></div></div>";
     if (E && E.reading) {
-      h += '<div class="box" style="margin-top:16px;display:flex;gap:16px;align-items:center"><div class="scanline" style="width:140px;height:180px;flex:0 0 auto">' + (E.img ? '<img src="' + E.img + '" alt="" style="width:100%;height:100%;object-fit:cover">' : "") + '</div><div><h2 class="display">Leyendo la factura…</h2><p style="color:var(--texto-suave)">Buscando proveedor, renglones, cantidades y costos.</p></div></div>';
+      h += '<div class="box" style="margin-top:16px;display:flex;gap:16px;align-items:center"><div class="scanline" style="width:140px;height:180px;flex:0 0 auto">' + (E.img ? '<img src="' + E.img + '" alt="" style="width:100%;height:100%;object-fit:cover">' : "") + '</div><div>' + (E.kind === "productos" ? '<h2 class="display">Mirando los productos…</h2><p style="color:var(--texto-suave)">Reconociendo cada cosa, comparando con tu catálogo y contando.</p>' : '<h2 class="display">Leyendo la factura…</h2><p style="color:var(--texto-suave)">Buscando proveedor, renglones, cantidades y costos.</p>') + "</div></div>";
     } else if (E && E.lines.length) {
-      var tot = E.lines.reduce(function (a, l) { return a + l.qty * l.cost; }, 0);
-      h += '<div class="box" style="margin-top:16px">' + (E.fromPhoto ? '<div class="nota" style="margin-top:0">Demo: la lectura de la foto está simulada. En la versión real la IA lee tu factura de verdad y marca en amarillo lo que no está segura.</div>' : "") +
+      var tot = E.lines.reduce(function (a, l) { return a + (l.pid && l.qty > 0 ? l.qty * l.cost : 0); }, 0);
+      h += '<div class="box" style="margin-top:16px">' + (E.kind === "productos" ? '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' + (E.img ? '<img src="' + E.img + '" alt="Tu foto" style="width:96px;height:96px;object-fit:cover;border-radius:12px;flex:0 0 auto">' : "") + '<div class="nota" style="margin:0;flex:1;min-width:200px">Demo: el reconocimiento está simulado y siempre muestra este ejemplo. En la versión real la IA mira tu foto, la compara con las fotos de tu catálogo y marca en amarillo lo que no está segura. Nada cambia el stock hasta que confirmás.</div></div>' : E.fromPhoto ? '<div class="nota" style="margin-top:0">Demo: la lectura de la foto está simulada. En la versión real la IA lee tu factura de verdad y marca en amarillo lo que no está segura.</div>' : "") +
         '<h2 class="display">' + (E.supplier ? esc(sup(E.supplier).name) : "Entrada de mercadería") + "</h2>" + (E.doc ? '<p style="margin-top:-6px;color:var(--texto-suave)">' + esc(E.doc) + "</p>" : "");
       h += '<table class="tbl"><thead><tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Costo c/u</th><th class="num">Antes</th><th class="num">Var.</th><th></th></tr></thead><tbody>' + E.lines.map(function (l, i) {
-        var p = LS.byId(l.pid), v = p.cost ? (l.cost / p.cost - 1) * 100 : 0;
-        return '<tr' + (l.unsure ? ' style="background:#FFF7CC"' : "") + "><td><b>" + esc(p.name) + "</b>" + (l.unsure ? '<br><small class="flag">Revisá: no estoy seguro</small>' : "") + '</td><td class="num"><input class="in tq" data-eq="' + i + '" type="number" min="0" step="any" value="' + l.qty + '"></td><td class="num"><input class="in tq" style="width:100px" data-ec="' + i + '" type="number" min="0" step="any" value="' + l.cost + '"></td><td class="num">' + money(p.cost) + '</td><td class="num ' + (v > 0.5 ? "up" : v < -0.5 ? "down" : "") + '">' + (Math.abs(v) < 0.5 ? "=" : (v > 0 ? "+" : "") + v.toFixed(1) + "%") + '</td><td class="num"><button class="btn btn-ghost btn-sm" data-edel="' + i + '" aria-label="Quitar">×</button></td></tr>';
+        if (!l.pid) return '<tr style="background:#EEF3FF"><td colspan="6"><b>' + esc(l.seen) + '</b><br><small style="color:var(--azul)">No está en tu catálogo. ¿Lo agregás?</small><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-az btn-sm" data-enew="' + i + '">Agregar al catálogo</button><button class="btn btn-ghost btn-sm" data-edel="' + i + '">Ignorar</button></div></td></tr>';
+        var p = LS.byId(l.pid), v = p.cost ? (l.cost / p.cost - 1) * 100 : 0, miss = !(l.qty > 0);
+        var alt = l.alts && l.alts.length ? '<br><select class="in" data-ealt="' + i + '" style="margin-top:6px;padding:6px 8px;font-size:13px;width:auto;max-width:100%">' + [l.pid].concat(l.alts.filter(function (x) { return x !== l.pid; })).map(function (id) { return '<option value="' + id + '"' + (id === l.pid ? " selected" : "") + ">" + esc(LS.byId(id).name) + "</option>"; }).join("") + "</select>" : "";
+        return '<tr' + (l.unsure || miss ? ' style="background:#FFF7CC"' : "") + "><td><b>" + esc(p.name) + "</b>" + (l.conf ? ' <small style="color:var(--texto-suave)">' + Math.round(l.conf * 100) + "% seguro</small>" : "") + (l.why ? '<br><small class="flag">' + esc(l.why) + "</small>" : l.unsure ? '<br><small class="flag">Revisá: no estoy seguro</small>' : "") + alt + '</td><td class="num"><input class="in tq" data-eq="' + i + '" type="number" min="0" step="any" inputmode="decimal" placeholder="' + (p.um === "kg" ? "kg" : p.um === "m" ? "m" : "") + '" value="' + (miss ? "" : l.qty) + '">' + (p.um !== "u" ? '<br><small style="color:var(--texto-suave)">' + p.um + "</small>" : "") + '</td><td class="num"><input class="in tq" style="width:100px" data-ec="' + i + '" type="number" min="0" step="any" value="' + l.cost + '"></td><td class="num">' + money(p.cost) + '</td><td class="num ' + (v > 0.5 ? "up" : v < -0.5 ? "down" : "") + '">' + (Math.abs(v) < 0.5 ? "=" : (v > 0 ? "+" : "") + v.toFixed(1) + "%") + '</td><td class="num"><button class="btn btn-ghost btn-sm" data-edel="' + i + '" aria-label="Quitar">×</button></td></tr>';
       }).join("") + "</tbody></table>";
       h += '<label style="display:flex;gap:8px;align-items:center;margin:12px 0;font-weight:600"><input type="checkbox" id="keepM"' + (E.keep ? " checked" : "") + "> Mantener mi margen (si subió el costo, sube el precio de venta)</label>";
-      h += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><b style="font-size:18px">Total de la factura ' + money(tot) + '</b><div style="display:flex;gap:8px"><button class="btn btn-ghost" id="enCancel">Descartar</button><button class="btn btn-am" id="enOk">Confirmar entrada</button></div></div></div>';
+      var faltan = E.lines.filter(function (l) { return l.pid && !(l.qty > 0); }).length, nuevos = E.lines.filter(function (l) { return !l.pid; }).length;
+      if (faltan || nuevos) h += '<div class="nota">' + (faltan ? "Te falta poner la cantidad de " + faltan + " renglón" + (faltan > 1 ? "es" : "") + ". " : "") + (nuevos ? "Hay " + nuevos + " producto" + (nuevos > 1 ? "s" : "") + " que no está en tu catálogo. " : "") + "Lo que quede sin completar no se carga.</div>";
+      h += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><b style="font-size:18px">' + (E.kind === "productos" ? "Total a costo " : "Total de la factura ") + money(tot) + '</b><div style="display:flex;gap:8px"><button class="btn btn-ghost" id="enCancel">Descartar</button><button class="btn btn-am" id="enOk">Confirmar entrada</button></div></div></div>';
     }
     var hist = S().moves.filter(function (m) { return m.type === "entrada"; });
     var groups = {}; hist.forEach(function (m) { (groups[m.ref] = groups[m.ref] || { date: m.date, n: 0, val: 0 }); groups[m.ref].n++; groups[m.ref].val += m.qty * (m.cost || 0); });
     h += '<div class="box" style="margin-top:16px"><h2 class="display">Últimas entradas</h2>' + (Object.keys(groups).length ? Object.keys(groups).reverse().map(function (k) { var g = groups[k]; return '<div class="row"><div class="ic az">' + icon("bag", "") + '</div><div class="tx"><b>' + esc(k) + "</b><small>" + dmy(g.date) + " · " + g.n + " producto" + (g.n > 1 ? "s" : "") + "</small></div><b>" + money(g.val) + "</b></div>"; }).join("") : '<p style="color:var(--texto-suave)">Todavía no cargaste entradas. Probá sacándole una foto a cualquier papel para ver cómo funciona.</p>') + "</div>";
     $("#invBody").innerHTML = h;
     $("#fotoIn").onchange = function (e) { var f = e.target.files[0]; if (!f) return; readInvoice(f); };
+    $("#prodIn").onchange = function (e) { var f = e.target.files[0]; if (!f) return; readProducts(f); };
     var dz = $("#fotoDrop");
     dz.ondragover = function (e) { e.preventDefault(); dz.classList.add("over"); };
     dz.ondragleave = function () { dz.classList.remove("over"); };
@@ -442,13 +447,38 @@
     enQ.onchange = function () { var p = venta().filter(function (x) { return x.name === enQ.value; })[0]; if (p) addManual(p); };
     $("#enCam").onclick = function () { openCamera(function (code) { addManual(findByCode(code)); }); };
     if (E && E.lines) {
-      $$("[data-eq]").forEach(function (inp) { inp.onchange = function () { E.lines[+inp.dataset.eq].qty = round2(+inp.value || 0); invEntrada(); }; });
+      $$("[data-eq]").forEach(function (inp) { inp.onchange = function () { var l = E.lines[+inp.dataset.eq]; l.qty = round2(+String(inp.value).replace(",", ".") || 0); if (l.qty > 0 && l.ask) { l.why = ""; l.unsure = false; } invEntrada(); }; });
       $$("[data-ec]").forEach(function (inp) { inp.onchange = function () { E.lines[+inp.dataset.ec].cost = round2(+inp.value || 0); E.lines[+inp.dataset.ec].unsure = false; invEntrada(); }; });
       $$("[data-edel]").forEach(function (b) { b.onclick = function () { E.lines.splice(+b.dataset.edel, 1); invEntrada(); }; });
+      $$("[data-ealt]").forEach(function (sel) { sel.onchange = function () { var l = E.lines[+sel.dataset.ealt], np = LS.byId(sel.value); l.pid = np.id; l.cost = np.cost; l.unsure = false; l.why = ""; l.conf = 0; invEntrada(); }; });
+      $$("[data-enew]").forEach(function (b) { b.onclick = function () { var l = E.lines[+b.dataset.enew]; E.lines.splice(+b.dataset.enew, 1); invEntrada(); A.editProduct(null, { id: "n" + Date.now(), name: l.seen, cat: l.cat || "herramientas", icon: "wrench", price: 0, stock: 0, day: 0, week: 0, deposit: 0, units: 1 }); }; });
       var km = $("#keepM"); if (km) km.onchange = function () { E.keep = km.checked; };
       var ok = $("#enOk"); if (ok) ok.onclick = confirmEntry;
       var cn = $("#enCancel"); if (cn) cn.onclick = function () { I.entry = null; invEntrada(); };
     }
+  }
+  // Simulación del reconocimiento de productos por foto (en la versión real: IA con visión contra el catálogo)
+  var PHOTO_SETS = [
+    [{ pid: "p4", qty: 1, conf: 0.74, alts: ["p30"], why: "¿Carpintero o galponero? Elegí el correcto." },
+     { pid: "p29", qty: 1, conf: 0.97 },
+     { pid: "p28", qty: 0, conf: 0.91, ask: 1, why: "Veo unos 50 clavos sueltos. Contar piezas chicas con una foto no es exacto: pesalos y poné los kg." },
+     { seen: "Nivel de aluminio 40 cm", cat: "herramientas" }],
+    [{ pid: "p11", qty: 6, conf: 0.95 },
+     { pid: "p14", qty: 4, conf: 0.92 },
+     { pid: "p17", qty: 3, conf: 0.68, why: "Las cajitas se tapan entre sí. Contalas: pueden ser 3 o 4." },
+     { pid: "p25", qty: 0, conf: 0.88, ask: 1, why: "Es una bolsa cerrada. Fijate en la etiqueta cuántos tornillos trae." }]
+  ];
+  function readProducts(file) {
+    var url = /^image\//.test(file.type) ? URL.createObjectURL(file) : "";
+    I.entry = { reading: true, kind: "productos", img: url, lines: [] }; invEntrada();
+    setTimeout(function () {
+      var set = PHOTO_SETS[(I.photoN = (I.photoN || 0) + 1) % PHOTO_SETS.length === 1 ? 0 : 1] || PHOTO_SETS[0];
+      I.entry = { kind: "productos", img: url, doc: "Foto de productos · " + dmy(new Date().toISOString()), keep: true, lines: set.map(function (x) {
+        if (!x.pid) return { seen: x.seen, cat: x.cat };
+        var p = LS.byId(x.pid); return { pid: p.id, qty: x.qty, cost: p.cost, conf: x.conf, alts: x.alts, why: x.why || "", ask: x.ask, unsure: x.conf < 0.8 && !x.ask };
+      }) };
+      invEntrada(); A.toast("Reconocí " + set.length + " cosas. Lo amarillo, revisalo.");
+    }, reduce ? 300 : 2000);
   }
   function readInvoice(file) {
     var url = /^image\//.test(file.type) ? URL.createObjectURL(file) : "";
@@ -466,10 +496,10 @@
     }, reduce ? 300 : 1800);
   }
   function confirmEntry() {
-    var E = I.entry, ref = E.doc ? E.doc.split(" · ")[0] + " · " + sup(E.supplier).name.replace(" (ejemplo)", "") : "Carga manual " + dmy(new Date().toISOString());
+    var E = I.entry, ref = E.kind === "productos" ? "Foto de productos " + dmy(new Date().toISOString()) : E.doc ? E.doc.split(" · ")[0] + " · " + sup(E.supplier).name.replace(" (ejemplo)", "") : "Carga manual " + dmy(new Date().toISOString());
     var changed = 0;
     E.lines.forEach(function (l) {
-      var p = LS.byId(l.pid); if (!p || !(l.qty > 0)) return;
+      var p = l.pid && LS.byId(l.pid); if (!p || !(l.qty > 0)) return;
       p.stock = round2(p.stock + l.qty);
       if (l.cost > 0 && Math.abs(l.cost - p.cost) > 0.005) { p.cost = l.cost; if (E.keep) { p.price = LS.priceFromCost(p.cost, p.margin || 45, p.cost < 200 ? 1 : 10); p.priceDate = today(); changed++; } else p.margin = Math.round((p.price / p.cost - 1) * 1000) / 10; }
       S().moves.push({ date: new Date().toISOString(), pid: p.id, qty: l.qty, cost: l.cost, type: "entrada", ref: ref });
@@ -579,9 +609,10 @@
     var counted = items.filter(function (p) { return C.vals[p.id] !== undefined && C.vals[p.id] !== ""; }).length;
     var h = '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 class="display" style="margin:0">Hoy toca: ' + esc(C.zone) + '</h2><small style="color:var(--texto-suave)">Elegimos la zona que hace más tiempo que no se cuenta. Son 10 minutos.</small></div><select class="in" id="cZone" style="width:auto">' + zones().map(function (z) { return '<option' + (z === C.zone ? " selected" : "") + ">" + esc(z) + "</option>"; }).join("") + "</select></div>";
     h += '<div style="height:8px;background:#eef0f3;border-radius:4px;margin:14px 0 6px;overflow:hidden"><i style="display:block;height:100%;width:' + (items.length ? counted / items.length * 100 : 0) + '%;background:var(--verde);transition:width .4s var(--ease)"></i></div><small style="color:var(--texto-suave)">' + counted + " de " + items.length + " contados</small>";
+    h += '<label class="btn btn-am btn-block" style="margin:14px 0 4px;cursor:pointer" id="shelfBtn">' + (C.shelfReading ? "Mirando el estante…" : "Sacale una foto al estante y la IA propone las cantidades") + '<input type="file" id="shelfIn" accept="image/*" capture="environment" hidden></label>';
     h += items.map(function (p) {
       var v = C.vals[p.id], d = v === undefined || v === "" ? null : round2(+v - p.stock);
-      return '<div class="row cnt-row"><div class="ic">' + icon(p.icon, "") + '</div><div class="tx"><b>' + esc(p.name) + "</b><small>" + esc(p.loc) + " · el sistema dice <b>" + qf(p.stock, p.um) + "</b>" + (d === null ? "" : d === 0 ? ' · <span class="diff-0">coincide</span>' : ' · <span class="diff-n">' + (d > 0 ? "sobran " : "faltan ") + qf(Math.abs(d), p.um) + "</span>") + "</small></div>" +
+      return '<div class="row cnt-row"><div class="ic">' + icon(p.icon, "") + '</div><div class="tx"><b>' + esc(p.name) + "</b><small>" + esc(p.loc) + " · el sistema dice <b>" + qf(p.stock, p.um) + "</b>" + (d === null ? "" : d === 0 ? ' · <span class="diff-0">coincide</span>' : ' · <span class="diff-n">' + (d > 0 ? "sobran " : "faltan ") + qf(Math.abs(d), p.um) + "</span>") + "</small>" + (C.why && C.why[p.id] ? '<small class="flag" style="display:block">' + esc(C.why[p.id]) + "</small>" : "") + "</div>" +
         '<label class="btn btn-ghost btn-sm" style="cursor:pointer" title="Contar con foto">Foto<input type="file" accept="image/*" capture="environment" hidden data-cf="' + p.id + '"></label><input class="in' + (C.prop[p.id] ? " prop" : "") + '" data-cv="' + p.id + '" type="number" min="0" step="any" inputmode="decimal" placeholder="¿Cuántos?" value="' + (v === undefined ? "" : esc(v)) + '" aria-label="Cantidad contada de ' + esc(p.name) + '"></div>';
     }).join("");
     h += '<div class="nota">Tornillos, tarugos y clavos: contá las cajas cerradas y pesá lo suelto. "Foto" propone un número con IA (simulado en la demo): revisalo siempre, porque contar muchas piezas amontonadas con una foto todavía falla.</div>';
@@ -590,8 +621,22 @@
     h += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px"><b>' + (diffs.length ? diffs.length + " diferencia" + (diffs.length > 1 ? "s" : "") + " · " + (val < 0 ? "faltante " : "sobrante ") + money(Math.abs(val)) : counted ? "Todo coincide hasta ahora" : "") + '</b><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + (diffs.length ? '<select class="in" id="cWhy" style="width:auto"><option>Venta sin registrar</option><option>Rotura o falla</option><option>Error de carga</option><option>Robo o pérdida</option></select>' : "") + '<button class="btn btn-am" id="cDone"' + (counted ? "" : " disabled") + ">" + (diffs.length ? "Ajustar stock y terminar" : "Terminar conteo") + "</button></div></div></div>";
     h += '<div class="box"><h2 class="display">Conteos anteriores</h2>' + S().counts.slice().reverse().map(function (c) { return '<div class="row"><div class="ic">' + icon("tape", "") + '</div><div class="tx"><b>' + esc(c.zone) + " · " + dmy(c.date) + "</b><small>" + c.items + " productos" + (c.note ? " · " + esc(c.note) : "") + '</small></div><b class="' + (c.diffValue < 0 ? "up" : c.diffValue > 0 ? "" : "down") + '">' + (c.diffValue ? (c.diffValue < 0 ? "− " : "+ ") + money(Math.abs(c.diffValue)) : "Sin diferencias") + "</b></div>"; }).join("") + "</div>";
     $("#invBody").innerHTML = h;
-    $("#cZone").onchange = function (e) { I.count = { zone: e.target.value, vals: {}, prop: {} }; invConteo(); };
-    $$("[data-cv]").forEach(function (inp) { inp.onchange = function () { C.vals[inp.dataset.cv] = inp.value; delete C.prop[inp.dataset.cv]; invConteo(); }; });
+    $("#cZone").onchange = function (e) { I.count = { zone: e.target.value, vals: {}, prop: {}, why: {} }; invConteo(); };
+    $$("[data-cv]").forEach(function (inp) { inp.onchange = function () { C.vals[inp.dataset.cv] = inp.value; delete C.prop[inp.dataset.cv]; if (C.why) delete C.why[inp.dataset.cv]; invConteo(); }; });
+    $("#shelfIn").onchange = function (e) {
+      if (!e.target.files[0]) return; C.shelfReading = true; invConteo();
+      setTimeout(function () {
+        C.shelfReading = false; C.why = C.why || {}; var n = 0;
+        items.forEach(function (p, i) {
+          if (C.vals[p.id] !== undefined && C.vals[p.id] !== "") return;
+          if (p.um !== "u") { C.why[p.id] = "Va suelto por " + (p.um === "kg" ? "kilo: pesalo" : "metro: medilo") + ". La foto no sirve para esto."; return; }
+          if (p.stock > 60) { C.why[p.id] = "Hay muchos y se tapan. Contá las cajas cerradas."; return; }
+          var off = i % 3 === 1 ? -1 : 0; C.vals[p.id] = Math.max(0, Math.round(p.stock + off)); C.prop[p.id] = 1; n++;
+          if (off) C.why[p.id] = "No estoy seguro: puede haber uno atrás. Revisalo.";
+        });
+        invConteo(); A.toast(n ? "La IA propuso " + n + " cantidades. Revisá las amarillas." : "No encontré nada para contar con la foto.");
+      }, reduce ? 300 : 1800);
+    };
     $$("[data-cf]").forEach(function (inp) { inp.onchange = function () { var p = LS.byId(inp.dataset.cf), lbl = inp.parentNode; lbl.textContent = "Contando…"; setTimeout(function () { var guess = p.um === "u" ? Math.max(0, Math.round(p.stock + (Math.random() < .5 ? 0 : (Math.random() < .5 ? -1 : 1) * Math.ceil(p.stock * 0.06)))) : round2(p.stock); C.vals[p.id] = guess; C.prop[p.id] = 1; invConteo(); A.toast("La IA propone " + qf(guess, p.um) + ". Revisalo y corregí si hace falta."); }, reduce ? 200 : 1200); }; });
     var done = $("#cDone"); if (done) done.onclick = function () {
       var why = $("#cWhy") ? $("#cWhy").value : "";

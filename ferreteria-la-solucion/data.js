@@ -43,6 +43,8 @@
     { id: "p26", name: "Tarugo nylon 8 mm", cat: "fijaciones", icon: "screw", price: 45, stock: 3000, unit: "unidad", qtyPrice: { min: 100, price: 35 } },
     { id: "p27", name: "Cadena eslabón 4 mm (por metro)", cat: "fijaciones", icon: "cable", price: 3900, stock: 48.5, unit: "metro", um: "m" },
     { id: "p28", name: "Clavos punta París 2\" (por kg)", cat: "fijaciones", icon: "screw", price: 6800, stock: 37.5, unit: "kg", um: "kg", tag: "Suelto" },
+    { id: "p29", name: "Serrucho carpintero 20\"", cat: "herramientas", icon: "saw", price: 15900, stock: 14 },
+    { id: "p30", name: "Martillo galponero 25 mm", cat: "herramientas", icon: "hammer", price: 10900, stock: 12 },
     // Alquiler: herramientas eléctricas
     { id: "r1", name: "Rotomartillo demoledor 1500 W", cat: "herramientas", icon: "drill", type: "alquiler", day: 18000, week: 90000, deposit: 60000, units: 2, tag: "Alquiler" },
     { id: "r2", name: "Hidrolavadora 2200 W", cat: "herramientas", icon: "hose", type: "alquiler", day: 15000, week: 75000, deposit: 40000, units: 3, tag: "Alquiler" },
@@ -239,6 +241,7 @@
     grinder: '<circle cx="14" cy="22" r="9"/><circle cx="14" cy="22" r="3"/><path d="M23 19h19v7H23z"/>',
     screwdriver: '<path d="M8 40l4-4 14-14"/><path d="M26 22l8-8 6 6-8 8z"/><path d="M34 14l4-4"/>',
     hammer: '<path d="M10 40l20-20"/><path d="M22 10l10-4 10 10-4 4-6-2-4 4-6-6 4-4z"/>',
+    saw: '<path d="M6 30l26-18 6 4-24 22z"/><path d="M32 12l8-6 4 6-6 4"/><path d="M10 33l2 3M14 30l2 3M18 27l2 3M22 24l2 3"/>',
     wrench: '<path d="M10 40l18-18"/><path d="M28 22a9 9 0 1 0 8-12l-6 6-4-1-1-4 6-6a9 9 0 0 0-11 11"/>',
     tape: '<circle cx="20" cy="24" r="12"/><circle cx="20" cy="24" r="4"/><path d="M32 30h10v6H26"/>',
     bag: '<path d="M12 12h24l4 28H8z"/><path d="M16 12l2-4h12l2 4"/><path d="M15 24h18M14 31h20"/>',
