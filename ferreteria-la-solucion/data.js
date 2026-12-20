@@ -210,13 +210,14 @@
   var state;
   function load() {
     try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
-    if (!state || !state.products) reset(true);
+    // demo: los datos de ejemplo se arman de nuevo cada día para que las ventas y los pedidos se vean de hoy
+    if (!state || !state.products || state.seeded !== dayStr(0)) reset(true);
     else if (!state.fees) { state.fees = JSON.parse(JSON.stringify(FEES)); save(); }
     return state;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* almacenamiento no disponible: la demo sigue en memoria */ } }
   function reset(silent) {
-    state = { v: 2, fees: JSON.parse(JSON.stringify(FEES)), products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), customers: seedCustomers(), expenses: seedExpenses(), suppliers: JSON.parse(JSON.stringify(SUPPLIERS)), moves: [], counts: [{ id: "k1", date: dayStr(-7), zone: "Pasillo 3", items: 3, diffValue: -4800, note: "Faltaban 2 tomacorrientes" }], labelsPrinted: dayStr(-10), nextN: 1042 };
+    state = { v: 2, seeded: dayStr(0), fees: JSON.parse(JSON.stringify(FEES)), products: JSON.parse(JSON.stringify(SEED_PRODUCTS)), orders: seedOrders(), sales: seedSales(), customers: seedCustomers(), expenses: seedExpenses(), suppliers: JSON.parse(JSON.stringify(SUPPLIERS)), moves: [], counts: [{ id: "k1", date: dayStr(-7), zone: "Pasillo 3", items: 3, diffValue: -4800, note: "Faltaban 2 tomacorrientes" }], labelsPrinted: dayStr(-10), nextN: 1042 };
     save();
     if (!silent) location.reload();
   }
