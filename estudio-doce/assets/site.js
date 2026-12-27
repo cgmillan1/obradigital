@@ -79,5 +79,23 @@
     requestAnimationFrame(run);
   }
 
+  /* ficha de cada proyecto */
+  const cd = $('#case');
+  const openCase = k => {
+    const c = (window.CASES || {})[k]; if (!c || !cd) return;
+    $('#caseS').textContent = c.s; $('#caseT').textContent = c.c; $('#caseP').textContent = c.p; $('#caseD').textContent = c.d;
+    $('#caseImgs').innerHTML = c.imgs.map((f, i) => `<img src="v2/media/${f}${i ? '-s' : ''}.webp" alt="">`).join('');
+    cd.showModal(); cd.querySelector('.case-in').scrollTop = 0; history.replaceState(null, '', '#' + k);
+  };
+  const closeCase = () => { cd.close(); history.replaceState(null, '', location.pathname + location.search); };
+  if (cd) {
+    $$('[data-case]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openCase(a.dataset.case); }));
+    $('#closeCase').addEventListener('click', closeCase);
+    cd.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });
+    cd.addEventListener('click', e => { if (e.target === cd) closeCase(); });
+    cd.querySelector('[data-close]').addEventListener('click', () => cd.close());
+    if (window.CASES && CASES[location.hash.slice(1)]) openCase(location.hash.slice(1));
+  }
+
   onScroll();
 })();
