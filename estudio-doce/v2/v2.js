@@ -54,19 +54,39 @@
 
   /* índice de trabajos: vista previa que sigue al mouse */
   const peek = $('#peek'), pimg = peek.querySelector('img');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   $$('#idx li').forEach(li => {
-    const f = li.dataset.img;
-    li.insertAdjacentHTML('afterbegin', `<img class="th" src="media/${f}-s.webp" alt="" loading="lazy">`);
-    li.addEventListener('mouseenter', () => { pimg.src = `media/${f}-s.webp`; peek.classList.add('on'); });
-    li.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    const f = li.dataset.img, a = li.querySelector('a');
+    a.insertAdjacentHTML('afterbegin', `<img class="th" src="media/${f}-s.webp" alt="" loading="lazy">`);
+    if (fine) {
+      a.addEventListener('mouseenter', () => { pimg.src = `media/${f}-s.webp`; peek.classList.add('on'); });
+      a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    }
+    a.addEventListener('click', e => { e.preventDefault(); peek.classList.remove('on'); openCase(a.dataset.case); });
   });
+
+  /* ficha de cada trabajo */
+  const cd = $('#case');
+  function openCase(k) {
+    const c = (window.CASES || {})[k]; if (!c) return;
+    $('#caseS').textContent = c.s; $('#caseT').textContent = c.c; $('#caseP').textContent = c.p; $('#caseD').textContent = c.d;
+    $('#caseImgs').innerHTML = c.imgs.map((f, i) => `<img src="media/${f}${i ? '-s' : ''}.webp" alt="">`).join('');
+    cd.showModal(); cd.querySelector('.case-in').scrollTop = 0;
+    history.replaceState(null, '', '#' + k);
+  }
+  const closeCase = () => { cd.close(); history.replaceState(null, '', location.pathname + location.search); };
+  $('#closeCase').addEventListener('click', closeCase);
+  cd.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });
+  cd.querySelector('[data-close]').addEventListener('click', () => cd.close());
+  if (window.CASES && CASES[location.hash.slice(1)]) openCase(location.hash.slice(1));
+
   let mx = 0, my = 0, px = 0, py = 0, moving = false;
   const follow = () => {
     px += (mx - px) * .16; py += (my - py) * .16;
     peek.style.transform = `translate3d(${px + 28}px,${py - peek.offsetHeight / 2}px,0) rotate(${clamp((mx - px) / 40, -4, 4)}deg)`;
     if (Math.abs(mx - px) + Math.abs(my - py) > .4) requestAnimationFrame(follow); else moving = false;
   };
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!moving) { moving = true; requestAnimationFrame(follow); } }, { passive: true });
+  if (fine) addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!moving) { moving = true; requestAnimationFrame(follow); } }, { passive: true });
 
   /* todo lo que depende del scroll, en un solo cuadro */
   const hero = $('#hero'), frame = $('#heroFrame'), copy = $('#heroCopy');

@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="../assets/photos/hero-poster-m.webp" media="(max-width:619px)">
 <link rel="preload" as="image" href="../assets/photos/hero-poster.webp" media="(min-width:620px)">
 <style>html,body{background:#060708}</style>
-<link rel="stylesheet" href="v2.css?v=1">
+<link rel="stylesheet" href="v2.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Estudio Doce","url":"https://estudiodoce.net","email":"estudiodoce.contacto@gmail.com","sameAs":["https://www.instagram.com/estudio.doce.arg/"],"address":{"@type":"PostalAddress","streetAddress":"Laprida 670 Oeste","addressLocality":"San Juan","addressRegion":"San Juan","addressCountry":"AR"},"areaServed":"San Juan, Cuyo","description":"Productora audiovisual para minería, construcción, arquitectura, industria y energía."}</script>
 </head>
 <body>
@@ -94,17 +94,17 @@
   <div class="wrap">
     <div class="sec-h">
       <h2 class="h-l">Trabajos</h2>
-      <p>Algunos clientes y piezas. Pasá el mouse por cada fila para ver un cuadro.</p>
+      <p>Algunos clientes y piezas. Tocá cada uno para ver más.</p>
     </div>
     <ul class="idx" id="idx">
-      <li data-img="campera"><span class="c">Proyecto Altar</span><span class="p">Perforistas en altura</span><span class="s">Minería</span></li>
-      <li data-img="fila"><span class="c">Los Azules</span><span class="p">Desarrollo de comunidades</span><span class="s">Minería</span></li>
-      <li data-img="nieve"><span class="c">Veladero</span><span class="p">Registro en cordillera</span><span class="s">Minería</span></li>
-      <li data-img="pala"><span class="c">Velódromo Vicente Chancay</span><span class="p">Registro de obra por etapas</span><span class="s">Construcción</span></li>
-      <li data-img="render"><span class="c">Grupo Alade</span><span class="p">Lanzamiento inmobiliario</span><span class="s">Arquitectura</span></li>
-      <li data-img="vinos"><span class="c">Bodega Xumek</span><span class="p">Publicidad</span><span class="s">Vitivinicultura</span></li>
-      <li data-img="evento"><span class="c">MapalSigma</span><span class="p">Stand en ExpoMinera</span><span class="s">Eventos</span></li>
-      <li data-img="planta"><span class="c">Sigma S.A.</span><span class="p">Rebranding</span><span class="s">Industria</span></li>
+      <li data-img="campera"><a href="#altar" data-case="altar"><span class="c">Proyecto Altar</span><span class="p">Perforistas en altura</span><span class="s">Minería</span></a></li>
+      <li data-img="fila"><a href="#azules" data-case="azules"><span class="c">Los Azules</span><span class="p">Desarrollo de comunidades</span><span class="s">Minería</span></a></li>
+      <li data-img="nieve"><a href="#veladero" data-case="veladero"><span class="c">Veladero</span><span class="p">Registro en cordillera</span><span class="s">Minería</span></a></li>
+      <li data-img="pala"><a href="#velodromo" data-case="velodromo"><span class="c">Velódromo Vicente Chancay</span><span class="p">Registro de obra por etapas</span><span class="s">Construcción</span></a></li>
+      <li data-img="render"><a href="#alade" data-case="alade"><span class="c">Grupo Alade</span><span class="p">Lanzamiento inmobiliario</span><span class="s">Arquitectura</span></a></li>
+      <li data-img="vinos"><a href="#xumek" data-case="xumek"><span class="c">Bodega Xumek</span><span class="p">Publicidad</span><span class="s">Vitivinicultura</span></a></li>
+      <li data-img="evento"><a href="#mapal" data-case="mapal"><span class="c">MapalSigma</span><span class="p">Stand en ExpoMinera</span><span class="s">Eventos</span></a></li>
+      <li data-img="planta"><a href="#sigma" data-case="sigma"><span class="c">Sigma S.A.</span><span class="p">Rebranding</span><span class="s">Industria</span></a></li>
     </ul>
     <p class="fine">Clientes y piezas tomados del brochure del estudio; las imágenes son cuadros del reel 2025.</p>
   </div>
@@ -237,11 +237,25 @@
 
 <div class="mbar" id="mbar"><a class="btn" href="#contacto">Pedir presupuesto</a><button class="lnk" type="button" data-reel>Reel</button></div>
 
+<dialog id="case" class="case" aria-labelledby="caseT">
+  <div class="case-in">
+    <button class="x" id="closeCase" type="button">Cerrar</button>
+    <p class="case-s" id="caseS"></p>
+    <h2 class="h-l" id="caseT"></h2>
+    <p class="case-p" id="caseP"></p>
+    <div class="case-imgs" id="caseImgs"></div>
+    <p class="case-d" id="caseD"></p>
+    <div class="case-act"><a class="btn" href="#contacto" data-close>Quiero algo así</a><button class="lnk" type="button" data-reel>Ver reel 2025</button></div>
+    <p class="fine">Las imágenes son cuadros del reel 2025 del estudio.</p>
+  </div>
+</dialog>
+<script>window.CASES={"altar": {"c": "Proyecto Altar", "p": "Perforistas en altura", "s": "Minería", "d": "Registro del trabajo de los perforistas en la plataforma: equipo, maniobras y entrevistas en sitio, con los protocolos de seguridad del proyecto.", "imgs": ["campera", "pala", "camion"]}, "azules": {"c": "Los Azules", "p": "Desarrollo de comunidades", "s": "Minería", "d": "Piezas sobre el trabajo del proyecto con las comunidades cercanas: la gente, los encuentros y lo que cambia en el lugar.", "imgs": ["fila", "equipo", "valle"]}, "veladero": {"c": "Veladero", "p": "Registro en cordillera", "s": "Minería", "d": "Cobertura en altura y con nieve: maquinaria, personal en operación y tomas aéreas del entorno de cordillera.", "imgs": ["nieve", "rajo", "camion"]}, "velodromo": {"c": "Velódromo Vicente Chancay", "p": "Registro de obra por etapas", "s": "Construcción", "d": "Registro de la obra a lo largo del tiempo, con visitas periódicas, tomas aéreas de avance y un banco de imágenes para la comunicación del proyecto.", "imgs": ["pala", "dique", "ciudad"]}, "alade": {"c": "Grupo Alade", "p": "Lanzamiento inmobiliario", "s": "Arquitectura", "d": "Piezas para presentar un proyecto antes de que exista: renders, maqueta y el estudio de arquitectura trabajando.", "imgs": ["render", "plano", "casa"]}, "xumek": {"c": "Bodega Xumek", "p": "Publicidad", "s": "Vitivinicultura", "d": "Publicidad para redes y medios, del viñedo a la botella.", "imgs": ["vinos", "vinedo", "cultivo"]}, "mapal": {"c": "MapalSigma", "p": "Stand en ExpoMinera", "s": "Eventos", "d": "Diseño del stand para ExpoMinera San Juan y una experiencia 360 para los visitantes, con la cobertura del evento.", "imgs": ["evento", "cantante", "carrera"]}, "sigma": {"c": "Sigma S.A.", "p": "Rebranding", "s": "Industria", "d": "Nueva identidad para la empresa, aplicada a vehículos, maquinaria e indumentaria, con fotos y video de la operación.", "imgs": ["planta", "crepusculo", "chofer"]}};</script>
+
 <dialog id="reel" aria-label="Reel 2025">
   <button class="x" id="closeReel" aria-label="Cerrar">Cerrar</button>
   <video id="reelVid" controls playsinline preload="none" data-src="https://estudiodoce.net/wp-content/uploads/2025/07/video-web.mp4"></video>
 </dialog>
 
-<script src="v2.js?v=1" defer></script>
+<script src="v2.js?v=2" defer></script>
 </body>
 </html>
