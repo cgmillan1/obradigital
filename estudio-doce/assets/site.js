@@ -127,7 +127,7 @@
       if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 80 : 118); }
     };
     size(); addEventListener('resize', size);
-    const g = 3.2;                                 /* más rápida: una pasada en algo menos de 2 s */
+    const g = 2.2;                                 /* ritmo tranquilo: una pasada en unos 2,5 s */
     let th = 0.02, om = 0, t0pump = 0, drag = false, lastT = 0, vis = false, moved = 0;
     addEventListener('doce-intro-done', () => { if (!drag) { th = 0.02; om = 0; t0pump = 0; } });
     const amp = () => Afull * Math.PI / 180;
