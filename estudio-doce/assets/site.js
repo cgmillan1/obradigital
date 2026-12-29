@@ -16,7 +16,9 @@
   const intro = $('#intro');
   if (intro && !intro.hidden) {
     const iv = $('#introVid'); let done = false;
-    iv.src = 'assets/intro/' + (innerWidth / innerHeight < .9 ? 'intro-m.mp4' : 'intro-d.mp4');
+    const vert = innerWidth / innerHeight < .9;
+    iv.poster = 'assets/intro/' + (vert ? 'intro-poster-m.webp' : 'intro-poster.webp');
+    iv.src = 'assets/intro/' + (vert ? 'intro-m.mp4' : 'intro-d.mp4');
     const finish = () => {
       if (done) return; done = true;
       try { sessionStorage.setItem('doce-intro', '1'); } catch (_) {}
