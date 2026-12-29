@@ -75,12 +75,90 @@ h1 em{font-style:normal;color:var(--acc)}
 .made .ph{display:grid;place-items:center}.made .ph img{width:62%;border-radius:28px;mix-blend-mode:normal}
 .made small{display:block;margin-top:18px;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8E8A86}
 @media(max-width:820px){.made{grid-template-columns:1fr}.made .stage{max-height:380px}}
+.trades{background:#F7F5F2;padding:clamp(56px,8vw,100px) max(5vw,18px);color:#1C1C1E}
+.trades h2{font:900 clamp(30px,4.4vw,56px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.trades h2 em{font-style:normal;color:#F26B1D}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.tile{border:0;background:#ECE8E2;border-radius:24px;padding:14px 14px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.tile:hover{translate:0 -6px;background:#E6E0D8}
+.tile:focus-visible{outline:3px solid #F26B1D;outline-offset:3px}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px;mix-blend-mode:multiply;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{scale:1.06}
+.tile b{display:block;margin-top:10px;font:800 19px Archivo,sans-serif}
+.tile span.go{display:block;font-size:14px;color:#5E5A56}
+@media(max-width:820px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.show{background:#1C1C1E;color:#F7F5F2;position:relative}
+.show .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);padding:0 max(5vw,18px)}
+.steps{padding:18vh 0}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step i{font:800 13px Inter,sans-serif;letter-spacing:.14em;color:#F26B1D;font-style:normal}
+.step h3{margin-top:8px;font:900 clamp(30px,4vw,54px)/.98 Archivo,sans-serif;text-transform:uppercase}
+.step p{margin-top:12px;font-size:18px;color:#B5B0AA;max-width:36ch}
+.pwrap{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:1400px}
+.phone{position:relative;width:min(300px,62vw);aspect-ratio:9/19.3;border-radius:46px;background:#0c0c0d;padding:11px;transform-style:preserve-3d;box-shadow:0 0 0 2px #3a3a3e,0 60px 120px -40px rgba(242,107,29,.45),0 40px 80px -30px rgba(0,0,0,.8);will-change:transform}
+.phone::after{content:"";position:absolute;inset:0;border-radius:46px;transform:translateZ(-14px);background:#2a2a2e;box-shadow:0 0 0 2px #1a1a1c}
+.phone .notch{position:absolute;top:20px;left:50%;width:34%;height:24px;margin-left:-17%;border-radius:20px;background:#0c0c0d;z-index:3}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#F7F5F2;color:#1C1C1E;font-size:12px}
+.sc{position:absolute;inset:0;padding:52px 16px 16px;opacity:0;transition:opacity .45s,translate .45s;translate:0 14px}
+.sc.on{opacity:1;translate:0 0}
+.sc .top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sc .top small{font-weight:600;color:#8E8A86;font-size:10px}
+.sc h4{margin:10px 0 2px;font:800 19px/1.1 Archivo,sans-serif}
+.sc .muted{color:#8E8A86;font-size:11px}
+.ring{width:132px;height:132px;margin:16px auto 10px;border-radius:50%;background:conic-gradient(#F26B1D var(--p),#E6E0D8 0);display:grid;place-items:center;transition:--p 1s}
+.ring div{width:104px;height:104px;border-radius:50%;background:#F7F5F2;display:grid;place-items:center;font:900 28px Archivo,sans-serif}
+.list{margin-top:6px;display:grid;gap:6px}
+.list div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:9px 11px;font-weight:600}
+.ok{color:#1F8A4C}.wip{color:#F26B1D}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.pg figure{margin:0;position:relative}.pg figcaption{position:absolute;left:6px;bottom:6px;background:rgba(28,28,30,.75);color:#fff;font-size:9px;font-weight:700;padding:3px 6px;border-radius:6px}
+.pay{background:#1C1C1E;color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.pay b{display:block;font:900 26px Archivo,sans-serif;margin-top:4px}
+.pay .btn2{margin-top:10px;background:#F26B1D;color:#1C1C1E;border-radius:10px;padding:9px;text-align:center;font-weight:800}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.big div{background:#fff;border-radius:14px;min-height:64px;padding:10px;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
+.big div:first-child{background:#F26B1D}
+.big em{font-style:normal;font-size:18px}
+@media(max-width:820px){.show .inner{grid-template-columns:1fr}.pwrap{order:-1;position:sticky;top:0;height:58vh;z-index:2;background:linear-gradient(#1C1C1E 88%,rgba(28,28,30,0))}.phone{width:min(210px,50vw)}.steps{padding:4vh 0 20vh}.step{min-height:56vh}}
+@media(prefers-reduced-motion:reduce){.sc{transition:none}.phone{transform:none!important}}
+#intro{position:fixed;inset:0;z-index:50;background:#1C1C1E;display:grid;place-items:center;clip-path:circle(150% at 50% 50%);cursor:pointer}
+#intro .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(242,107,29,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,107,29,.09) 1px,transparent 1px);background-size:40px 40px;background-position:center;animation:gridin .7s ease-out both}
+@keyframes gridin{from{opacity:0;transform:scale(1.08)}}
+#intro .mk{position:relative;width:min(280px,56vw);display:grid;justify-items:center;gap:18px}
+#intro .tile{width:100%;aspect-ratio:1;border-radius:22%;background:#1C1C1E;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(242,107,29,.25)}
+#intro svg{width:78%;overflow:visible}
+#intro .d{fill:none;stroke:#F26B1D;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .55s cubic-bezier(.6,.1,.3,1) forwards}
+#intro .d2{animation-delay:.18s}#intro .d3{animation-delay:.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#intro .f{fill:#F26B1D;opacity:0;animation:fill .25s .62s ease-out forwards}
+@keyframes fill{to{opacity:1}}
+#intro .ln{stroke:#F26B1D;stroke-width:5;fill:none;opacity:0;animation:fill .25s .62s ease-out forwards}
+#intro .word{font:900 clamp(18px,4vw,26px) Archivo,sans-serif;letter-spacing:.28em;color:#F7F5F2;display:flex;overflow:hidden}
+#intro .word span{display:inline-block;translate:0 110%;animation:up .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{translate:0 0}}
+#intro .dim{position:absolute;font:600 10px Inter,sans-serif;letter-spacing:.14em;color:rgba(242,107,29,.7);opacity:0;animation:fill .3s .35s forwards}
+#intro .skip{position:absolute;bottom:22px;font:600 12px Inter,sans-serif;color:#8E8A86;letter-spacing:.1em}
+.hero .mid>*{transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .hero .mid>*{opacity:0;translate:0 26px}
+body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:nth-child(3){transition-delay:.16s}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{background:var(--paper);color:var(--ch);padding:40px max(5vw,18px);text-align:center;font-size:15px}
 .note a{color:#A8430F;font-weight:700}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="grid"></div>
+ <div class="mk"><div class="tile"><svg viewBox="0 0 64 64">
+  <rect class="d" x="5.5" y="19.5" width="53" height="25" rx="12.5" style="--l:150"/>
+  <line class="d d2" x1="19.5" y1="24" x2="19.5" y2="40" style="--l:17"/><line class="d d2" x1="44.5" y1="24" x2="44.5" y2="40" style="--l:17"/>
+  <circle class="d d3" cx="32" cy="32" r="6.5" style="--l:42"/>
+  <rect class="ln" x="5.5" y="19.5" width="53" height="25" rx="12.5"/><rect class="f" x="18" y="24" width="3" height="16"/><rect class="f" x="43" y="24" width="3" height="16"/><circle class="f" cx="32" cy="32" r="6.5"/>
+ </svg></div>
+ <div class="word"></div></div>
+ <span class="skip"><span lang="en">Tap to skip</span><span lang="es">Toca para saltar</span></span>
+</div>
 <section class="hero" id="hero" aria-label="Obra Digital">
  <div class="layer a" id="A"></div>
  <div class="layer b" id="B" aria-hidden="true"></div>
@@ -99,6 +177,31 @@ h1 em{font-style:normal;color:var(--acc)}
  <div class="mini">
   <article class="card"><img src="img/cal.webp" alt="" width="640" height="640" loading="lazy"><div><h3><span lang="en">Online booking</span><span lang="es">Citas en línea</span></h3><p><span lang="en">Clients pick a time, you get the details.</span><span lang="es">El cliente elige la hora y te llegan los datos.</span></p></div></article>
   <article class="card"><img src="img/lang.webp" alt="" width="640" height="640" loading="lazy"><div><h3><span lang="en">English &amp; Spanish</span><span lang="es">Inglés y español</span></h3><p><span lang="en">Every screen, both languages.</span><span lang="es">Cada pantalla, en los dos idiomas.</span></p></div></article>
+ </div>
+</section>
+<section class="trades" id="trades">
+ <h2><span lang="en">Made for <em>your trade.</em></span><span lang="es">Hecho para <em>tu rubro.</em></span></h2>
+ <div class="tgrid">
+  <button class="tile" type="button" data-trade="1"><img src="img/roof.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Roofing</span><span lang="es">Techos</span></b><span class="go"><span lang="en">See it for roofers ↑</span><span lang="es">Verlo para techistas ↑</span></span></button>
+  <button class="tile" type="button" data-trade="2"><img src="img/land.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Landscaping</span><span lang="es">Jardinería</span></b><span class="go"><span lang="en">See it for landscapers ↑</span><span lang="es">Verlo para paisajistas ↑</span></span></button>
+  <button class="tile" type="button" data-trade="3"><img src="img/remodel.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Remodels</span><span lang="es">Remodelación</span></b><span class="go"><span lang="en">See it for remodelers ↑</span><span lang="es">Verlo para remodeladores ↑</span></span></button>
+  <button class="tile" type="button" data-trade="4"><img src="img/hvac.webp" alt="" width="480" height="480" loading="lazy"><b>HVAC</b><span class="go"><span lang="en">See it for HVAC ↑</span><span lang="es">Verlo para HVAC ↑</span></span></button>
+ </div>
+</section>
+<section class="show" id="show">
+ <div class="inner">
+  <div class="steps">
+   <div class="step on" data-s="0"><i>01</i><h3><span lang="en">Your client sees progress</span><span lang="es">Tu cliente ve el avance</span></h3><p><span lang="en">No more "how's it going?" texts. Every step, live.</span><span lang="es">Se acabaron los "¿cómo va?". Cada etapa, en vivo.</span></p></div>
+   <div class="step" data-s="1"><i>02</i><h3><span lang="en">Photos from the job</span><span lang="es">Fotos de la obra</span></h3><p><span lang="en">Your crew uploads them, your client sees them the same day.</span><span lang="es">Tu equipo las sube y tu cliente las ve el mismo día.</span></p></div>
+   <div class="step" data-s="2"><i>03</i><h3><span lang="en">Payments and changes</span><span lang="es">Pagos y cambios</span></h3><p><span lang="en">What's paid, what's next and every change order, in writing.</span><span lang="es">Lo pagado, lo que sigue y cada cambio, por escrito.</span></p></div>
+   <div class="step" data-s="3"><i>04</i><h3><span lang="en">Your crew, one tap away</span><span lang="es">Tu equipo, a un toque</span></h3><p><span lang="en">Big buttons: photo, expense, done. No training needed.</span><span lang="es">Botones grandes: foto, gasto, listo. Sin capacitación.</span></p></div>
+  </div>
+  <div class="pwrap"><div class="phone" id="phone" aria-hidden="true"><div class="notch"></div><div class="scr">
+   <div class="sc on"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Basement finish</span><span lang="es">Terminación de basement</span></h4><div class="muted"><span lang="en">Est. done Mar 14</span><span lang="es">Termina aprox. 14 mar</span></div><div class="ring" style="--p:68%"><div>68%</div></div><div class="list"><div><span lang="en">Framing</span><span lang="es">Estructura</span><span class="ok">✓</span></div><div><span lang="en">Electrical</span><span lang="es">Electricidad</span><span class="ok">✓</span></div><div><span lang="en">Drywall</span><span lang="es">Drywall</span><span class="wip">●</span></div></div></div>
+   <div class="sc"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Job photos</span><span lang="es">Fotos de la obra</span></h4><div class="muted"><span lang="en">12 new this week</span><span lang="es">12 nuevas esta semana</span></div><div class="pg"><figure><img src="../../basement-demo/img/s2-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Mon</span><span lang="es">Lun</span></figcaption></figure><figure><img src="../../basement-demo/img/s3-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Wed</span><span lang="es">Mié</span></figcaption></figure><figure><img src="../../basement-demo/img/s4-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Fri</span><span lang="es">Vie</span></figcaption></figure><figure><img src="../../basement-demo/img/s5-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Today</span><span lang="es">Hoy</span></figcaption></figure></div></div>
+   <div class="sc"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Payments</span><span lang="es">Pagos</span></h4><div class="list"><div><span lang="en">Deposit</span><span lang="es">Anticipo</span><span class="ok">$6,000 ✓</span></div><div><span lang="en">Change: extra outlet</span><span lang="es">Cambio: enchufe extra</span><span class="ok">$180 ✓</span></div></div><div class="pay"><span lang="en">Next payment</span><span lang="es">Próximo pago</span><b>$4,200</b><span class="muted" style="color:#B5B0AA"><span lang="en">Due when drywall is done</span><span lang="es">Al terminar el drywall</span></span><div class="btn2"><span lang="en">Pay now</span><span lang="es">Pagar ahora</span></div></div></div>
+   <div class="sc"><div class="top"><span lang="en">Crew · Today</span><span lang="es">Equipo · Hoy</span><small>DEMO</small></div><h4><span lang="en">What are you doing?</span><span lang="es">¿Qué vas a hacer?</span></h4><div class="big"><div><em>📷</em><span lang="en">Photo</span><span lang="es">Foto</span></div><div><em>🧾</em><span lang="en">Expense</span><span lang="es">Gasto</span></div><div><em>✅</em><span lang="en">Done</span><span lang="es">Terminado</span></div><div><em>🔁</em><span lang="en">Change</span><span lang="es">Cambio</span></div><div><em>💵</em><span lang="en">Payment</span><span lang="es">Pago</span></div><div><em>📦</em><span lang="en">Materials</span><span lang="es">Materiales</span></div></div></div>
+  </div></div></div>
  </div>
 </section>
 <section class="made" id="made">
@@ -168,7 +271,8 @@ hero.addEventListener('click',function(e){
 
 // pendulum
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var W,H,P={x:0,y:0},L,th=RM?.22:.55,w=0,G=2600,drag=false,samples=[],acc=0,touched=false;
+var W,H,P={x:0,y:0},L,th=RM?.22:.55,w=0,G=2600,drag=false,samples=[],acc=0,touched=false,hold=false;
+ window.__pend={hold:function(v){hold=v;if(v){th=0;w=0}},kick:function(v){w=v},bob:function(){return bob.getBoundingClientRect()}};
 function size(){W=hero.clientWidth;H=hero.clientHeight;var m=W<820;P.x=W*(m?.5:.5);P.y=0;L=m?H*.4:H*.46}
 size();addEventListener('resize',size);
 function clip(px,py,dx,dy){ // half-plane on the right side of the line (direction d, normal (-dy,dx))
@@ -182,7 +286,8 @@ function clip(px,py,dx,dy){ // half-plane on the right side of the line (directi
 var last=performance.now();
 function frame(now){
  var dt=Math.min(.033,(now-last)/1000);last=now;
- if(!drag&&!RM){
+ if(hold){th=0;w=0}
+ if(!drag&&!RM&&!hold){
   var steps=4,h=dt/steps;
   for(var i=0;i<steps;i++){var a=-(G/L)*Math.sin(th)-.22*w;w+=a*h;th+=w*h;
    if(th>Math.PI){th-=2*Math.PI;flip()}else if(th<-Math.PI){th+=2*Math.PI;flip()}}
@@ -229,6 +334,36 @@ paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('g
   addEventListener('scroll',function(){var r=st.getBoundingClientRect(),k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));mv.setAttribute('orientation','0deg '+(k*-18).toFixed(1)+'deg 0deg')},{passive:true})};
   document.head.appendChild(sc)}
  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(st)})();
+
+(function(){var ph=document.getElementById('phone'),show=document.getElementById('show'),steps=[].slice.call(document.querySelectorAll('.step')),scs=[].slice.call(document.querySelectorAll('.sc'));
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0;
+ function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});scs.forEach(function(s,k){s.classList.toggle('on',k===i)})}
+ function tick(){var r=show.getBoundingClientRect(),vh=innerHeight,prog=Math.max(0,Math.min(1,(vh*.5-r.top)/(r.height-vh*.5)));
+  var best=0,bd=1e9;steps.forEach(function(s,k){var b=s.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh*(innerWidth<820?.76:.5));if(d<bd){bd=d;best=k}});set(best);
+  if(!RM){var y=-28+prog*56,x=10-prog*14,z=Math.sin(prog*Math.PI)*-6;ph.style.transform='rotateY('+y.toFixed(2)+'deg) rotateX('+x.toFixed(2)+'deg) rotateZ('+z.toFixed(2)+'deg)'}}
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+ document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){var b=document.querySelector('#A [data-t="'+t.dataset.trade+'"]');if(b)b.click();document.getElementById('hero').scrollIntoView({behavior:RM?'auto':'smooth'})})});
+})();
+
+(function(){var el=document.getElementById('intro'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+ try{seen=sessionStorage.getItem('obraIntro')==='1'||new URLSearchParams(location.search).has('nointro')}catch(e){}
+ if(RM||seen){el.remove();return}
+ document.body.classList.add('pre');document.documentElement.style.overflow='hidden';
+ var w=el.querySelector('.word');'OBRA DIGITAL'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=(.42+i*.03)+'s';w.appendChild(s)});
+ window.__pend&&__pend.hold(true);
+ var done=false,t1,t2;
+ function finish(fast){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);try{sessionStorage.setItem('obraIntro','1')}catch(e){}
+  var tile=el.querySelector('.tile'),a=tile.getBoundingClientRect(),b=__pend.bob(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+  var dur=fast?380:720,ease='cubic-bezier(.7,0,.2,1)';
+  tile.animate([{transform:'none'},{transform:'translate('+(cx-(a.left+a.width/2))+'px,'+(cy-(a.top+a.height/2))+'px) scale('+(b.width/a.width)+')'}],{duration:dur,easing:ease,fill:'forwards'});
+  el.querySelector('.word').animate([{opacity:1},{opacity:0}],{duration:dur*.4,fill:'forwards'});
+  el.querySelector('.skip').remove();
+  el.animate([{clipPath:'circle(150% at '+cx+'px '+cy+'px)'},{clipPath:'circle('+(b.width*.56)+'px at '+cx+'px '+cy+'px)'}],{duration:dur,easing:ease,fill:'forwards'}).onfinish=function(){
+   __pend.hold(false);__pend.kick(innerWidth<820?3.2:2.6);document.documentElement.style.overflow='';document.body.classList.remove('pre');
+   el.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=function(){el.remove()}}}
+ el.addEventListener('click',function(){finish(true)});addEventListener('keydown',function(){finish(true)},{once:true});
+ t1=setTimeout(function(){finish(false)},1150);
+})();
 </script>
 <script src="../../assets/obra-track.js" data-page="lab-pendulo" defer></script>
 </body>
