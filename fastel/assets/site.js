@@ -124,8 +124,14 @@
     if (!map) return;
     map.innerHTML = '';
     map.setAttribute('viewBox', innerWidth < 700 ? '230 40 660 690' : '0 0 1000 800');
-    el('path', { d: line([[40.645, -111.918], [40.61, -111.915], [40.58, -111.925], [40.55, -111.92], [40.52, -111.93], [40.49, -111.925], [40.47, -111.915]]), fill: 'none', stroke: '#A9CDE3', 'stroke-width': 2 });
+    const defs = el('defs', {});
+    const rg = (id, c, a) => { const g = el('radialGradient', { id }, defs); el('stop', { offset: '0', 'stop-color': c, 'stop-opacity': a }, g); el('stop', { offset: '.55', 'stop-color': c, 'stop-opacity': a * .35 }, g); el('stop', { offset: '1', 'stop-color': c, 'stop-opacity': 0 }, g); };
+    rg('glL', '#2E9BFF', .55); rg('glB', '#8FA8C8', .14); rg('glO', '#FF7A00', .7);
+    el('path', { d: line([[40.645, -111.918], [40.61, -111.915], [40.58, -111.925], [40.55, -111.92], [40.52, -111.93], [40.49, -111.925], [40.47, -111.915]]), class: 'river' });
     drawTopo();
+    const glow = el('g', {});
+    LIVE.forEach(([c, r]) => { const [x, y] = P(...CITIES[c]); el('circle', { cx: x, cy: y, r: r * 1.9, fill: 'url(#glL)', class: 'cglow' }, glow); });
+    BUILD.forEach(([c, r]) => { const [x, y] = P(...CITIES[c]); el('circle', { cx: x, cy: y, r: r * 1.6, fill: 'url(#glB)' }, glow); });
     Object.entries(ROADS).forEach(([k, r]) => { el('path', { d: line(r), class: 'road' + (k === 'i15' ? ' f' : '') }); el('path', { d: line(r), class: 'road-c' }); });
     const dots = el('g', {});
     liveDots = [];
@@ -133,15 +139,16 @@
       const lon = LON0 + x / 1000 * (LON1 - LON0), lat = LAT1 - y / 800 * (LAT1 - LAT0);
       if (height(lat, lon) > 0.12) continue;
       const near = (list) => list.some(([c, r]) => { const [cx, cy] = P(...CITIES[c]); return Math.hypot(x - cx, y - cy) < r + vn(x * .05, y * .05) * 14; });
-      if (near(LIVE)) { el('circle', { cx: x, cy: y, r: 2.6, class: 'home' }, dots); liveDots.push([x, y]); }
+      if (near(LIVE)) { const tw = hash(x, y) < .22; const c = el('circle', { cx: x, cy: y, r: 2.6, class: 'home' + (tw ? ' tw' : '') }, dots); if (tw) c.style.animationDelay = (hash(y, x) * 4).toFixed(2) + 's'; liveDots.push([x, y]); }
       else if (near(BUILD)) el('circle', { cx: x, cy: y, r: 2.6, class: 'home b' }, dots);
     }
-    const lab = (k, t, big, dx = 0, dy = 0) => { const [x, y] = P(...CITIES[k]); el('text', { x: x + dx, y: y + dy, class: 'city' + (big ? '' : ' s'), 'text-anchor': 'middle' }).textContent = t; };
+    const lab = (k, t, big, dx = 0, dy = 0) => { const [x, y] = P(...CITIES[k]); el('text', { x: x + dx, y: y + dy, class: 'city' + (big ? '' : ' s'), 'text-anchor': 'middle', 'data-k': k }).textContent = t; };
     lab('draper', 'Draper', 1, 0, -2); lab('sandy', 'Sandy', 1); lab('sj', 'South Jordan', 1, -20, -6); lab('lehi', 'Lehi', 1, 0, 30); lab('riverton', 'Riverton', 0, -40, -22); lab('herriman', 'Herriman', 0); lab('bluffdale', 'Bluffdale', 0, -8, 4); lab('midvale', 'Midvale', 0);
-    const shield = (lat, lon, t) => { const [x, y] = P(lat, lon); const g = el('g', { class: 'shd' }); el('rect', { x: x - 18, y: y - 12, width: 36, height: 22, rx: 5, fill: '#F6F4EF', stroke: '#B9B2A3' }, g); el('text', { x, y: y + 5, class: 'hwy', 'text-anchor': 'middle' }, g).textContent = t; };
+    const shield = (lat, lon, t) => { const [x, y] = P(lat, lon); const g = el('g', { class: 'shd' }); el('rect', { x: x - 18, y: y - 12, width: 36, height: 22, rx: 5, class: 'shr' }, g); el('text', { x, y: y + 5, class: 'hwy', 'text-anchor': 'middle' }, g).textContent = t; };
     shield(40.59, -111.898, '15'); shield(40.585, -111.985, '154'); shield(40.6, -112.047, '85');
     const [wx, wy] = P(40.5, -111.73); el('text', { x: wx, y: wy, class: 'city s', 'text-anchor': 'middle', transform: `rotate(-74 ${wx} ${wy})` }).textContent = 'WASATCH';
     const [tx, ty] = P(40.457, -111.86); el('text', { x: tx, y: ty, class: 'city s', 'text-anchor': 'middle' }).textContent = 'TRAVERSE MTNS';
+    el('circle', { cx: OFFICE[0], cy: OFFICE[1], r: 46, fill: 'url(#glO)' });
     el('circle', { cx: OFFICE[0], cy: OFFICE[1], r: 10, class: 'ofc-r' });
     el('circle', { cx: OFFICE[0], cy: OFFICE[1], r: 7, class: 'ofc' });
     pulseLayer = el('g', {}); routeLayer = el('g', {});
@@ -170,13 +177,14 @@
     }
   }
   function showTarget(kind, city, seed) {
-    routeLayer.innerHTML = ''; target = null; if (!city) return;
+    routeLayer.innerHTML = ''; target = null; map.querySelectorAll('.city.away').forEach(n => n.classList.remove('away')); if (!city) return;
+    const cl = map.querySelector(`.city[data-k="${city}"]`); if (cl) cl.classList.add('away');
     const [cx, cy] = P(...CITIES[city]); const a = seed * 6.28, r = 10 + seed * 26;
     const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * .8;
     const p = el('path', { d: route(x, y), class: 'pulse', 'stroke-width': 3, 'stroke-dasharray': kind === 'ok' ? '0 4000' : '6 7', style: kind === 'ok' ? '' : 'stroke:#6B7586' }, routeLayer);
     const h = el('circle', { r: 4.5, class: 'ph', style: kind === 'ok' ? '' : 'display:none' }, routeLayer);
     const pin = el('g', { style: 'opacity:0;transition:opacity .4s' }, routeLayer);
-    el('circle', { cx: x, cy: y, r: 8, class: 'pin' }, pin); el('circle', { cx: x, cy: y, r: 3, fill: '#fff' }, pin);
+    el('circle', { cx: x, cy: y, r: 8, class: 'pin' }, pin); el('circle', { cx: x, cy: y, r: 3.5, fill: '#FF7A00' }, pin);
     const tx = el('text', { x: x + 14, y: y - 12, class: 'pin-t' }, pin); tx.textContent = kind === 'ok' ? T('Your home', 'Tu casa') : T('Your home, soon', 'Tu casa, pronto');
     target = { p, h, pin, len: p.getTotalLength(), t0: performance.now(), anim: kind === 'ok' && !reduce };
     if (!target.anim) { p.setAttribute('stroke-dasharray', kind === 'ok' ? '4000 0' : '6 7'); pin.style.opacity = 1; h.style.display = 'none'; }
@@ -191,6 +199,7 @@
     const m = CITY_RX.find(c => c[1].test(a)), kind = m ? m[2] : 'no', seed = [...a].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 997, 7) / 997;
     showTarget(kind, m && kind !== 'no' ? m[0] : null, seed);
     const r = $('#result'); let h;
+    if (innerWidth < 900) setTimeout(() => r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 60);
     if (kind === 'ok') h = `<h3>${T('Fiber is at your address.', 'Hay fibra en tu dirección.')}</h3><p>${full}. ${T('The line is already built to your street. Pick a speed and an install time.', 'La línea ya llega a tu calle. Elige una velocidad y una hora de instalación.')}</p><div class="row"><a class="btn btn-o" href="#plans">${T('Pick a speed', 'Elegir velocidad')}</a><a class="more" href="tel:+18013223278">${T('Or talk to someone in Draper', 'O habla con alguien en Draper')}</a></div>`;
     else if (kind === 'soon') h = `<h3>${T('We are building near you.', 'Estamos construyendo cerca de ti.')}</h3><p>${T('Fiber is planned for your area. Leave a number and you get the first install dates.', 'Hay fibra planeada para tu zona. Deja un número y te avisamos las primeras fechas de instalación.')}</p><form class="row" data-lead="waitlist"><input type="tel" required placeholder="${T('Mobile number', 'Celular')}"><button class="btn btn-k" type="submit">${T('Save my spot', 'Guardar mi lugar')}</button></form>`;
     else h = `<h3>${T('Not at your address yet.', 'Todavía no llegamos a tu dirección.')}</h3><p>${T('We decide where to build next from requests like yours. If you rent, tell us your building and we will reach out to the owner.', 'Decidimos dónde construir según pedidos como el tuyo. Si rentas, dinos tu edificio y contactamos al dueño.')}</p><form class="row" data-lead="request"><input type="text" required placeholder="${T('Phone or email', 'Teléfono o correo')}"><button class="btn btn-k" type="submit">${T('Let me know', 'Avísenme')}</button></form>`;
@@ -374,7 +383,7 @@
   let lastSpawn = 0;
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!reduce && now - lastSpawn > 900 && hero.getBoundingClientRect().bottom > 0) { lastSpawn = now; spawnPulse(); }
+    if (!reduce && now - lastSpawn > 520 && hero.getBoundingClientRect().bottom > 0) { lastSpawn = now; spawnPulse(); }
     stepMap(now);
     if (!drag && Math.abs(pos - posGoal) > .0005) { pos += (posGoal - pos) * .18; placeKnob(); }
     stepThread();
@@ -386,6 +395,7 @@
   }
 
   drawMap(); drawDial(); applyLang(lang);
+  { const hz = $('#top'); if (hz && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('at-top', e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' }).observe(hz); else document.body.classList.add('at-top'); }
   addEventListener('resize', buildThread);
   buildThread(); requestAnimationFrame(frame);
 })();
