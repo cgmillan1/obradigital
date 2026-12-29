@@ -18,7 +18,7 @@
     const finish = () => {
       if (done) return; done = true;
       try { sessionStorage.setItem('doce-intro', '1'); } catch (_) {}
-      intro.classList.add('open');                      /* el agujero del lente se agranda y deja ver la página */
+      intro.classList.add('open'); dispatchEvent(new Event('doce-intro-done'));                      /* el agujero del lente se agranda y deja ver la página */
       document.documentElement.classList.remove('intro-on');
       setTimeout(() => intro.remove(), 1300);
     };
@@ -89,6 +89,13 @@
       }).catch(() => {});
     };
     const fill = (el, k) => {
+      if (k === 'reel') {                            /* primera toma: el reel 2025 en movimiento */
+        el.dataset.k = k;
+        const src = innerWidth <= 620 ? 'hero-m.mp4' : 'hero-d.mp4', pos = innerWidth <= 620 ? 'hero-poster-m.webp' : 'hero-poster.webp';
+        el.innerHTML = `<img src="assets/photos/${pos}" alt="" draggable="false"><video muted playsinline loop autoplay preload="auto" poster="assets/photos/${pos}" src="assets/photos/${src}"></video><div class="pd-txt"><span class="mono">Reel 2025</span><b>Filmamos donde se construye</b><span>Minería, obra e industria en San Juan</span></div>`;
+        const v = el.querySelector('video'); v.play().catch(() => {});
+        return;
+      }
       const c = (window.CASES || {})[k] || {};
       el.dataset.k = k;
       el.innerHTML = `<img src="v2/media/${imgs[k]}-s.webp" srcset="v2/media/${imgs[k]}-s.webp 800w, v2/media/${imgs[k]}.webp 1600w" sizes="(max-width:700px) 92vw, 1180px" alt="" draggable="false"><div class="pd-txt"><span class="mono">${c.s || ''}</span><b>${c.c || ''}</b><span>${c.p || ''}</span></div>`;
@@ -108,7 +115,8 @@
     };
     size(); addEventListener('resize', size);
     const g = 1.95;                                /* período de unos 4,5 s */
-    let th = -(Afull + 3) * Math.PI / 180, om = 0, drag = false, lastT = 0, vis = false, moved = 0;
+    let th = 0.02, om = 0, t0pump = 0, drag = false, lastT = 0, vis = false, moved = 0;
+    addEventListener('doce-intro-done', () => { if (!drag) { th = 0.02; om = 0; t0pump = 0; } });
     const amp = () => (Afull + 3) * Math.PI / 180;
     /* la soga barre: abajo pasa primero; cuando pasó la esquina de abajo, la de arriba la sigue hasta cubrir todo */
     const edges = t => {
@@ -132,7 +140,10 @@
         om += -g * Math.sin(th) * dt; om *= .9995; th += om * dt;
         /* mantiene la energía para que siempre complete la pasada */
         const A = amp(), E = .5 * om * om + g * (1 - Math.cos(th)), Et = g * (1 - Math.cos(A));
-        if (Math.abs(th) < .25 && E < Et) om += Math.sign(om || 1) * Math.min(.06, Et - E);
+        if (!t0pump) t0pump = now;
+        const ramp = Math.min(1, (now - t0pump) / 4000);   /* arranca quieta en el centro y va tomando vuelo de a poco */
+        const Er = Et * (.12 + .88 * ramp * ramp);
+        if (Math.abs(th) < .35 && E < Er) om += Math.sign(om || 1) * Math.min(.025, Er - E);
         if (E > Et * 1.6) om *= .985;
       }
       if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
@@ -171,7 +182,8 @@
       if (e.target.closest('.pd-bob')) return;
       const r = pd.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       const [e0, e1] = edges(th), lx = e0 + (e1 - e0) * (y / H), onNext = dir > 0 ? x < lx : x > lx;
-      openCase(L[onNext ? 1 - base : base].dataset.k);
+      const kk = L[onNext ? 1 - base : base].dataset.k;
+      if (kk === 'reel') { const rb = document.querySelector('.hero-in [data-reel]'); rb && rb.click(); } else openCase(kk);
     });
   }
 
