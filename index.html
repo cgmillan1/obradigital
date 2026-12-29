@@ -16,315 +16,225 @@
 </script>
 <link rel="icon" href="assets/obra-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-:root{--obra:#1C1C1E;--obra2:#26262a;--or:#F26B1D;--or-ink:#b8490a;--paper:#F7F5F2;--soft:#EFEBE6;--line:#E2DED8;--muted:#5b5752;--ink:#141414}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bgvid{display:none}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
-h2{font:900 clamp(32px,4.4vw,52px)/1.03 Archivo,sans-serif;letter-spacing:-.01em}
-h3{font:800 22px/1.15 Archivo,sans-serif}
-p{text-wrap:pretty}
+:root{--ch:#1C1C1E;--or:#F26B1D;--paper:#F7F5F2}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--ch)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ch)}
 html[lang=en] [lang=es]:not(html),html[lang=es] [lang=en]:not(html){display:none!important}
-.band{padding:clamp(56px,7vw,110px) max(5vw,18px)}
-.wrap{max-width:1200px;margin:0 auto}
-.lead{color:var(--muted);max-width:60ch;margin:14px 0 0;font-size:18px}
-.label{font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;display:flex;gap:10px;align-items:center}
-.label i{display:inline-block;width:24px;height:4px;background:var(--or)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font:600 16px Inter,sans-serif;border:1.5px solid var(--obra);background:var(--obra);color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.or{background:var(--or);border-color:var(--or);color:#1C1C1E}
-.btn.gh{background:transparent;color:inherit}
-.dark .btn.gh{border-color:#5a5a60;color:#fff}
-:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-.dark{background:var(--obra);color:#E8E4DE}
-.dark .lead,.dark .label{color:#B5B0AA}
-
-/* nav */
-nav.top{position:sticky;top:0;z-index:50;background:rgba(28,28,30,.94);backdrop-filter:blur(10px);color:#fff;padding:0 max(5vw,18px)}
-nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-nav.top img{height:28px;width:auto}
-nav.top .links{display:flex;gap:22px;margin-left:auto;font-size:15px}
-nav.top .links a{text-decoration:none;color:#D8D3CC}
-nav.top .links a:hover{color:#fff}
-.lang{display:flex;border:1px solid #4a4a50;border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:#B5B0AA;font:600 13px Inter;padding:7px 12px;cursor:pointer;min-height:36px}
-.lang button[aria-pressed=true]{background:#fff;color:#1C1C1E}
-nav.top .btn{min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap;flex:none}
-@media(max-width:860px){nav.top .links{display:none}nav.top .wrap{gap:12px}nav.top .lang{margin-left:auto}}
-@media(max-width:520px){nav.top .wrap{gap:8px}nav.top .btn{min-height:38px;padding:0 12px;font-size:13px}nav.top .lang button{padding:7px 10px}}
-@media(max-width:360px){nav.top .cta{display:none}}
-
-/* hero */
-.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden;position:relative;isolation:isolate}
-.hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.42}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,28,30,.96) 0%,rgba(28,28,30,.82) 45%,rgba(28,28,30,.55) 100%),linear-gradient(0deg,rgba(28,28,30,1) 0%,rgba(28,28,30,0) 30%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font:900 clamp(42px,6.2vw,80px)/.98 Archivo,sans-serif;letter-spacing:-.02em;color:#fff}
-.hero h1 em{font-style:normal;color:var(--or)}
+.hero{position:relative;height:100svh;min-height:600px;max-height:920px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+.layer.b{clip-path:polygon(0 0,0 0,0 0)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;font:900 17px Archivo,sans-serif;letter-spacing:.04em;color:var(--fg);text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand svg *{stroke:var(--acc);fill:var(--acc)}.brand svg rect:first-child{fill:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--chip)}
+.tabs button{font:600 13px Inter,sans-serif;border:0;border-radius:99px;padding:8px 13px;min-height:36px;background:transparent;color:var(--fg);cursor:pointer;opacity:.75}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);opacity:1}
+.lg{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--chip)}
+.lg button{font:700 12px Inter,sans-serif;border:0;border-radius:99px;padding:7px 10px;min-height:32px;min-width:40px;background:transparent;color:var(--fg);cursor:pointer;opacity:.7}
+.lg button[aria-pressed=true]{background:var(--fg);color:var(--bg);opacity:1}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 max(5vw,18px) 10vh}
+h1{min-height:1.84em;display:flex;align-items:center;justify-content:center;font:900 clamp(42px,8vw,128px)/.92 Archivo,sans-serif;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{margin-top:22px;font:500 clamp(16px,1.6vw,20px)/1.45 Inter,sans-serif;max-width:40ch;opacity:.85}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:14px;font:700 16px Inter,sans-serif;text-decoration:none;transition:scale .15s}
+.btn:active{scale:.97}
+.btn.p{background:var(--acc);color:var(--accfg)}
+.btn.s{border:2px solid var(--fg);color:var(--fg)}
+.foot{display:flex;justify-content:center;gap:18px;padding:0 0 22px;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+#rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#bob{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:20px;background:#1C1C1E;display:grid;place-items:center;z-index:4;cursor:grab;touch-action:none;box-shadow:0 18px 40px -12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.06)}
+#bob:active{cursor:grabbing}
+#bob svg{width:52px;height:52px}
+#bob:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hint{position:absolute;z-index:4;left:0;top:0;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(28,28,30,.8);padding:7px 11px;border-radius:99px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.hint.gone{opacity:0}
+.tabs-m{display:none;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
+@media(max-width:820px){.tabs{display:none}.tabs-m{display:flex}.nav{padding:14px 16px}.mid{padding:0 20px 6vh}.sub{margin-top:14px;max-width:30ch}h1{font-size:clamp(38px,12vw,64px)}#bob{width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:17px}#bob svg{width:42px;height:42px}}
+.tabs-m button{font:600 13px Inter,sans-serif;border:0;border-radius:99px;padding:8px 13px;min-height:38px;background:var(--chip);color:var(--fg);cursor:pointer}
+.tabs-m button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.made{background:#1C1C1E;color:#F7F5F2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(56px,8vw,110px) max(5vw,18px);overflow:hidden}
+.made h2{font:900 clamp(34px,5.4vw,72px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.made h2 em{font-style:normal;color:#F26B1D}
+.made p{margin-top:14px;font-size:18px;color:#B5B0AA;max-width:40ch}
+.made .stage{position:relative;aspect-ratio:1;max-height:560px;width:100%}
+.made .stage::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.35),transparent 65%);filter:blur(20px)}
+.made model-viewer,.made .ph{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.made .ph{display:grid;place-items:center}.made .ph img{width:62%;border-radius:28px;mix-blend-mode:normal}
+.made small{display:block;margin-top:18px;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8E8A86}
+@media(max-width:820px){.made{grid-template-columns:1fr}.made .stage{max-height:380px}}
+.trades{background:#F7F5F2;padding:clamp(56px,8vw,100px) max(5vw,18px);color:#1C1C1E}
+.trades h2{font:900 clamp(30px,4.4vw,56px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.trades h2 em{font-style:normal;color:#F26B1D}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.tile{border:0;background:#ECE8E2;border-radius:24px;padding:14px 14px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.tile:hover{translate:0 -6px;background:#E6E0D8}
+.tile:focus-visible{outline:3px solid #F26B1D;outline-offset:3px}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{scale:1.06}
+.tile b{display:block;margin-top:10px;font:800 19px Archivo,sans-serif}
+.tile span.go{display:block;font-size:14px;color:#5E5A56}
+@media(max-width:820px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.show{background:#1C1C1E;color:#F7F5F2;position:relative}
+.show .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);padding:0 max(5vw,18px)}
+.steps{padding:18vh 0}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step i{font:800 13px Inter,sans-serif;letter-spacing:.14em;color:#F26B1D;font-style:normal}
+.step h3{margin-top:8px;font:900 clamp(30px,4vw,54px)/.98 Archivo,sans-serif;text-transform:uppercase}
+.step p{margin-top:12px;font-size:18px;color:#B5B0AA;max-width:36ch}
+.pwrap{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:1400px}
+.phone{position:relative;width:min(300px,62vw);aspect-ratio:9/19.3;border-radius:46px;background:#0c0c0d;padding:11px;transform-style:preserve-3d;box-shadow:0 0 0 2px #3a3a3e,0 60px 120px -40px rgba(242,107,29,.45),0 40px 80px -30px rgba(0,0,0,.8);will-change:transform}
+.phone::after{content:"";position:absolute;inset:0;border-radius:46px;transform:translateZ(-14px);background:#2a2a2e;box-shadow:0 0 0 2px #1a1a1c}
+.phone .notch{position:absolute;top:20px;left:50%;width:34%;height:24px;margin-left:-17%;border-radius:20px;background:#0c0c0d;z-index:3}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#F7F5F2;color:#1C1C1E;font-size:12px}
+.sc{position:absolute;inset:0;padding:52px 16px 16px;opacity:0;transition:opacity .45s,translate .45s;translate:0 14px}
+.sc.on{opacity:1;translate:0 0}
+.sc .top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sc .top small{font-weight:600;color:#8E8A86;font-size:10px}
+.sc h4{margin:10px 0 2px;font:800 19px/1.1 Archivo,sans-serif}
+.sc .muted{color:#8E8A86;font-size:11px}
+.ring{width:132px;height:132px;margin:16px auto 10px;border-radius:50%;background:conic-gradient(#F26B1D var(--p),#E6E0D8 0);display:grid;place-items:center;transition:--p 1s}
+.ring div{width:104px;height:104px;border-radius:50%;background:#F7F5F2;display:grid;place-items:center;font:900 28px Archivo,sans-serif}
+.list{margin-top:6px;display:grid;gap:6px}
+.list div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:9px 11px;font-weight:600}
+.ok{color:#1F8A4C}.wip{color:#F26B1D}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.pg figure{margin:0;position:relative}.pg figcaption{position:absolute;left:6px;bottom:6px;background:rgba(28,28,30,.75);color:#fff;font-size:9px;font-weight:700;padding:3px 6px;border-radius:6px}
+.pay{background:#1C1C1E;color:#fff;border-radius:16px;padding:14px;margin-top:12px}
+.pay b{display:block;font:900 26px Archivo,sans-serif;margin-top:4px}
+.pay .btn2{margin-top:10px;background:#F26B1D;color:#1C1C1E;border-radius:10px;padding:9px;text-align:center;font-weight:800}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.big div{background:#fff;border-radius:14px;min-height:64px;padding:10px;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
+.big div:first-child{background:#F26B1D}
+.big em{font-style:normal;font-size:18px}
+@media(max-width:820px){.show .inner{grid-template-columns:1fr}.pwrap{order:-1;position:sticky;top:0;height:58vh;z-index:2;background:linear-gradient(#1C1C1E 88%,rgba(28,28,30,0))}.phone{width:min(210px,50vw)}.steps{padding:4vh 0 20vh}.step{min-height:56vh}}
+@media(prefers-reduced-motion:reduce){.sc{transition:none}.phone{transform:none!important}}
+#intro{position:fixed;inset:0;z-index:50;background:#1C1C1E;display:grid;place-items:center;clip-path:circle(150% at 50% 50%);cursor:pointer}
+#intro .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(242,107,29,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(242,107,29,.09) 1px,transparent 1px);background-size:40px 40px;background-position:center;animation:gridin .7s ease-out both}
+@keyframes gridin{from{opacity:0;transform:scale(1.08)}}
+#intro .mk{position:relative;width:min(280px,56vw);display:grid;justify-items:center;gap:18px}
+#intro .tile{width:100%;aspect-ratio:1;border-radius:22%;background:#1C1C1E;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(242,107,29,.25)}
+#intro svg{width:78%;overflow:visible}
+#intro .d{fill:none;stroke:#F26B1D;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .55s cubic-bezier(.6,.1,.3,1) forwards}
+#intro .d2{animation-delay:.18s}#intro .d3{animation-delay:.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+#intro .f{fill:#F26B1D;opacity:0;animation:fill .25s .62s ease-out forwards}
+@keyframes fill{to{opacity:1}}
+#intro .ln{stroke:#F26B1D;stroke-width:5;fill:none;opacity:0;animation:fill .25s .62s ease-out forwards}
+#intro .word{font:900 clamp(18px,4vw,26px) Archivo,sans-serif;letter-spacing:.28em;color:#F7F5F2;display:flex;overflow:hidden}
+#intro .word span{display:inline-block;translate:0 110%;animation:up .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{translate:0 0}}
+#intro .dim{position:absolute;font:600 10px Inter,sans-serif;letter-spacing:.14em;color:rgba(242,107,29,.7);opacity:0;animation:fill .3s .35s forwards}
+#intro .skip{position:absolute;bottom:22px;font:600 12px Inter,sans-serif;color:#8E8A86;letter-spacing:.1em}
+.hero .mid>*{transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1)}
+body.pre .hero .mid>*{opacity:0;translate:0 26px}
+body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:nth-child(3){transition-delay:.16s}
+.work{position:relative;background:#F7F5F2;color:#1C1C1E}
+.wpin{position:sticky;top:0;height:100vh;overflow:hidden}
+.whead{position:absolute;left:max(5vw,18px);top:clamp(28px,6vh,64px);z-index:3;max-width:560px}
+.whead h2{font:900 clamp(30px,4.6vw,60px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.whead h2 em{font-style:normal;color:#F26B1D}
+.whead p{margin-top:8px;color:#5E5A56;font-size:16px}
+.wicon{position:absolute;left:50%;top:54%;width:min(420px,70vw);translate:-50% -50%;z-index:2;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);transform-origin:center;pointer-events:none}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(150px,24vh,210px) max(5vw,18px) 56px;will-change:transform}
+.slide{position:relative;flex:none;width:min(820px,84vw,calc((100vh - 330px)*1.6))}
+.bframe{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.04),0 40px 90px -40px rgba(28,28,30,.45);transform-origin:0 0;aspect-ratio:16/10}
+.bframe .bar{height:28px;background:#ECE8E2;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bframe .bar i{width:9px;height:9px;border-radius:50%;background:#D5CFC6}
+.bframe .bar span{margin-left:10px;font:600 11px Inter,sans-serif;color:#8E8A86}
+.bframe img.shot{display:block;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top}
+.ph2{position:absolute;right:-2%;bottom:2%;width:15%;aspect-ratio:9/19.5;border-radius:22px;border:5px solid #1C1C1E;overflow:hidden;background:#1C1C1E;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.ph2 img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:22px}
+.cap b{display:block;font:800 clamp(20px,2.2vw,28px)/1.1 Archivo,sans-serif}
+.cap small{display:block;margin-top:4px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8E8A86}
+.cap small.real{color:#1F8A4C}
+.cap a{flex:none;font:700 14px Inter,sans-serif;color:#1C1C1E;text-decoration:none;border:2px solid #1C1C1E;border-radius:12px;padding:10px 14px}
+.cap a:hover{background:#1C1C1E;color:#F7F5F2}
+.mock{position:relative;height:calc(100% - 28px);background-size:cover;background-position:center;color:#fff;display:flex;flex-direction:column}
+.mock::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.1) 70%)}
+.mock nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font:800 14px Archivo,sans-serif}
+.mock nav span{font:600 11px Inter,sans-serif;opacity:.85}
+.mock div{position:relative;margin:auto 0;padding:0 26px 8%;max-width:62%}
+.mock h3{font:900 clamp(20px,3.2vw,42px)/.98 Archivo,sans-serif;text-transform:uppercase}
+.mock p{margin-top:8px;font-size:clamp(11px,1.1vw,14px);opacity:.9}
+.mock em{display:inline-block;margin-top:14px;font:700 clamp(11px,1vw,13px) Inter,sans-serif;font-style:normal;padding:9px 14px;border-radius:10px;background:var(--c);color:var(--cf)}
+.concept-tag{position:absolute;top:40px;right:12px;z-index:2;font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);color:#1C1C1E;padding:5px 8px;border-radius:7px}
+.slide .after{transition:opacity .4s}
+.work.pre .slide:not(:first-child),.work.pre .slide .after{opacity:0}
+.wdots{position:absolute;bottom:22px;left:50%;translate:-50% 0;display:flex;gap:6px;z-index:3}
+.wdots i{width:22px;height:4px;border-radius:4px;background:#D5CFC6;transition:background .3s,width .3s}
+.wdots i.on{background:#F26B1D;width:38px}
+@media(max-width:820px){.slide{width:84vw}.ph2{width:26%;right:-3%;bottom:-6%;border-width:4px;border-radius:16px}.bframe{aspect-ratio:4/3.2}.cap{flex-direction:column;align-items:flex-start}.mock div{max-width:90%}}
+@media(prefers-reduced-motion:reduce){.work{height:auto!important}.wpin{position:relative;height:auto}.track{position:relative;flex-direction:column;transform:none!important}.wicon{display:none}.work.pre .slide:not(:first-child),.work.pre .slide .after{opacity:1}.whead{position:relative;padding:60px 0 0}}
+.get{background:#ECE8E2;padding:clamp(64px,10vw,130px) max(5vw,18px);color:#1C1C1E}
+.get h2{font:900 clamp(34px,5.4vw,72px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;max-width:14ch;text-wrap:balance}
+.get h2 em{font-style:normal;color:#F26B1D}
+.get .lead{margin-top:14px;font-size:18px;color:#5E5A56;max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
+.card{--bg:#F7F5F2;--fg:#1C1C1E;--mut:#5E5A56;--chip:rgba(28,28,30,.07);position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:30px;padding:26px 24px 26px;min-height:460px;display:flex;flex-direction:column;box-shadow:0 30px 70px -40px rgba(28,28,30,.55);transform-origin:50% 0;transform-style:preserve-3d;opacity:0;translate:0 40px;transition:opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card.in{opacity:1;translate:0 0}
+.card.k-dark{--bg:#1C1C1E;--fg:#F7F5F2;--mut:#B5B0AA;--chip:rgba(255,255,255,.09)}
+.card.k-or{--bg:#F26B1D;--fg:#1C1C1E;--mut:rgba(28,28,30,.75);--chip:rgba(28,28,30,.12)}
+.card .num{display:flex;justify-content:space-between;align-items:center;font:800 13px Inter,sans-serif;letter-spacing:.14em;color:var(--mut)}
+.card .num span:last-child{font-weight:700;letter-spacing:.04em;text-transform:none;background:var(--chip);padding:6px 10px;border-radius:99px}
+.card .ic{flex:1;display:grid;place-items:center;min-height:200px;position:relative}
+.card .ic::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%)}
+.card.k-or .ic::before{background:radial-gradient(circle,rgba(255,240,225,.45),transparent 66%)}
+.card .ic img{position:relative;width:min(62%,240px);height:auto;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));will-change:transform}
+.card h3{font:900 clamp(28px,3vw,38px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.card p{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips>span{font:600 12.5px Inter,sans-serif;background:var(--chip);padding:7px 10px;border-radius:99px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.mini .card{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:18px 22px}
+.mini .card .ic{flex:none;min-height:0;width:96px}
+.mini .card .ic::before{display:none}
+.mini .card .ic img{width:96px}
+.mini .card h3{font-size:22px}
+@media(max-width:820px){.cards{display:block;margin-top:30px}
+ .cards .card{position:sticky;top:calc(84px + var(--i)*14px);min-height:min(560px,74vh);margin-bottom:22px;will-change:transform}
+ .card .ic img{width:min(56%,220px)}
+ .mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card,.card.in{opacity:1;translate:none;transition:none}.cards .card{position:relative;top:auto;transform:none!important}}
+.card .morph{--p:0;flex:1;display:block;min-height:250px;margin:14px -6px 18px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.07);isolation:isolate}
+.card.k-or .morph{background:rgba(255,255,255,.16)}.card:not(.k-dark):not(.k-or) .morph{background:#ECE8E2}
+.card .morph::before{display:none}
+.card .morph .real{position:absolute;inset:0;width:100%;height:100%;filter:none;max-width:none;object-fit:cover;object-position:50% 0;clip-path:circle(calc(var(--p) * 125%) at 50% 50%);transform:scale(calc(1.16 - var(--p) * .16));transform-origin:50% 0}
+.card .morph .obj{position:absolute;left:calc(50% + var(--p) * 38%);top:calc(50% - var(--p) * 36%);width:min(58%,230px);height:auto;translate:-50% -50%;scale:calc(1 - var(--p) * .7);z-index:2;filter:drop-shadow(0 calc(22px - var(--p) * 14px) 20px rgba(0,0,0,.35))}
+.morph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,13,.55),transparent 42%);opacity:var(--p);pointer-events:none;z-index:1}
+.morph-cap{position:absolute;z-index:3;right:12px;bottom:12px;display:flex;align-items:center;gap:7px;font:700 11.5px Inter,sans-serif;letter-spacing:.04em;color:#F7F5F2;background:rgba(28,28,30,.72);padding:6px 10px;border-radius:99px;opacity:calc(var(--p) * 2.2 - 1.2)}
+.morph-cap i{width:7px;height:7px;border-radius:50%;background:#2BD46C;box-shadow:0 0 0 3px rgba(43,212,108,.25);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.card .morph{--p:1}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.rot{display:inline-grid;max-width:100%;vertical-align:top}
-.rot>span{grid-area:1/1;opacity:0;transform:translateY(-.2em);transition:opacity .22s ease-in,transform .22s ease-in}
-.rot>span.on{opacity:1;transform:none;transition:opacity .35s ease-out .24s,transform .35s cubic-bezier(.2,.8,.2,1) .24s}
-.btn.glow{position:relative;overflow:hidden;isolation:isolate}
-.btn.glow::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-2;background:conic-gradient(transparent 72%,#F26B1D,#fff);animation:girar 4s linear infinite}
-.btn.glow::after{content:"";position:absolute;inset:2px;border-radius:8px;background:var(--or);z-index:-1}
-@keyframes girar{to{transform:rotate(360deg)}}
-.ghost{position:absolute;left:0;top:0;z-index:6;width:22px;height:28px;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .3s}
-.ghost.on{opacity:1}
-.ghost.tap{animation:tap .25s}
-@keyframes tap{50%{scale:.8}}
-.hero .chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:#B5B0AA}
-.hero .chips li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--or);margin-right:8px;vertical-align:1px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stage{position:relative;height:560px}
-.stage .browser{position:absolute;left:0;top:20px;width:600px}
-.stage .phone{position:absolute;right:-40px;bottom:-40px;width:230px}
-@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stage{height:460px;margin-top:10px}.stage .browser{width:520px}.stage .phone{right:0}}
-@media(max-width:560px){.stage{height:420px}.stage .browser{display:none}.stage .phone{position:relative;margin:0 auto;left:auto;bottom:auto;width:250px}}
-.trade-ticker{font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8d8882;margin-top:22px}
-.trade-ticker b{color:#fff;font-weight:800}
+.note{background:var(--paper);color:var(--ch);padding:40px max(5vw,18px);text-align:center;font-size:15px}
+.note a{color:#A8430F;font-weight:700}
 
-/* device frames */
-.browser{background:#fff;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;border:1px solid #2f2f33}
-.browser .bar{height:30px;background:#e9e6e2;display:flex;align-items:center;gap:6px;padding:0 12px}
-.browser .bar i{width:10px;height:10px;border-radius:50%;background:#c9c4bd}
-.browser .bar span{margin-left:12px;flex:1;background:#fff;border-radius:6px;height:18px;font:500 10px/18px Inter;color:#777;padding:0 8px;white-space:nowrap;overflow:hidden}
-.browser .screen{height:380px;overflow:hidden}
-.phone{background:#0d0d0f;border-radius:38px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.phone .screen{border-radius:30px;overflow:hidden;height:470px;background:#fff;position:relative}
-.phone .screen::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:22px;background:#0d0d0f;border-radius:20px;z-index:5}
-.screen img.shot{width:100%;height:100%;object-fit:cover;object-position:top}
-
-/* mini concept site (container queries) */
-.site{isolation:isolate;container-type:inline-size;height:100%;overflow:hidden;font-family:Inter,sans-serif;background:#fff;color:#141414;--c1:#0f2a43;--c2:#f2b134}
-.site .s-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--c1);color:#fff;font:800 13px 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.site .s-nav .lg{display:flex;align-items:center;gap:7px}
-.site .s-nav .lg i{width:16px;height:16px;border-radius:4px;background:var(--c2)}
-.site .s-nav .call{background:var(--c2);color:#141414;border-radius:6px;padding:5px 9px;font:700 10px Inter;text-transform:none;letter-spacing:0}
-.site .s-nav .menu{display:none;gap:14px;font:500 11px Inter;text-transform:none;letter-spacing:0;opacity:.85}
-.site .s-hero{position:relative;height:250px;color:#fff;display:flex;align-items:flex-end;padding:18px}
-.site .s-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.site .s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 70%)}
-.site .s-hero div{position:relative;z-index:1}
-.site .s-hero .sh{margin:0;font:900 26px/1 Archivo,sans-serif}
-.site .s-hero p{margin:6px 0 10px;font-size:11px;opacity:.9;line-height:1.4}
-.site .s-btns{display:flex;gap:6px;flex-wrap:wrap}
-.site .s-btns span{background:var(--c2);color:#141414;border-radius:6px;padding:6px 10px;font:700 10px Inter}
-.site .s-btns span+span{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5)}
-.site .s-trust{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px;font:600 9.5px Inter;color:#444;background:#f4f2ef}
-.site .s-trust span::before{content:"✓ ";color:var(--c1)}
-.site .s-sec{padding:14px}
-.site .s-sec b{display:block;font:800 15px Archivo,sans-serif;margin-bottom:8px}
-.site .s-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.site .s-grid img{width:100%;height:80px;object-fit:cover;border-radius:6px}
-.site .s-quote{margin:0 14px 14px;padding:12px;border-radius:10px;background:var(--c1);color:#fff;font-size:10.5px}
-.site .s-quote b{font:800 14px Archivo,sans-serif;display:block;margin-bottom:6px}
-.site .s-quote i{display:block;height:22px;border-radius:5px;background:rgba(255,255,255,.14);margin:5px 0;font-style:normal;padding:0 8px;line-height:22px;opacity:.85}
-.site .s-quote em{display:block;text-align:center;background:var(--c2);color:#141414;border-radius:6px;padding:7px;font:700 10.5px Inter;font-style:normal;margin-top:8px}
-@container (min-width:520px){
-  .site .s-nav{padding:12px 26px;font-size:16px}
-  .site .s-nav .menu{display:flex}
-  .site .s-hero{height:260px;padding:28px 30px;align-items:center}
-  .site .s-hero::after{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1) 75%)}
-  .site .s-hero .sh{font-size:36px;max-width:12ch}
-  .site .s-hero p{font-size:12px;max-width:40ch}
-  .site .s-trust{padding:10px 30px}
-  .site .s-body{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;padding:16px 30px}
-  .site .s-sec{padding:0}
-  .site .s-grid{grid-template-columns:repeat(3,1fr)}
-  .site .s-quote{margin:0}
-}
-.fictional{position:absolute;z-index:6;top:42px;right:10px;background:rgba(0,0,0,.72);color:#fff;font:600 9px Inter;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
-.browser .fictional{top:40px}
-.screen{position:relative;isolation:isolate}
-.stage .phone{z-index:3}
-.phone .site .s-nav{padding-top:38px}
-.phone .fictional{top:auto;bottom:12px;right:12px}
-
-/* concepts */
-.trades{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 26px}
-.trades button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter;color:var(--ink);cursor:pointer}
-.trades button[aria-selected=true]{background:var(--obra);border-color:var(--obra);color:#fff}
-.trades button .dot{width:10px;height:10px;border-radius:50%}
-.concept{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
-.concept .browser .screen{height:440px}
-.concept .phone{width:260px;margin:0 auto}
-.concept .phone .screen{height:520px}
-.cinfo{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.cinfo ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
-.cinfo ul li::before{content:"✓ ";color:var(--or-ink);font-weight:700}
-.cinfo small{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
-.viewtoggle{display:none;gap:6px;margin-bottom:14px}
-.viewtoggle button{flex:1;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer}
-.viewtoggle button[aria-pressed=true]{background:var(--obra);color:#fff;border-color:var(--obra)}
-@media(max-width:900px){.concept{grid-template-columns:1fr}.viewtoggle{display:flex}.concept[data-view=phone] .browser{display:none}.concept[data-view=desk] .phone{display:none}.cinfo{grid-template-columns:1fr}}
-.fade{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* before after */
-.ba{position:relative;border-radius:16px;overflow:hidden;height:460px;border:1px solid #333;background:#fff;user-select:none;touch-action:pan-y}
-.ba .layer{position:absolute;inset:0}
-.ba .new{clip-path:inset(0 0 0 var(--x,50%))}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;background:var(--or);transform:translateX(-2px);pointer-events:none}
-.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--or);color:#1C1C1E;display:grid;place-items:center;font:700 20px Inter;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba .tag{position:absolute;top:14px;padding:5px 10px;border-radius:6px;font:700 12px Inter;z-index:3}
-.ba .tag.l{left:14px;background:#fff;color:#000;border:1px solid #999}
-.ba .tag.r{right:14px;background:var(--or);color:#1C1C1E}
-.old{font-family:"Times New Roman",serif;background:#e8e8e8;color:#000;height:100%;padding:0}
-.old .oh{background:#003399;color:#ff0;text-align:center;padding:14px;font:bold 30px "Comic Sans MS","Times New Roman",serif}
-.old .marq{background:#ffff99;font-size:14px;padding:4px 10px;white-space:nowrap;overflow:hidden;border-bottom:2px solid #999}
-.old .ob{display:grid;grid-template-columns:150px 1fr;gap:10px;padding:10px}
-.old .ob ul{margin:0;padding:8px;background:#ccc;border:2px outset #eee;list-style:none;font-size:14px}
-.old .ob ul li{color:#00e;text-decoration:underline;margin:6px 0}
-.old .ob .main{background:#fff;border:1px solid #999;padding:10px;font-size:14px}
-.old .ob .main h5{margin:0 0 8px;font-size:20px;color:#900}
-.old .ob .main .ph{height:110px;background:repeating-linear-gradient(45deg,#ddd 0 8px,#eee 8px 16px);display:grid;place-items:center;color:#777;font-size:12px;margin:8px 0}
-.old .ob .main p{margin:4px 0}
-.old .counter{font:12px monospace;background:#000;color:#0f0;display:inline-block;padding:2px 6px;margin-top:6px}
-
-/* real work */
-.work{display:grid;gap:26px}
-.case{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px)}
-.case .shots{position:relative;padding-right:70px;padding-bottom:20px}
-.case .shots .browser .screen{height:auto;aspect-ratio:16/10}
-.case .shots .phone{position:absolute;right:0;bottom:0;width:150px;border-radius:26px;padding:6px}
-.case .shots .phone .screen{height:auto;aspect-ratio:390/760;border-radius:21px}
-.case .shots .phone .screen::before{display:none}
-.case .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.case .tagrow span{font:600 12px Inter;padding:4px 10px;border-radius:999px;background:var(--soft);color:#444}
-.case .tagrow span.real{background:#e3f1e8;color:#1d5e36}
-.case ul{padding-left:18px;margin:14px 0 20px;color:#333}
-.case ul li{margin:6px 0}
-@media(max-width:900px){.case{grid-template-columns:1fr}}
-
-/* job app */
-.app{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}
-.app .phone{width:300px;margin:0 auto}
-.app .phone .screen{height:600px;background:#f4f2ef}
-.japp{font-size:12px;height:100%;overflow:hidden;padding-top:40px}
-.japp .jh{padding:0 16px 12px}
-.japp .jh small{color:#777;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
-.japp .jh b{display:block;font:800 19px Archivo,sans-serif}
-.japp .jtabs{display:flex;margin:0 16px 12px;background:#e5e1db;border-radius:9px;padding:3px}
-.japp .jtabs button{flex:1;border:0;background:none;border-radius:7px;font:600 12px Inter;padding:7px;cursor:pointer;color:#444}
-.japp .jtabs button[aria-pressed=true]{background:#fff;color:#000;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.japp .card{background:#fff;margin:0 12px 10px;border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.japp .card h6{margin:0 0 8px;font:700 12px Inter;color:#333}
-.japp .prog{height:8px;border-radius:9px;background:#eee;overflow:hidden}
-.japp .prog i{display:block;height:100%;width:62%;background:var(--or)}
-.japp .steps{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:#777}
-.japp .steps .on{color:#000;font-weight:700}
-.japp .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.japp .ph img{height:64px;width:100%;object-fit:cover;border-radius:6px}
-.japp .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f0eeea}
-.japp .row:last-child{border:0}
-.japp .pill{font:700 10px Inter;padding:3px 8px;border-radius:999px}
-.japp .ok{background:#e3f1e8;color:#1d5e36}.japp .due{background:#fff1e6;color:#a4470b}.japp .new{background:#e8eefc;color:#2747a8}
-.japp .act{display:block;text-align:center;background:var(--obra);color:#fff;border-radius:8px;padding:9px;font:700 12px Inter;margin-top:8px;border:0;width:100%;cursor:pointer}
-.japp .act.or{background:var(--or);color:#1C1C1E}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.feat div{background:#2a2a2e;border:1px solid #3a3a40;border-radius:14px;padding:16px}
-.feat b{display:block;color:#fff;font:700 16px Inter;margin-bottom:4px}
-.feat p{margin:0;font-size:14px;color:#B5B0AA}
-@media(max-width:900px){.app{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
-
-
-/* dashboard */
-.dash{margin-top:34px;display:grid;grid-template-columns:210px 1fr;min-height:470px;background:#fff;color:#141414;border-radius:12px;overflow:hidden}
-.dash aside{background:#1C1C1E;color:#cfcac3;padding:16px 10px;display:flex;flex-direction:column;gap:4px}
-.dash aside .who{display:flex;align-items:center;gap:8px;padding:4px 8px 14px;color:#fff;font:800 14px Archivo}
-.dash aside .who i{width:22px;height:22px;border-radius:6px;background:var(--or)}
-.dash aside button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;font:500 14px Inter;text-align:left;padding:10px 10px;border-radius:8px;cursor:pointer}
-.dash aside button[aria-selected=true]{background:#2f2f34;color:#fff}
-.dash aside button b{font:700 11px Inter;background:var(--or);color:#1C1C1E;border-radius:999px;padding:1px 7px}
-.dash .dmain{padding:20px 22px;overflow:auto;background:#f6f4f1}
-.dash h4{margin:0 0 4px;font:800 22px Archivo}
-.dash .sub{color:#666;font-size:13px;margin:0 0 16px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.kpis div{background:#fff;border:1px solid #e6e2dc;border-radius:10px;padding:12px}
-.kpis small{color:#777;font-size:11.5px;display:block}
-.kpis b{font:800 24px Archivo}
-.kpis em{font-style:normal;font-size:11.5px;color:#1d7a44;display:block}
-.tbl{background:#fff;border:1px solid #e6e2dc;border-radius:10px;overflow:hidden;font-size:13px}
-.tbl .r{display:grid;grid-template-columns:1.4fr 1fr .9fr .8fr;gap:8px;padding:10px 12px;border-top:1px solid #f0ede8;align-items:center}
-.tbl .r:first-child{border-top:0;background:#faf8f5;color:#777;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.tbl .src{font-size:11px;color:#555;background:#eee9e2;border-radius:999px;padding:2px 8px;justify-self:start}
-.st{font:700 11px Inter;padding:3px 9px;border-radius:999px;justify-self:start}
-.st.n{background:#e8eefc;color:#2747a8}.st.q{background:#fff1e6;color:#a4470b}.st.w{background:#e3f1e8;color:#1d5e36}.st.l{background:#f1e4e4;color:#8a2a2a}
-.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.kan .col{background:#ece8e2;border-radius:10px;padding:8px}
-.kan .col>small{display:block;font:700 11px Inter;color:#555;text-transform:uppercase;letter-spacing:.05em;margin:2px 4px 8px}
-.kan .cd{background:#fff;border-radius:8px;padding:9px;margin-bottom:7px;font-size:12.5px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.kan .cd span{display:block;color:#777;font-size:11px}
-.kan .cd i{display:block;height:5px;border-radius:5px;background:#eee;margin-top:6px;overflow:hidden}
-.kan .cd i::after{content:"";display:block;height:100%;width:var(--p);background:var(--or)}
-.cal{display:grid;grid-template-columns:70px repeat(5,1fr);gap:6px;font-size:12px}
-.cal>div{background:#fff;border-radius:6px;padding:6px;min-height:46px}
-.cal .hd{background:none;font-weight:700;color:#555;min-height:auto;text-align:center}
-.cal .cr{background:none;font-weight:600;color:#333;display:flex;align-items:center}
-.cal .j{background:#fff1e6;border-left:3px solid var(--or)}
-.cal .j2{background:#e8eefc;border-left:3px solid #2747a8}
-.cal .j3{background:#e3f1e8;border-left:3px solid #1d7a44}
-.bars{display:flex;align-items:flex-end;gap:10px;height:150px;background:#fff;border:1px solid #e6e2dc;border-radius:10px;padding:14px 14px 26px;position:relative}
-.bars div{flex:1;background:var(--or);border-radius:5px 5px 0 0;position:relative;min-height:4px}
-.bars div.p{background:#2a2a2e}
-.bars div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:#777}
-.dnote{font-size:12px;color:#777;margin-top:10px}
-.dashwrap .browser .screen{height:auto}
-@media(max-width:900px){.dash{grid-template-columns:1fr;height:auto}.dash aside{flex-direction:row;overflow-x:auto;padding:8px}.dash aside .who{display:none}.dash aside button{white-space:nowrap;gap:8px;flex:none;padding:9px 12px}.kpis{grid-template-columns:1fr 1fr}.kan{grid-template-columns:1fr 1fr}.tbl .r{grid-template-columns:1.3fr 1fr .9fr}.tbl .r>:nth-child(2){display:none}.cal{grid-template-columns:52px repeat(5,1fr);font-size:10.5px}.dash .dmain{min-height:520px}}
-.dash-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-.dash-points div{background:#2a2a2e;border:1px solid #3a3a40;border-radius:14px;padding:16px}
-.dash-points b{display:block;color:#fff;margin-bottom:4px}
-.dash-points p{margin:0;font-size:14px;color:#B5B0AA}
-@media(max-width:800px){.dash-points{grid-template-columns:1fr}}
-.s-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-
-/* steps */
-.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;counter-reset:s}
-.steps4 div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
-.steps4 div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--or);color:#1C1C1E;font:900 18px Archivo;margin-bottom:12px}
-.steps4 p{margin:6px 0 0;color:var(--muted);font-size:15px}
-@media(max-width:900px){.steps4{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.steps4{grid-template-columns:1fr}}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.why div{border-top:4px solid var(--or);padding-top:14px}
-.why p{margin:6px 0 0;color:var(--muted)}
-@media(max-width:800px){.why{grid-template-columns:1fr}}
-
-/* cta */
-.final{text-align:center}
-.final h2{color:#fff;max-width:18ch;margin:0 auto}
-.final .lead{margin:16px auto 0}
-.final .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
-footer{background:#141416;color:#8d8882;font-size:13px;padding:26px max(5vw,18px)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
-footer img{height:22px;width:auto}
-.stickycta{display:none}
-@media(max-width:700px){.stickycta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35)}body{padding-bottom:80px}}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-.dgal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-.dtile{display:block;text-decoration:none;color:inherit}
-.dtile .pv{position:relative;aspect-ratio:16/10.5;border-radius:18px;overflow:hidden;border:1px solid #2c2c30;box-shadow:0 30px 60px -34px rgba(0,0,0,.8);transition:transform .3s,box-shadow .3s;background:#16161a}
-.dtile .pv iframe{position:absolute;left:0;top:0;width:1440px;height:945px;border:0;transform-origin:0 0;pointer-events:none}
-.dtile:hover .pv,.dtile:focus-visible .pv{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
-.dtile h3{color:#fff;font:800 22px Archivo,sans-serif;margin:18px 0 4px}.dtile p{color:#B5B0AA;margin:0}.dtile .go{display:inline-block;margin-top:10px;color:#F26B1D;font-weight:600}
-@media (max-width:900px){.dgal{grid-template-columns:1fr}}
-
-/* contacto rápido */
-.lead-band{background:var(--or);color:#1C1C1E}
-.lead-band .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
-.lead-band h2{color:#1C1C1E}.lead-band .label{color:#1C1C1E}.lead-band .label i{background:#1C1C1E}
-.lead-band .lead{color:#2a2016}
-.me{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:15px;line-height:1.45}
-.me .av{width:58px;height:58px;border-radius:50%;flex:none;background:#1C1C1E url(assets/obra-avatar.png) center/cover;border:3px solid #1C1C1E}
-.qf{background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.18);display:grid;gap:12px}
+/* como funciona + contacto + pie */
+.how{background:var(--paper);padding:clamp(64px,8vw,120px) max(5vw,18px)}
+.how h2,.lead-band h2{font:900 clamp(32px,5vw,64px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;max-width:1200px;margin:0 auto;text-wrap:balance}
+.how h2 em,.lead-band h2 em{font-style:normal;color:var(--or)}
+.how ol{list-style:none;padding:0;max-width:1200px;margin:40px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.how li{background:#fff;border-radius:22px;padding:24px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -28px rgba(0,0,0,.35)}
+.how li i{font:700 13px Inter,sans-serif;font-style:normal;color:var(--or);letter-spacing:.1em}
+.how h3{font:900 22px/1.05 Archivo,sans-serif;text-transform:uppercase;margin:10px 0 8px}
+.how p{color:#5E5A56}
+@media(max-width:900px){.how ol{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.how ol{grid-template-columns:1fr}}
+.lead-band{background:var(--ch);color:#E8E4DE;padding:clamp(64px,8vw,120px) max(5vw,18px)}
+.lb-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.lead-band h2{color:#fff;margin:0}
+.lb-lead{margin-top:16px;font-size:18px;color:#B5B0AA;max-width:46ch}
+.lb-alt{margin-top:20px;font-size:15px;color:#B5B0AA}.lb-alt a{color:var(--or);font-weight:700;text-decoration:none;display:inline-block;padding:8px 0}
+.me{display:flex;gap:14px;align-items:center;margin-top:24px;font-size:15px;line-height:1.45}
+.me .av{width:58px;height:58px;border-radius:50%;flex:none;background:#000 url(assets/obra-avatar.png) center/cover;border:3px solid var(--or)}
+.qf{background:#fff;border-radius:24px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);display:grid;gap:12px;position:relative}
 .qf label{display:grid;gap:6px;font:600 14px Inter,system-ui,sans-serif;color:#1C1C1E}
 .qf input{font:400 16px Inter,system-ui,sans-serif;min-height:48px;border:1.5px solid #d9d4cd;border-radius:12px;padding:0 14px;background:#faf8f5;color:#1C1C1E}
 .qf input:focus{outline:none;border-color:#1C1C1E;background:#fff}
@@ -332,323 +242,120 @@ footer img{height:22px;width:auto}
 .qf .opts label{display:flex;align-items:center;gap:8px;min-height:48px;border:1.5px solid #d9d4cd;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer}
 .qf .opts input{min-height:auto;width:18px;height:18px;accent-color:#F26B1D}
 .qf .opts label:has(input:checked){border-color:#F26B1D;background:#fff4ec}
-.qf button{min-height:52px;border:0;border-radius:14px;background:#1C1C1E;color:#fff;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.qf button{min-height:52px;border:0;border-radius:14px;background:var(--or);color:#1C1C1E;font:700 17px Inter,system-ui,sans-serif;cursor:pointer;transition:scale .15s}
+.qf button:active{scale:.97}
 .qf button[aria-busy=true]{opacity:.7}
 .qf small{color:#6b655e;font-size:13px;line-height:1.4}
 .qf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.qf .ok{display:none;text-align:center;padding:18px 6px}
+.qf .ok{display:none;text-align:center;padding:18px 6px;color:#1C1C1E}
 .qf.done>*{display:none}.qf.done .ok{display:block}
 .qf .ok b{display:block;font:900 24px Archivo,sans-serif;margin-bottom:6px}
-.qf .err{color:#b3261e;font-size:14px;min-height:0}
-.dlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.dlinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #3a3a3e;color:#fff;text-decoration:none;font-weight:600}
-.dlinks a:hover{border-color:var(--or)}
-@media(max-width:900px){.lead-band .wrap{grid-template-columns:1fr;gap:24px}}
+.qf .err{color:#b3261e;font-size:14px}
+@media(max-width:900px){.lb-wrap{grid-template-columns:1fr;gap:28px}}
 @media(max-width:420px){.qf .opts{grid-template-columns:1fr}}
-/* botones de al menos 44 px */
-nav.top .lang button{min-height:40px}
-nav.top .btn{min-height:44px}
-.dash aside button{min-height:44px}
-footer a{display:inline-block;padding:10px 2px}
-@media(max-width:700px){#how .why{display:none}#dashboard>.wrap>.browser,#dashboard .dnote{display:none}.case ul li:nth-child(n+4){display:none}}
-@media(max-width:560px){.hero .chips{display:none}.hero .lead{font-size:16px}.stage{height:360px}}
+footer{background:#141416;color:#8d8882;font-size:13px;padding:26px max(5vw,18px)}
+footer .wrap{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer img{height:22px;width:auto}
+footer a{color:inherit;display:inline-block;padding:10px 2px}
 </style>
 </head>
 <body>
-
-<nav class="top" aria-label="Main">
-  <div class="wrap">
-    <a href="#top" aria-label="Obra Digital home"><img src="assets/obra-horizontal-dark.svg" alt="Obra Digital" width="186" height="28"></a>
-    <div class="links">
-      <a href="#concepts"><span lang="en">Concepts</span><span lang="es">Conceptos</span></a>
-      <a href="#work"><span lang="en">Real work</span><span lang="es">Trabajo real</span></a>
-      <a href="#app"><span lang="en">Job app</span><span lang="es">App de obras</span></a>
-      <a href="#dashboard"><span lang="en">Dashboard</span><span lang="es">Panel</span></a>
-      <a href="#how"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></a>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
-    </div>
-    <a class="btn or cta" href="#contacto" data-evt="cta-nav"><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></a>
-  </div>
-</nav>
-
-<header class="band dark hero" id="top">
-  <video class="bgvid" src="assets/video/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  <div class="wrap">
-    <div>
-      <p class="label"><i></i><span lang="en">Obra Digital · West Jordan, Utah · Serving clients worldwide</span><span lang="es">Obra Digital · West Jordan, Utah · Atendemos clientes en todo el mundo</span></p>
-      <h1><span lang="en">Websites and job apps <em><span class="sr">built for contractors.</span><span class="rot" aria-hidden="true"><span class="on">built for contractors.</span><span>that win estimates.</span><span>clients actually open.</span></span></em></span><span lang="es">Páginas web y apps <em><span class="sr">para contratistas.</span><span class="rot" aria-hidden="true"><span class="on">para contratistas.</span><span>que cotizan por ti.</span><span>que sí se usan.</span></span></em></span></h1>
-      <p class="lead"><span lang="en">Roofing, landscaping, decks, HVAC, painting, basements and remodels. A site that looks great on a phone, speaks English and Spanish, and turns visits into estimate requests. Plus an app your clients use to follow their project.</span><span lang="es">Techos, landscaping, decks, HVAC, pintura, basements y remodelaciones. Un sitio que se ve bien en el teléfono, habla inglés y español, y convierte visitas en pedidos de cotización. Más una app para que tus clientes sigan su proyecto.</span></p>
-      <div class="ctas">
-        <a class="btn or glow" href="#contacto" data-evt="cta-hero"><span lang="en">Get a free concept for your business</span><span lang="es">Pide un concepto gratis de tu negocio</span></a>
-        <a class="btn gh" href="book/?from=hero" data-evt="book-hero"><span lang="en">Book a free 15-min call</span><span lang="es">Agenda una llamada gratis</span></a>
-      </div>
-      <ul class="chips">
-        <li><span lang="en">English and Spanish</span><span lang="es">Inglés y español</span></li>
-        <li><span lang="en">Phone first</span><span lang="es">Pensado para el teléfono</span></li>
-        <li><span lang="en">You own your site</span><span lang="es">El sitio es tuyo</span></li>
-      </ul>
-      <p class="trade-ticker" aria-live="polite"><span lang="en">Now showing:</span><span lang="es">Mostrando:</span> <b id="tick"></b></p>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span id="heroUrl"></span></div><div class="screen" id="heroDesk"></div></div>
-      <div class="phone"><div class="screen" id="heroPhone"></div></div>
-    </div>
-  </div>
-</header>
-
-<section class="band" id="concepts">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">Pick your trade</span><span lang="es">Elige tu oficio</span></p>
-    <h2><span lang="en">This is what your site could look like.</span><span lang="es">Así se podría ver tu sitio.</span></h2>
-    <p class="lead"><span lang="en">These are concept sites for fictional businesses, made to show what we build for each kind of contractor. Yours would use your name, your photos and your projects.</span><span lang="es">Estos son conceptos para negocios ficticios, hechos para mostrar lo que construimos para cada tipo de contratista. El tuyo usaría tu nombre, tus fotos y tus proyectos.</span></p>
-    <div class="trades" role="tablist" aria-label="Trades" id="trades"></div>
-    <div class="viewtoggle" role="group" aria-label="View">
-      <button type="button" data-view="phone" aria-pressed="true"><span lang="en">Phone</span><span lang="es">Teléfono</span></button>
-      <button type="button" data-view="desk" aria-pressed="false"><span lang="en">Computer</span><span lang="es">Computadora</span></button>
-    </div>
-    <div class="concept" id="concept" data-view="phone" role="tabpanel">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span id="cUrl"></span></div><div class="screen" id="cDesk"></div></div>
-      <div class="phone"><div class="screen" id="cPhone"></div></div>
-    </div>
-    <div class="cinfo" id="cInfo"></div>
-  </div>
-</section>
-
-<section class="band dark" id="before">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">Before and after</span><span lang="es">Antes y después</span></p>
-    <h2 style="color:#fff"><span lang="en">Drag to see the difference.</span><span lang="es">Desliza para ver la diferencia.</span></h2>
-    <p class="lead"><span lang="en">A lot of great contractors still have a site that looks like the left side. Customers judge your work by it before they ever call.</span><span lang="es">Muchos buenos contratistas todavía tienen un sitio como el de la izquierda. Los clientes juzgan tu trabajo por eso antes de llamarte.</span></p>
-    <div class="ba reveal" id="ba" style="margin-top:30px">
-      <div class="layer"><div class="old">
-        <div class="oh">~*~ WELCOME TO OUR WEBSITE ~*~</div>
-        <div class="marq">*** CALL NOW FOR ALL YOUR ROOFING NEEDS!!! *** FREE ESTIMATES *** SE HABLA ESPAÑOL ***</div>
-        <div class="ob">
-          <ul><li>Home</li><li>About Us</li><li>Services</li><li>Gallery</li><li>Contact Us</li><li>Links</li></ul>
-          <div class="main"><h5>About Our Company</h5>
-            <p>We have been in business for many years. We do quality work at a fair price. Lorem ipsum dolor sit amet.</p>
-            <div class="ph">[ image not found ]</div>
-            <p>Phone: 555-555-5555 &nbsp; Fax: 555-555-5556</p>
-            <p>Best viewed in Internet Explorer 6.0 at 800x600</p>
-            <span class="counter">Visitors: 000417</span>
-          </div>
-        </div>
-      </div></div>
-      <div class="layer new" id="baNew"></div>
-      <span class="tag l"><span lang="en">Before</span><span lang="es">Antes</span></span>
-      <span class="tag r"><span lang="en">After</span><span lang="es">Después</span></span>
-      <div class="handle"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Before and after slider">
-    </div>
-  </div>
-</section>
-
-<section class="band" id="work">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">Real clients</span><span lang="es">Clientes reales</span></p>
-    <h2><span lang="en">Built for real Utah businesses.</span><span lang="es">Hecho para negocios reales de Utah.</span></h2>
-    <p class="lead"><span lang="en">Live sites and apps these businesses use every day.</span><span lang="es">Sitios y apps en uso todos los días.</span></p>
-    <div class="work" style="margin-top:34px">
-      <article class="case reveal">
-        <div class="shots">
-          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Grupo Sonec</span></div><div class="screen"><img class="shot" src="assets/work/sonec-site.webp" alt="Sonec website on a computer" loading="lazy" width="1440" height="900"></div></div>
-          <div class="phone"><div class="screen"><img class="shot" src="assets/work/sonec-phone.webp" alt="Sonec website on a phone" loading="lazy" width="780" height="1688"></div></div>
-        </div>
-        <div>
-          <div class="tagrow"><span class="real"><span lang="en">Real client</span><span lang="es">Cliente real</span></span><span>Decks · Basements · Roofs · Remodels</span></div>
-          <h3>Grupo Sonec</h3>
-          <p style="color:var(--muted);margin:8px 0 0"><span lang="en">Construction and remodeling contractor in Utah County and Salt Lake County.</span><span lang="es">Contratista de construcción y remodelación en Utah County y Salt Lake County.</span></p>
-          <ul>
-            <li><span lang="en">Bilingual website with services, project gallery and estimate requests</span><span lang="es">Sitio bilingüe con servicios, galería de proyectos y pedidos de cotización</span></li>
-            <li><span lang="en">Private client page where each homeowner follows their project: steps, photos, payments and documents</span><span lang="es">Página privada donde cada cliente sigue su proyecto: etapas, fotos, pagos y documentos</span></li>
-            <li><span lang="en">Admin app for the team: projects, daily logs, change orders and e-signatures</span><span lang="es">App de administración para el equipo: proyectos, reportes diarios, órdenes de cambio y firmas</span></li>
-            <li><span lang="en">Snap a receipt: the app reads store, date, total and tax, and files it to the job</span><span lang="es">Foto del recibo: la app lee tienda, fecha, total e impuesto, y lo guarda en la obra</span></li>
-            <li><span lang="en">Tax-time export (CSV, receipts ZIP, PDF) and commission per project</span><span lang="es">Exportación para impuestos (CSV, ZIP de recibos, PDF) y comisión por proyecto</span></li>
-          </ul>
-          <a class="btn or" href="work/sonec/"><span lang="en">Read the case</span><span lang="es">Ver el caso</span></a> <a class="btn gh" href="https://cgmillan1.github.io/sonec/" target="_blank" rel="noopener"><span lang="en">Visit the live site</span><span lang="es">Ver el sitio en vivo</span> ↗</a>
-        </div>
-      </article>
-      <article class="case reveal">
-        <div class="shots">
-          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Caccer Motorsports</span></div><div class="screen"><img class="shot" src="assets/work/caccer-site.webp" alt="Caccer Motorsports website on a computer" loading="lazy" width="1440" height="900"></div></div>
-          <div class="phone"><div class="screen"><img class="shot" src="assets/work/caccer-phone.webp" alt="Caccer Motorsports website on a phone" loading="lazy" width="780" height="1688"></div></div>
-        </div>
-        <div>
-          <div class="tagrow"><span class="real"><span lang="en">Real client</span><span lang="es">Cliente real</span></span><span lang="en">Car dealer · West Jordan</span><span lang="es">Venta de autos · West Jordan</span></div>
-          <h3>Caccer Motorsports</h3>
-          <p style="color:var(--muted);margin:8px 0 0"><span lang="en">Proof that the same system works beyond construction: an interactive showroom and a back office in one.</span><span lang="es">Prueba de que el mismo sistema sirve más allá de la construcción: un showroom interactivo y una oficina en uno.</span></p>
-          <ul>
-            <li><span lang="en">Interactive inventory: spin the car, tap hotspots, see the out-the-door price</span><span lang="es">Inventario interactivo: gira el auto, toca los detalles, ve el precio final</span></li>
-            <li><span lang="en">One-tap message and visit booking from every vehicle</span><span lang="es">Mensaje y cita con un toque desde cada vehículo</span></li>
-            <li><span lang="en">Owner panel: add a car from the phone, mark it sold and it leaves the site</span><span lang="es">Panel del dueño: sube un auto desde el celular, márcalo vendido y sale del sitio</span></li>
-          </ul>
-          <a class="btn or" href="work/caccer-motorsports/"><span lang="en">Read the case</span><span lang="es">Ver el caso</span></a> <a class="btn gh" href="https://cgmillan1.github.io/caccer-motorsports/" target="_blank" rel="noopener"><span lang="en">Visit the live site</span><span lang="es">Ver el sitio en vivo</span> ↗</a>
-        </div>
-      </article>
-      <article class="case reveal">
-        <div class="shots">
-          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Petit Atelier Events</span></div><div class="screen"><img class="shot" src="assets/work/petit-site.webp" alt="Petit Atelier Events website on a computer" loading="lazy" width="1440" height="900"></div></div>
-          <div class="phone"><div class="screen"><img class="shot" src="assets/work/petit-builder-phone.webp" alt="Petit Atelier design studio on a phone" loading="lazy" width="780" height="1688"></div></div>
-        </div>
-        <div>
-          <div class="tagrow"><span class="real"><span lang="en">Real client</span><span lang="es">Cliente real</span></span><span lang="en">Party decor rental · Eagle Mountain</span><span lang="es">Renta de decoración · Eagle Mountain</span></div>
-          <h3>Petit Atelier Events</h3>
-          <p style="color:var(--muted);margin:8px 0 0"><span lang="en">Clients design their own party with real photos of the inventory and see the price as they build.</span><span lang="es">El cliente diseña su fiesta con fotos reales del inventario y ve el precio mientras arma.</span></p>
-          <ul>
-            <li><span lang="en">Real past setups built piece by piece on the home page</span><span lang="es">Montajes reales armados pieza por pieza en la portada</span></li>
-            <li><span lang="en">Design studio with a live total</span><span lang="es">Estudio de diseño con el total en vivo</span></li>
-            <li><span lang="en">Custom balloon requests and date reservations</span><span lang="es">Pedidos de globos a medida y reservas por fecha</span></li>
-          </ul>
-          <a class="btn or" href="work/petit-atelier/"><span lang="en">Read the case</span><span lang="es">Ver el caso</span></a> <a class="btn gh" href="https://cgmillan1.github.io/petit-atelier-events/" target="_blank" rel="noopener"><span lang="en">Visit the live site</span><span lang="es">Ver el sitio en vivo</span> ↗</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="band dark" id="demo-terrak">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">Concept demo</span><span lang="es">Demo de concepto</span></p>
-    <h2 style="color:#fff"><span lang="en">See it working, desktop and mobile.</span><span lang="es">Míralo funcionando, en computadora y celular.</span></h2>
-    <p class="lead"><span lang="en">TERRAK is a fictional brand we built to show what is possible: a cinematic home page, a 3D color builder with live price, reviews, offers and a sell your bike form. Open it on your phone and try it.</span><span lang="es">TERRAK es una marca ficticia que hicimos para mostrar lo que se puede hacer: una portada de cine, un configurador de color 3D con precio en vivo, reseñas, ofertas y un formulario para vender tu moto. Ábrelo en tu celular y pruébalo.</span></p>
-    <div class="demo-grid">
-      <div class="demo-vid"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/6bb1b219-1706-4559-bd24-5831848b2107.mp4" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/0cd49d41-b8e0-401c-b40e-dd83b90cf49e.jpg" muted loop playsinline autoplay preload="metadata" aria-label="TERRAK concept demo on desktop and mobile"></video></div>
-      <div>
-        <ul class="demo-list">
-          <li><span lang="en">Looks sharp on every screen, from a phone to a big monitor</span><span lang="es">Se ve perfecto en cualquier pantalla, del celular a un monitor grande</span></li>
-          <li><span lang="en">3D builder: customers pick the color and see the price change</span><span lang="es">Configurador 3D: el cliente elige el color y ve cambiar el precio</span></li>
-          <li><span lang="en">Motion that stops the scroll, without slowing the site down</span><span lang="es">Animaciones que frenan el scroll, sin hacer lento el sitio</span></li>
-          <li><span lang="en">The same system works for cars, boats, RVs or any product with options</span><span lang="es">El mismo sistema sirve para autos, botes, RVs o cualquier producto con opciones</span></li>
-        </ul>
-        <a class="btn or" href="demos/terrak/" target="_blank" rel="noopener"><span lang="en">Try the live demo</span><span lang="es">Probar el demo en vivo</span> ↗</a>
-        <a class="btn gh" href="demos/terrak/admin/" target="_blank" rel="noopener" style="color:#fff;border-color:#fff"><span lang="en">See the dealer admin</span><span lang="es">Ver el admin del dealer</span> ↗</a>
-        <a class="btn gh" href="#contacto" style="color:#fff;border-color:#fff"><span lang="en">I want one like this</span><span lang="es">Quiero uno así</span></a>
-        <p style="color:#9a958f;font-size:13px;margin-top:14px"><span lang="en">Concept project. TERRAK is not a real company.</span><span lang="es">Proyecto de concepto. TERRAK no es una empresa real.</span></p>
-      </div>
-    </div>
-    <div class="demo-grid" style="margin-top:70px">
-      <div class="demo-vid"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38ur1oBOIIh5eVpMoWiUDtGB2bt/9bf7070b-e83e-40ff-ae5b-611d4f74ccdd.mp4" poster="https://images.pexels.com/photos/1500881/pexels-photo-1500881.jpeg?auto=compress&cs=tinysrgb&w=700" muted loop playsinline autoplay preload="metadata" aria-label="MAREVA bridal boutique concept demo on desktop and mobile"></video></div>
-      <div>
-        <h3 style="color:#fff;font-size:28px;margin:0 0 14px"><span lang="en">A bridal boutique that books fittings on its own.</span><span lang="es">Una tienda de novias que agenda pruebas sola.</span></h3>
-        <ul class="demo-list">
-          <li><span lang="en">Try the look: brides switch between gowns and see the price</span><span lang="es">Probar el look: la novia cambia de vestido y ve el precio</span></li>
-          <li><span lang="en">Full inventory with filters by fabric, style and budget</span><span lang="es">Inventario completo con filtros por tela, estilo y presupuesto</span></li>
-          <li><span lang="en">Online fitting calendar, open 24/7</span><span lang="es">Calendario de pruebas en línea, abierto 24/7</span></li>
-          <li><span lang="en">Owner admin: wedding countdowns, deposits, alterations and sales tax</span><span lang="es">Admin del dueño: cuenta regresiva de bodas, depósitos, arreglos y sales tax</span></li>
-          <li><span lang="en">Works for any boutique: quinceañeras, prom, tuxedos or formal wear</span><span lang="es">Sirve para cualquier boutique: quinceañeras, graduación, smokings o ropa de gala</span></li>
-        </ul>
-        <a class="btn or" href="demos/mareva/" target="_blank" rel="noopener"><span lang="en">Try the live demo</span><span lang="es">Probar el demo en vivo</span> ↗</a>
-        <a class="btn gh" href="demos/mareva/admin/" target="_blank" rel="noopener" style="color:#fff;border-color:#fff"><span lang="en">See the owner admin</span><span lang="es">Ver el admin del dueño</span> ↗</a>
-        <a class="btn gh" href="#contacto" style="color:#fff;border-color:#fff"><span lang="en">I want one like this</span><span lang="es">Quiero uno así</span></a>
-        <p style="color:#9a958f;font-size:13px;margin-top:14px"><span lang="en">Concept project. MAREVA is not a real company. Photos from Pexels.</span><span lang="es">Proyecto de concepto. MAREVA no es una empresa real. Fotos de Pexels.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-<style>
-.demo-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px;align-items:center;margin-top:34px}
-.demo-vid{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid #2f2f33;aspect-ratio:9/16;background:#161412}
-.demo-vid video{width:100%;height:100%;object-fit:cover;display:block}
-.demo-list{list-style:none;padding:0;margin:0 0 24px;color:#e8e4de;font-size:17px}
-.demo-list li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid #2c2c30}
-.demo-list li::before{content:"";position:absolute;left:0;top:19px;width:14px;height:4px;background:var(--or)}
-@media(max-width:760px){.demo-grid{grid-template-columns:1fr}.demo-vid{max-width:320px;margin:0 auto}}
-</style>
-
-<section class="band lead-band" id="contacto">
-  <div class="wrap">
-    <div>
-      <p class="label"><i></i><span lang="en">Free, no obligation</span><span lang="es">Gratis y sin compromiso</span></p>
-      <h2><span lang="en">Want to see your business like this?</span><span lang="es">¿Quieres ver tu negocio así?</span></h2>
-      <p class="lead"><span lang="en">Leave your name and number. I'll send you a free concept of your new site, or a short video with what I would change on the one you have.</span><span lang="es">Deja tu nombre y tu número. Te mando un concepto gratis de tu nuevo sitio, o un video corto con lo que le cambiaría al que ya tienes.</span></p>
-      <div class="me"><span class="av" aria-hidden="true"></span><span><span lang="en"><b>You talk directly to me, Cristian.</b> I build every site myself and reply the same day, in English or Spanish.</span><span lang="es"><b>Hablas directo conmigo, Cristian.</b> Yo hago cada sitio y respondo el mismo día, en inglés o español.</span></span></div>
-    </div>
-    <form class="qf" novalidate data-form="1">
-      <label><span><span lang="en">Your name</span><span lang="es">Tu nombre</span></span><input name="name" autocomplete="name" required></label>
-      <label><span><span lang="en">Phone</span><span lang="es">Teléfono</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-      <label><span><span lang="en">Business name or current website</span><span lang="es">Nombre del negocio o tu página actual</span></span><input name="biz" autocomplete="organization"></label>
-      <div class="opts" role="radiogroup">
-        <label><input type="radio" name="want" value="concept" checked><span><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></span></label>
-        <label><input type="radio" name="want" value="video"><span><span lang="en">Video review of my site</span><span lang="es">Revisión en video de mi página</span></span></label>
-      </div>
-      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="err" role="alert"></p>
-      <button type="submit"><span lang="en">Send</span><span lang="es">Enviar</span></button>
-      <small><span lang="en">No spam and no sales calls. I only use your number to reply to this.</span><span lang="es">Sin spam ni llamadas de venta. Uso tu número solo para responderte.</span></small>
-      <div class="ok" role="status"><b><span lang="en">Got it, thanks!</span><span lang="es">¡Listo, gracias!</span></b><span class="okmsg"></span></div>
-    </form>
-  </div>
-</section>
-
-<section class="band dark" id="app">
-  <div class="wrap app">
-    <div>
-      <p class="label"><i></i><span lang="en">More than a website</span><span lang="es">Más que una página web</span></p>
-      <h2 style="color:#fff"><span lang="en">A job app your clients actually open.</span><span lang="es">Una app de obra que tus clientes sí abren.</span></h2>
-      <p class="lead"><span lang="en">Fewer "how is it going?" calls. Clients see progress and photos, approve changes and sign from their phone. Your team posts updates in seconds. Tap the buttons to try it.</span><span lang="es">Menos llamadas de "¿cómo va?". Tus clientes ven el avance y las fotos, aprueban cambios y firman desde el teléfono. Tu equipo sube novedades en segundos. Toca los botones para probarla.</span></p>
-      <div class="feat">
-        <div><b><span lang="en">Project timeline</span><span lang="es">Etapas del proyecto</span></b><p><span lang="en">Every step from permit to final walkthrough.</span><span lang="es">Cada paso, del permiso a la entrega final.</span></p></div>
-        <div><b><span lang="en">Photo updates</span><span lang="es">Fotos de avance</span></b><p><span lang="en">Your crew uploads, your client sees it right away.</span><span lang="es">Tu equipo las sube y el cliente las ve al momento.</span></p></div>
-        <div><b><span lang="en">Change orders and e-sign</span><span lang="es">Cambios y firma digital</span></b><p><span lang="en">Approved in writing, no more lost texts.</span><span lang="es">Aprobados por escrito, sin mensajes perdidos.</span></p></div>
-        <div><b><span lang="en">Payments on track</span><span lang="es">Pagos al día</span></b><p><span lang="en">Clear milestones, so everyone knows what is next.</span><span lang="es">Hitos claros, todos saben qué sigue.</span></p></div>
-      </div>
-    </div>
-    <div class="phone reveal"><div class="screen"><div class="japp" id="japp"></div></div></div>
-  </div>
-</section>
-
-
-<section class="band dark" id="dashboard" style="border-top:1px solid #2c2c30">
-  <div class="wrap dashwrap">
-    <p class="label"><i></i><span lang="en">Your back office</span><span lang="es">Tu oficina detrás del sitio</span></p>
-    <h2 style="color:#fff"><span lang="en">A dashboard that runs your business.</span><span lang="es">Un panel que maneja tu negocio.</span></h2>
-    <p class="lead"><span lang="en">Every estimate request from your site lands here, in English or Spanish. Track jobs from lead to final payment, schedule crews and see what is working. Click around, it works.</span><span lang="es">Cada pedido de cotización de tu sitio llega aquí, en inglés o español. Sigue cada obra desde el primer contacto hasta el último pago, organiza a tus cuadrillas y mira qué funciona. Haz clic, funciona.</span></p>
-    <div class="browser reveal" style="margin-top:30px"><div class="bar"><i></i><i></i><i></i><span>admin · your-business.com</span></div>
-      <div class="dash" style="margin:0;border-radius:0" id="dash"><aside id="dashNav"></aside><div class="dmain" id="dashMain" role="tabpanel" aria-label="Dashboard"></div></div>
-    </div>
-    <div class="dash-points">
-      <div><b><span lang="en">Never lose a lead</span><span lang="es">No pierdes ningún cliente</span></b><p><span lang="en">Website forms, calls and texts in one list, with who to call back today.</span><span lang="es">Formularios, llamadas y mensajes en una lista, con a quién llamar hoy.</span></p></div>
-      <div><b><span lang="en">Built around how you work</span><span lang="es">Hecho a tu manera</span></b><p><span lang="en">Your steps, your crews, your services. Not a generic app you have to adapt to.</span><span lang="es">Tus etapas, tus cuadrillas, tus servicios. No una app genérica a la que tienes que adaptarte.</span></p></div>
-      <div><b><span lang="en">No monthly software stack</span><span lang="es">Sin pagar varias apps al mes</span></b><p><span lang="en">Leads, jobs, photos, signatures and payments together, connected to your website.</span><span lang="es">Clientes, obras, fotos, firmas y pagos juntos, conectados a tu sitio.</span></p></div>
-    </div>
-    <p class="dnote" style="color:#8d8882"><span lang="en">Example data. Already running in production for Grupo Sonec and Caccer Motorsports.</span><span lang="es">Datos de ejemplo. Ya funciona en uso real para Grupo Sonec y Caccer Motorsports.</span></p>
-      <div class="dlinks"><span style="align-self:center;color:#B5B0AA"><span lang="en">More live dashboard demos:</span><span lang="es">Más paneles de ejemplo:</span></span><a href="dashboards/grove/">Grove&nbsp;·&nbsp;<span lang="en">landscaping</span><span lang="es">jardinería</span></a><a href="dashboards/claret/">Claret&nbsp;·&nbsp;<span lang="en">remodeling sales</span><span lang="es">ventas de remodelación</span></a><a href="dashboards/ledger/">Ledger&nbsp;·&nbsp;<span lang="en">roofing money</span><span lang="es">dinero de techos</span></a></div>
+<div id="intro" aria-hidden="true"><div class="grid"></div>
+ <div class="mk"><div class="tile"><svg viewBox="0 0 64 64">
+  <rect class="d" x="5.5" y="19.5" width="53" height="25" rx="12.5" style="--l:150"/>
+  <line class="d d2" x1="19.5" y1="24" x2="19.5" y2="40" style="--l:17"/><line class="d d2" x1="44.5" y1="24" x2="44.5" y2="40" style="--l:17"/>
+  <circle class="d d3" cx="32" cy="32" r="6.5" style="--l:42"/>
+  <rect class="ln" x="5.5" y="19.5" width="53" height="25" rx="12.5"/><rect class="f" x="18" y="24" width="3" height="16"/><rect class="f" x="43" y="24" width="3" height="16"/><circle class="f" cx="32" cy="32" r="6.5"/>
+ </svg></div>
+ <div class="word"></div></div>
+ <span class="skip"><span lang="en">Tap to skip</span><span lang="es">Toca para saltar</span></span>
 </div>
+<section class="hero" id="hero" aria-label="Obra Digital">
+ <div class="layer a" id="A"></div>
+ <div class="layer b" id="B" aria-hidden="true"></div>
+ <svg id="rope" aria-hidden="true"><line id="line" stroke-width="2" stroke-linecap="round"/><circle id="pin" r="5"/></svg>
+ <div id="bob" role="button" tabindex="0" aria-label="Obra Digital logo. Press Enter to give it a push."><svg viewBox="0 0 64 64"><rect x="5.5" y="19.5" width="53" height="25" rx="12.5" fill="none" stroke="#F26B1D" stroke-width="5"/><circle cx="32" cy="32" r="6.5" fill="#F26B1D"/><rect x="18" y="24" width="3" height="16" fill="#F26B1D"/><rect x="43" y="24" width="3" height="16" fill="#F26B1D"/></svg></div>
+ <div class="hint" id="hint"><span lang="en">Drag &amp; throw me</span><span lang="es">Arrástrame y lánzame</span></div>
 </section>
-
-
-<section class="band" id="how">
-  <div class="wrap">
-    <p class="label"><i></i><span lang="en">How it works</span><span lang="es">Cómo funciona</span></p>
-    <h2><span lang="en">Your concept first. Then you decide.</span><span lang="es">Primero tu concepto. Después decides.</span></h2>
-    <div class="steps4">
-      <div><h3><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></h3><p><span lang="en">I build a first version of your new site with your real photos. No cost, no obligation.</span><span lang="es">Armo una primera versión de tu sitio con tus fotos reales. Sin costo y sin compromiso.</span></p></div>
-      <div><h3><span lang="en">15-minute call</span><span lang="es">Llamada de 15 minutos</span></h3><p><span lang="en">We walk through it together and talk about what your business needs.</span><span lang="es">Lo vemos juntos y hablamos de lo que necesita tu negocio.</span></p></div>
-      <div><h3><span lang="en">Custom quote</span><span lang="es">Cotización a tu medida</span></h3><p><span lang="en">Every project is different, so pricing depends on what you need: site only, or site plus job app.</span><span lang="es">Cada proyecto es distinto, así que el precio depende de lo que necesitas: solo el sitio, o sitio más app.</span></p></div>
-      <div><h3><span lang="en">Launch and support</span><span lang="es">Lanzamiento y soporte</span></h3><p><span lang="en">Your domain, Google listing setup and changes when you need them.</span><span lang="es">Tu dominio, tu perfil en Google y cambios cuando los necesites.</span></p></div>
-    </div>
-    <div class="why">
-      <div><h3><span lang="en">Bilingual from day one</span><span lang="es">Bilingüe desde el primer día</span></h3><p><span lang="en">Reach the Spanish-speaking homeowners your competitors miss.</span><span lang="es">Llega a los clientes hispanos que tu competencia no atiende.</span></p></div>
-      <div><h3><span lang="en">Made for the phone</span><span lang="es">Hecho para el teléfono</span></h3><p><span lang="en">Most people find contractors on their phone. Your site loads fast and the call button is always there.</span><span lang="es">Casi todos buscan contratistas en el teléfono. Tu sitio carga rápido y el botón de llamar siempre está a mano.</span></p></div>
-      <div><h3><span lang="en">Direct, wherever you are</span><span lang="es">Directo, estés donde estés</span></h3><p><span lang="en">You talk to the person who builds it. Based in Utah, working online with businesses anywhere in the world.</span><span lang="es">Hablas con quien lo construye. Estamos en Utah y trabajamos en línea con negocios de cualquier parte del mundo.</span></p></div>
-    </div>
+<section class="get" id="get">
+ <h2><span lang="en">Everything your <em>business</em> runs on.</span><span lang="es">Todo lo que tu <em>negocio</em> necesita.</span></h2>
+ <p class="lead"><span lang="en">Three tools that work together, with your name and colors.</span><span lang="es">Tres herramientas que trabajan juntas, con tu nombre y tus colores.</span></p>
+ <div class="cards">
+  <article class="card k-dark" style="--i:0"><div class="num"><span>01</span><span lang="en">For new clients</span><span lang="es">Para clientes nuevos</span></div><div class="ic morph" data-morph><img class="real" src="assets/work/sonec-site.webp" alt="Grupo Sonec website" loading="lazy"><img class="obj" src="lab/pendulo/img/t-web.webp" alt="" width="560" height="560" loading="lazy"><span class="morph-cap"><i></i><span lang="en">Real site · Grupo Sonec</span><span lang="es">Web real · Grupo Sonec</span></span></div><h3><span lang="en">Website</span><span lang="es">Página web</span></h3><p><span lang="en">Fast, bilingual and built to turn visits into estimate requests.</span><span lang="es">Rápida, bilingüe y hecha para que las visitas pidan presupuesto.</span></p><div class="chips"><span><span lang="en">Online estimates</span><span lang="es">Presupuesto en línea</span></span><span><span lang="en">Google reviews</span><span lang="es">Reseñas de Google</span></span><span><span lang="en">Book a call</span><span lang="es">Agendar llamada</span></span></div></article>
+  <article class="card k-or" style="--i:1"><div class="num"><span>02</span><span lang="en">For your clients</span><span lang="es">Para tus clientes</span></div><div class="ic morph" data-morph><img class="real" src="assets/work/petit-phone.webp" alt="Petit Atelier Events booking app" loading="lazy"><img class="obj" src="lab/pendulo/img/t-app.webp" alt="" width="560" height="560" loading="lazy"><span class="morph-cap"><i></i><span lang="en">Real app · Petit Atelier</span><span lang="es">App real · Petit Atelier</span></span></div><h3><span lang="en">Client app</span><span lang="es">App de clientes</span></h3><p><span lang="en">Your clients see progress, photos and payments without calling you.</span><span lang="es">Tus clientes ven avance, fotos y pagos sin llamarte.</span></p><div class="chips"><span><span lang="en">Live progress</span><span lang="es">Avance en vivo</span></span><span><span lang="en">Job photos</span><span lang="es">Fotos de la obra</span></span><span><span lang="en">Payments</span><span lang="es">Pagos</span></span></div></article>
+  <article class="card" style="--i:2"><div class="num"><span>03</span><span lang="en">For you &amp; your crew</span><span lang="es">Para ti y tu equipo</span></div><div class="ic morph" data-morph><img class="real" src="assets/work/caccer-admin-phone.webp" style="object-position:50% 30%" alt="Caccer Motorsports admin app" loading="lazy"><img class="obj" src="lab/pendulo/img/t-crew.webp" alt="" width="560" height="560" loading="lazy"><span class="morph-cap"><i></i><span lang="en">Real panel · Caccer Motorsports</span><span lang="es">Panel real · Caccer Motorsports</span></span></div><h3><span lang="en">Owner &amp; crew app</span><span lang="es">App del dueño y equipo</span></h3><p><span lang="en">You and your crew handle jobs, photos, expenses and earnings from your phone.</span><span lang="es">Tú y tu equipo manejan obras, fotos, gastos y ganancias desde el celular.</span></p><div class="chips"><span><span lang="en">Big buttons</span><span lang="es">Botones grandes</span></span><span><span lang="en">Expenses</span><span lang="es">Gastos</span></span><span><span lang="en">Earnings</span><span lang="es">Ganancias</span></span></div></article>
+ </div>
+ <div class="mini">
+  <article class="card"><div class="ic"><img src="lab/pendulo/img/t-cal.webp" alt="" width="560" height="560" loading="lazy"></div><div><h3><span lang="en">Online booking</span><span lang="es">Citas en línea</span></h3><p><span lang="en">Clients pick a time, you get the details.</span><span lang="es">El cliente elige la hora y te llegan los datos.</span></p></div></article>
+  <article class="card k-dark"><div class="ic"><img src="lab/pendulo/img/t-lang.webp" alt="" width="560" height="560" loading="lazy"></div><div><h3><span lang="en">English &amp; Spanish</span><span lang="es">Inglés y español</span></h3><p><span lang="en">Every screen, both languages.</span><span lang="es">Cada pantalla, en los dos idiomas.</span></p></div></article>
+ </div>
+</section>
+<section class="trades" id="trades">
+ <h2><span lang="en">Made for <em>your trade.</em></span><span lang="es">Hecho para <em>tu rubro.</em></span></h2>
+ <div class="tgrid">
+  <button class="tile" type="button" data-trade="1"><img src="lab/pendulo/img/roof.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Roofing</span><span lang="es">Techos</span></b><span class="go"><span lang="en">See it for roofers ↑</span><span lang="es">Verlo para techistas ↑</span></span></button>
+  <button class="tile" type="button" data-trade="2"><img src="lab/pendulo/img/land.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Landscaping</span><span lang="es">Jardinería</span></b><span class="go"><span lang="en">See it for landscapers ↑</span><span lang="es">Verlo para paisajistas ↑</span></span></button>
+  <button class="tile" type="button" data-trade="3"><img src="lab/pendulo/img/remodel.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Remodels</span><span lang="es">Remodelación</span></b><span class="go"><span lang="en">See it for remodelers ↑</span><span lang="es">Verlo para remodeladores ↑</span></span></button>
+  <button class="tile" type="button" data-trade="4"><img src="lab/pendulo/img/hvac.webp" alt="" width="480" height="480" loading="lazy"><b>HVAC</b><span class="go"><span lang="en">See it for HVAC ↑</span><span lang="es">Verlo para HVAC ↑</span></span></button>
+ </div>
+</section>
+<section class="show" id="show">
+ <div class="inner">
+  <div class="steps">
+   <div class="step on" data-s="0"><i>01</i><h3><span lang="en">Your client sees progress</span><span lang="es">Tu cliente ve el avance</span></h3><p><span lang="en">No more "how's it going?" texts. Every step, live.</span><span lang="es">Se acabaron los "¿cómo va?". Cada etapa, en vivo.</span></p></div>
+   <div class="step" data-s="1"><i>02</i><h3><span lang="en">Photos from the job</span><span lang="es">Fotos de la obra</span></h3><p><span lang="en">Your crew uploads them, your client sees them the same day.</span><span lang="es">Tu equipo las sube y tu cliente las ve el mismo día.</span></p></div>
+   <div class="step" data-s="2"><i>03</i><h3><span lang="en">Payments and changes</span><span lang="es">Pagos y cambios</span></h3><p><span lang="en">What's paid, what's next and every change order, in writing.</span><span lang="es">Lo pagado, lo que sigue y cada cambio, por escrito.</span></p></div>
+   <div class="step" data-s="3"><i>04</i><h3><span lang="en">Your crew, one tap away</span><span lang="es">Tu equipo, a un toque</span></h3><p><span lang="en">Big buttons: photo, expense, done. No training needed.</span><span lang="es">Botones grandes: foto, gasto, listo. Sin capacitación.</span></p></div>
   </div>
+  <div class="pwrap"><div class="phone" id="phone" aria-hidden="true"><div class="notch"></div><div class="scr">
+   <div class="sc on"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Basement finish</span><span lang="es">Terminación de basement</span></h4><div class="muted"><span lang="en">Est. done Mar 14</span><span lang="es">Termina aprox. 14 mar</span></div><div class="ring" style="--p:68%"><div>68%</div></div><div class="list"><div><span lang="en">Framing</span><span lang="es">Estructura</span><span class="ok">✓</span></div><div><span lang="en">Electrical</span><span lang="es">Electricidad</span><span class="ok">✓</span></div><div><span lang="en">Drywall</span><span lang="es">Drywall</span><span class="wip">●</span></div></div></div>
+   <div class="sc"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Job photos</span><span lang="es">Fotos de la obra</span></h4><div class="muted"><span lang="en">12 new this week</span><span lang="es">12 nuevas esta semana</span></div><div class="pg"><figure><img src="basement-demo/img/s2-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Mon</span><span lang="es">Lun</span></figcaption></figure><figure><img src="basement-demo/img/s3-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Wed</span><span lang="es">Mié</span></figcaption></figure><figure><img src="basement-demo/img/s4-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Fri</span><span lang="es">Vie</span></figcaption></figure><figure><img src="basement-demo/img/s5-s.webp" alt="" loading="lazy"><figcaption><span lang="en">Today</span><span lang="es">Hoy</span></figcaption></figure></div></div>
+   <div class="sc"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Payments</span><span lang="es">Pagos</span></h4><div class="list"><div><span lang="en">Deposit</span><span lang="es">Anticipo</span><span class="ok">$6,000 ✓</span></div><div><span lang="en">Change: extra outlet</span><span lang="es">Cambio: enchufe extra</span><span class="ok">$180 ✓</span></div></div><div class="pay"><span lang="en">Next payment</span><span lang="es">Próximo pago</span><b>$4,200</b><span class="muted" style="color:#B5B0AA"><span lang="en">Due when drywall is done</span><span lang="es">Al terminar el drywall</span></span><div class="btn2"><span lang="en">Pay now</span><span lang="es">Pagar ahora</span></div></div></div>
+   <div class="sc"><div class="top"><span lang="en">Crew · Today</span><span lang="es">Equipo · Hoy</span><small>DEMO</small></div><h4><span lang="en">What are you doing?</span><span lang="es">¿Qué vas a hacer?</span></h4><div class="big"><div><em>📷</em><span lang="en">Photo</span><span lang="es">Foto</span></div><div><em>🧾</em><span lang="en">Expense</span><span lang="es">Gasto</span></div><div><em>✅</em><span lang="en">Done</span><span lang="es">Terminado</span></div><div><em>🔁</em><span lang="en">Change</span><span lang="es">Cambio</span></div><div><em>💵</em><span lang="en">Payment</span><span lang="es">Pago</span></div><div><em>📦</em><span lang="en">Materials</span><span lang="es">Materiales</span></div></div></div>
+  </div></div></div>
+ </div>
+</section>
+<section class="work pre" id="work">
+ <div class="wpin">
+  <div class="whead"><h2><span lang="en">From idea to <em>real work.</em></span><span lang="es">De la idea a <em>obras reales.</em></span></h2><p><span lang="en">Sites and apps we built, plus a few concepts.</span><span lang="es">Webs y apps que hicimos, y algunos conceptos.</span></p></div>
+  <img class="wicon" id="wicon" src="lab/pendulo/img/web.webp" alt="" width="640" height="640">
+  <div class="track" id="track">
+   <div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>gruposonec</span></div><img class="shot" src="assets/work/sonec-site.webp" alt="Grupo Sonec website" loading="lazy"></div><div class="ph2 after"><img src="assets/work/sonec-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Grupo Sonec</b><small class="real"><span lang="en">Real client · decks, basements & roofs</span><span lang="es">Cliente real · decks, basements y techos</span></small></div><a href="work/sonec/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>caccermotorsports</span></div><img class="shot" src="assets/work/caccer-site.webp" alt="Caccer Motorsports website" loading="lazy"></div><div class="ph2 after"><img src="assets/work/caccer-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Caccer Motorsports</b><small class="real"><span lang="en">Real client · car dealer + admin app</span><span lang="es">Cliente real · concesionaria + app admin</span></small></div><a href="work/caccer-motorsports/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>petitatelier</span></div><img class="shot" src="assets/work/petit-site.webp" alt="Petit Atelier Events website" loading="lazy"></div><div class="ph2 after"><img src="assets/work/petit-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Petit Atelier Events</b><small class="real"><span lang="en">Real client · party decor + booking</span><span lang="es">Cliente real · decoración de fiestas + reservas</span></small></div><a href="work/petit-atelier/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(lab/pendulo/img/c-roof.webp);--c:#C8102E;--cf:#fff"><nav>Ridgecrest Roofing Co.<span>ES | EN</span></nav><div><h3><span lang="en">Roofs built for Utah winters.</span><span lang="es">Techos para el invierno de Utah.</span></h3><p><span lang="en">Free inspection in 24 hours.</span><span lang="es">Inspección gratis en 24 horas.</span></p><em><span lang="en">Get my free inspection</span><span lang="es">Quiero mi inspección</span></em></div></div></div>
+   <div class="cap after"><div><b>Ridgecrest Roofing Co.</b><small><span lang="en">Concept · fictional business · roofing</span><span lang="es">Concepto · negocio ficticio · techos</span></small></div></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(lab/pendulo/img/c-land.webp);--c:#7BAE3F;--cf:#12210a"><nav>Juniper & Stone Landscape<span>ES | EN</span></nav><div><h3><span lang="en">Backyards you actually use.</span><span lang="es">Patios que sí vas a usar.</span></h3><p><span lang="en">Pavers, lawns and fire pits.</span><span lang="es">Adoquines, césped y fogones.</span></p><em><span lang="en">Plan my backyard</span><span lang="es">Diseñar mi patio</span></em></div></div></div>
+   <div class="cap after"><div><b>Juniper & Stone Landscape</b><small><span lang="en">Concept · fictional business · landscaping</span><span lang="es">Concepto · negocio ficticio · jardinería</span></small></div></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(lab/pendulo/img/c-deck.webp);--c:#E8B04A;--cf:#1C1C1E"><nav>Timberline Decks & Patios<span>ES | EN</span></nav><div><h3><span lang="en">Your summer starts out back.</span><span lang="es">Tu verano empieza atrás.</span></h3><p><span lang="en">Composite decks, built in 2 weeks.</span><span lang="es">Decks de composite en 2 semanas.</span></p><em><span lang="en">Price my deck</span><span lang="es">Cotizar mi deck</span></em></div></div></div>
+   <div class="cap after"><div><b>Timberline Decks & Patios</b><small><span lang="en">Concept · fictional business · decks</span><span lang="es">Concepto · negocio ficticio · decks</span></small></div></div></div>
+  </div>
+  <div class="wdots" id="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+<section class="made" id="made">
+ <div><h2><span lang="en">Built <em>different.</em> Built in Utah.</span><span lang="es">Hecho <em>diferente.</em> Hecho en Utah.</span></h2>
+ <p><span lang="en">No templates. Every site starts from your trade, your clients and your colors, and comes with an app your team actually uses.</span><span lang="es">Sin plantillas. Cada web empieza por tu oficio, tus clientes y tus colores, y viene con una app que tu equipo sí usa.</span></p>
+ <small><span lang="en">Drag the logo to spin it</span><span lang="es">Arrastra el logo para girarlo</span></small></div>
+ <div class="stage" id="stage"><div class="ph"><img src="lab/pendulo/img/logo3d.webp" alt="Obra Digital logo" width="640" height="640" loading="lazy"></div></div>
 </section>
 
-
-<section class="band lead-band" id="contacto2">
-  <div class="wrap">
-    <div>
-      <p class="label"><i></i><span lang="en">Free, no obligation</span><span lang="es">Gratis y sin compromiso</span></p>
-      <h2><span lang="en">Let's start with your free concept.</span><span lang="es">Empecemos con tu concepto gratis.</span></h2>
-      <p class="lead"><span lang="en">Leave your name and number. I'll send you a free concept of your new site, or a short video with what I would change on the one you have.</span><span lang="es">Deja tu nombre y tu número. Te mando un concepto gratis de tu nuevo sitio, o un video corto con lo que le cambiaría al que ya tienes.</span></p>
-      <div class="me"><span class="av" aria-hidden="true"></span><span><span lang="en"><b>You talk directly to me, Cristian.</b> I build every site myself and reply the same day, in English or Spanish.</span><span lang="es"><b>Hablas directo conmigo, Cristian.</b> Yo hago cada sitio y respondo el mismo día, en inglés o español.</span></span></div>
-    </div>
-    <form class="qf" novalidate data-form="2">
+<section class="how" id="how">
+ <h2><span lang="en">Your concept <em>first.</em> Then you decide.</span><span lang="es">Primero tu <em>concepto.</em> Después decides.</span></h2>
+ <ol>
+  <li><i>01</i><h3><span lang="en">Free concept</span><span lang="es">Concepto gratis</span></h3><p><span lang="en">I build a first version of your site with your real photos. No cost, no obligation.</span><span lang="es">Hago una primera versión de tu web con tus fotos reales. Sin costo ni compromiso.</span></p></li>
+  <li><i>02</i><h3><span lang="en">15-minute call</span><span lang="es">Llamada de 15 minutos</span></h3><p><span lang="en">We walk through it together and talk about what your business needs.</span><span lang="es">La vemos juntos y hablamos de lo que tu negocio necesita.</span></p></li>
+  <li><i>03</i><h3><span lang="en">Custom quote</span><span lang="es">Cotización a tu medida</span></h3><p><span lang="en">Site only, or site plus apps. You pay for what you need.</span><span lang="es">Solo la web, o web más apps. Pagas por lo que necesitas.</span></p></li>
+  <li><i>04</i><h3><span lang="en">Launch and support</span><span lang="es">Lanzamiento y soporte</span></h3><p><span lang="en">Your domain, your Google listing and changes when you need them.</span><span lang="es">Tu dominio, tu perfil de Google y cambios cuando los necesites.</span></p></li>
+ </ol>
+</section>
+<section class="lead-band" id="contacto">
+ <div class="lb-wrap">
+  <div>
+   <h2><span lang="en">Want to see your business <em>like this?</em></span><span lang="es">¿Quieres ver tu negocio <em>así?</em></span></h2>
+   <p class="lb-lead"><span lang="en">Leave your name and number. I'll send you a free concept of your new site, or a short video with what I would change on the one you have.</span><span lang="es">Deja tu nombre y tu número. Te mando un concepto gratis de tu nuevo sitio, o un video corto con lo que cambiaría del que tienes.</span></p>
+   <div class="me"><span class="av" aria-hidden="true"></span><span><span lang="en"><b>You talk directly to me, Cristian.</b> I build every site myself and reply the same day, in English or Spanish.</span><span lang="es"><b>Hablas directo conmigo, Cristian.</b> Yo hago cada sitio y respondo el mismo día, en inglés o español.</span></span></div>
+   <p class="lb-alt"><a href="book/?from=home" data-evt="book-contact"><span lang="en">Rather talk? Book a free 15-min call</span><span lang="es">¿Prefieres hablar? Agenda una llamada gratis de 15 min</span></a> · <a href="tel:+18017194237" data-evt="call-final">801-719-4237</a></p>
+  </div>
+  <form class="qf" novalidate data-form="1">
       <label><span><span lang="en">Your name</span><span lang="es">Tu nombre</span></span><input name="name" autocomplete="name" required></label>
       <label><span><span lang="en">Phone</span><span lang="es">Teléfono</span></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
       <label><span><span lang="en">Business name or current website</span><span lang="es">Nombre del negocio o tu página actual</span></span><input name="biz" autocomplete="organization"></label>
@@ -662,182 +369,210 @@ footer a{display:inline-block;padding:10px 2px}
       <small><span lang="en">No spam and no sales calls. I only use your number to reply to this.</span><span lang="es">Sin spam ni llamadas de venta. Uso tu número solo para responderte.</span></small>
       <div class="ok" role="status"><b><span lang="en">Got it, thanks!</span><span lang="es">¡Listo, gracias!</span></b><span class="okmsg"></span></div>
     </form>
-  </div>
+ </div>
 </section>
-
-<section class="band dark final" style="padding-top:40px;padding-bottom:40px">
-  <div class="wrap">
-    <p class="lead" style="margin:0"><span lang="en">Rather talk now?</span><span lang="es">¿Prefieres hablar ahora?</span> <a href="tel:+18017194237" style="color:var(--or);font-weight:700" data-evt="call-final"><span lang="en">Call or text</span><span lang="es">Llama o escribe</span> 801-719-4237</a> · <a href="book/?from=home&amp;n=Obra%20Digital%20site" style="color:#fff" data-evt="book-final"><span lang="en">Book a 15-minute call</span><span lang="es">Agenda una llamada de 15 minutos</span></a></p>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <img src="assets/obra-horizontal-dark.svg" alt="Obra Digital" width="146" height="22">
     <span><span lang="en">Websites for:</span><span lang="es">Sitios para:</span> <a href="websites-for/landscapers/"><span lang="en">Landscapers</span><span lang="es">Paisajistas</span></a> · <a href="websites-for/roofers/"><span lang="en">Roofers</span><span lang="es">Techadores</span></a> · <a href="websites-for/basement-finishing/"><span lang="en">Basement finishers</span><span lang="es">Sótanos</span></a> · <a href="websites-for/deck-builders/"><span lang="en">Decks and fences</span><span lang="es">Decks y cercos</span></a> · <a href="websites-for/concrete-contractors/"><span lang="en">Concrete</span><span lang="es">Concreto</span></a> · <a href="websites-for/painters/"><span lang="en">Painters</span><span lang="es">Pintores</span></a></span>
     <span><span lang="en">Cities:</span><span lang="es">Ciudades:</span> <a href="websites-in/lehi/">Lehi</a> · <a href="websites-in/orem/">Orem</a> · <a href="websites-in/provo/">Provo</a> · <a href="websites-in/draper/">Draper</a> · <a href="websites-in/eagle-mountain/">Eagle Mountain</a> · <span lang="en">and anywhere in the world, online</span><span lang="es">y cualquier parte del mundo, en línea</span></span>
-    <span><span lang="en">Concept businesses on this page are fictional. Concept photos from Unsplash.</span><span lang="es">Los negocios de los conceptos son ficticios. Fotos de los conceptos de Unsplash.</span></span>
+    <span><span lang="en">Concept businesses on this page are fictional; real client work is labeled.</span><span lang="es">Los negocios de concepto son ficticios; el trabajo de clientes reales está marcado.</span></span>
   </div>
 </footer>
 
-<a class="btn or stickycta" href="#contacto" data-evt="cta-sticky"><span lang="en">Get a free concept</span><span lang="es">Pide tu concepto gratis</span></a>
+
+<template id="tpl">
+ <nav class="nav">
+  <a class="brand" href="./" tabindex="-1"><svg viewBox="0 0 64 64"><rect x="5.5" y="19.5" width="53" height="25" rx="12.5" stroke-width="5"/><circle cx="32" cy="32" r="6.5"/><rect x="18" y="24" width="3" height="16"/><rect x="43" y="24" width="3" height="16"/></svg>OBRA DIGITAL</a>
+  <div class="tabs" role="group" aria-label="Trade"></div>
+  <div class="lg" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+ </nav>
+ <div class="mid">
+  <h1><span lang="en" class="h-en"></span><span lang="es" class="h-es"></span></h1>
+  <p class="sub"><span lang="en">A site that wins estimates and an app your clients actually open. Your name, your colors, English and Spanish.</span><span lang="es">Una web que consigue presupuestos y una app que tus clientes sí usan. Tu nombre, tus colores, en inglés y español.</span></p>
+  <div class="cta">
+   <a class="btn p" href="#contacto" data-evt="pend-concept"><span lang="en">Get a free concept</span><span lang="es">Pide un concepto gratis</span></a>
+   <a class="btn s" href="book/?from=pendulo" data-evt="pend-book"><span lang="en">Book a free call</span><span lang="es">Agenda una llamada gratis</span></a>
+  </div>
+ </div>
+ <div class="tabs-m" role="group" aria-label="Trade"></div>
+ <div class="foot"><span>Utah</span><span>EN · ES</span><span>obradigitalutah.com</span></div>
+</template>
 
 <script>
 (function(){
-  var U='https://images.unsplash.com/photo-';
-  function ph(id,w){return U+id+'?w='+(w||900)+'&q=70&auto=format&fit=crop'}
-  var C=[
-    {id:'roof',dot:'#f2b134',c1:'#0f2a43',c2:'#f2b134',name:'Ridgecrest Roofing Co.',url:'ridgecrestroofing.example',
-     en:{trade:'Roofing',h:'Roofs built for Utah winters.',p:'Replacements, repairs and storm damage. Free inspection, photos of every step.',b1:'Free inspection',b2:'Call now',trust:['Licensed and insured','Storm damage help','Se habla español'],work:'Recent roofs',q:'Request an inspection',f:['Your name','Address','What do you need?'],send:'Send request',feat:['Inspection request form','Storm damage page for insurance claims','Before and after gallery','Click to call on every page']},
-     es:{trade:'Techos',h:'Techos hechos para el invierno de Utah.',p:'Reemplazos, reparaciones y daño por tormenta. Inspección gratis, fotos de cada paso.',b1:'Inspección gratis',b2:'Llamar',trust:['Licencia y seguro','Ayuda con daño por tormenta','We speak English'],work:'Techos recientes',q:'Pide una inspección',f:['Tu nombre','Dirección','¿Qué necesitas?'],send:'Enviar',feat:['Formulario de inspección','Página de daño por tormenta para el seguro','Galería antes y después','Botón de llamar en todas las páginas']},
-     video:'assets/video/roof.mp4',hero:'1635424709845-3a85ad5e1f5e',hero2:'1635424824849-1b09bdcc55b1',g:['1635424824849-1b09bdcc55b1','1763665814538-8ba04597286c','1633759593085-1eaeb724fc88']},
-    {id:'land',dot:'#7fb069',c1:'#1f3d2b',c2:'#c8e08a',name:'Juniper & Stone Landscape',url:'juniperandstone.example',
-     en:{trade:'Landscaping',h:'Yards you want to live in.',p:'Design, sod, sprinklers, pavers and water-wise Utah landscaping.',b1:'Free yard plan',b2:'Call now',trust:['Water-wise designs','Sprinkler repair','Se habla español'],work:'Recent yards',q:'Get a yard plan',f:['Your name','Address','Front, back or both?'],send:'Send request',feat:['Upload a photo of your yard','Seasonal services page','Project gallery by city','Maintenance plan sign-up']},
-     es:{trade:'Landscaping',h:'Patios donde dan ganas de vivir.',p:'Diseño, pasto, aspersores, pavers y jardines que ahorran agua.',b1:'Plan gratis',b2:'Llamar',trust:['Diseños que ahorran agua','Reparación de aspersores','We speak English'],work:'Patios recientes',q:'Pide tu plan',f:['Tu nombre','Dirección','¿Frente, atrás o ambos?'],send:'Enviar',feat:['Sube una foto de tu patio','Página de servicios por temporada','Galería por ciudad','Registro a plan de mantenimiento']},
-     video:'assets/video/landscape.mp4',hero:'1722881445875-bdd5f4d9e6fa',hero2:'1681853108586-f29b4ef5c0fb',g:['1749803915455-a7642520d0d3','1777539638731-162153332dc5','1729058015948-592a8e4a1772']},
-    {id:'deck',dot:'#e07a2f',c1:'#2b211a',c2:'#e9a46a',name:'Timberline Decks & Patios',url:'timberlinedecks.example',
-     en:{trade:'Decks & patios',h:'Decks and patios made to last.',p:'Composite and wood decks, covered patios, pergolas and outdoor living.',b1:'Free design visit',b2:'Call now',trust:['Composite specialists','Permits handled','Se habla español'],work:'Recent builds',q:'Plan your deck',f:['Your name','Address','Deck, patio or cover?'],send:'Send request',feat:['Material comparison: wood vs composite','3D style picker','Permit and HOA help page','Financing info section']},
-     es:{trade:'Decks y patios',h:'Decks y patios que duran.',p:'Decks de madera y composite, patios cubiertos, pérgolas y espacios exteriores.',b1:'Visita gratis',b2:'Llamar',trust:['Expertos en composite','Nos encargamos del permiso','We speak English'],work:'Obras recientes',q:'Planea tu deck',f:['Tu nombre','Dirección','¿Deck, patio o techo?'],send:'Enviar',feat:['Comparador: madera vs composite','Selector de estilos','Página de permisos y HOA','Sección de financiamiento']},
-     video:'assets/video/deck.mp4',hero:'1613544723371-23b514a78c85',hero2:'1779202730803-e5a924592475',g:['1613544723412-b331bda01e87','1779202730803-e5a924592475','1760552268175-431696421106']},
-    {id:'hvac',dot:'#3fa9f5',c1:'#0b2545',c2:'#5cc8ff',name:'Bright Air HVAC & Electric',url:'brightairutah.example',
-     en:{trade:'HVAC & electrical',h:'Heat, AC and power you can count on.',p:'Furnace and AC repair, new installs, panels and EV chargers. Same-day service.',b1:'Book service',b2:'Call now',trust:['Same-day service','Licensed electricians','Se habla español'],work:'Recent jobs',q:'Book a technician',f:['Your name','Address','What is going on?'],send:'Book now',feat:['Online booking by time slot','Maintenance plan page','Emergency call banner','Reviews from Google']},
-     es:{trade:'HVAC y eléctrico',h:'Calefacción, aire y luz en los que puedes confiar.',p:'Reparación de calefacción y aire, instalaciones, paneles y cargadores de autos. Servicio el mismo día.',b1:'Agendar',b2:'Llamar',trust:['Servicio el mismo día','Electricistas con licencia','We speak English'],work:'Trabajos recientes',q:'Agenda un técnico',f:['Tu nombre','Dirección','¿Qué está pasando?'],send:'Agendar',feat:['Citas en línea por horario','Página de plan de mantenimiento','Aviso de emergencias','Reseñas de Google']},
-     video:'assets/video/hvac.mp4',hero:'1660330589693-99889d60181e',hero2:'1621905251189-08b45d6a269e',g:['1621905251189-08b45d6a269e','1770625467384-304e461ef1be','1758101755915-462eddc23f57']},
-    {id:'paint',dot:'#e85d75',c1:'#2d2a32',c2:'#ff8fa3',name:'Fresh Line Painting',url:'freshlinepainting.example',
-     en:{trade:'Painting',h:'Clean lines. Fresh color. On schedule.',p:'Exterior and interior painting, stucco, cabinets and decks.',b1:'Free color consult',b2:'Call now',trust:['Clean job sites','Color consult included','Se habla español'],work:'Recent homes',q:'Get a painting visit',f:['Your name','Address','Inside or outside?'],send:'Send request',feat:['Color preview tool','Before and after slider','Prep and process page','Warranty section']},
-     es:{trade:'Pintura',h:'Líneas limpias. Color nuevo. A tiempo.',p:'Pintura exterior e interior, estuco, gabinetes y decks.',b1:'Asesoría de color',b2:'Llamar',trust:['Obra limpia','Asesoría de color incluida','We speak English'],work:'Casas recientes',q:'Pide una visita',f:['Tu nombre','Dirección','¿Adentro o afuera?'],send:'Enviar',feat:['Probador de colores','Deslizador antes y después','Página del proceso','Sección de garantía']},
-     video:'assets/video/paint.mp4',hero:'1778342259272-142fa3f81859',hero2:'1794316174850-4128ddff4fb8',g:['1794316174850-4128ddff4fb8','1774977737078-7ccc2ac697e6','1778342259272-142fa3f81859']}
-  ];
-  var LANG='en';
-  try{var s=localStorage.getItem('obraLang');if(s==='es'||s==='en')LANG=s;else if(/^es\b/i.test(navigator.language||''))LANG='es'}catch(e){}
-  function esc(t){return String(t).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-  function site(c,wide){
-    var t=c[LANG];
-    return '<div class="site" style="--c1:'+c.c1+';--c2:'+c.c2+'">'+
-      '<div class="s-nav"><span class="lg"><i></i>'+esc(c.name)+'</span><span class="menu"><span>'+(LANG==='es'?'Servicios':'Services')+'</span><span>'+(LANG==='es'?'Proyectos':'Projects')+'</span><span>'+(LANG==='es'?'Opiniones':'Reviews')+'</span><span>ES | EN</span></span><span class="call">'+esc(t.b2)+'</span></div>'+
-      '<div class="s-hero">'+(c.video&&wide?'<video src="'+c.video+'" poster="'+ph(c.hero,1200)+'" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>':'<img src="'+ph(wide?c.hero2||c.hero:c.hero,wide?1200:700)+'" alt="" loading="lazy">')+'<div><p class="sh">'+esc(t.h)+'</p><p>'+esc(t.p)+'</p><div class="s-btns"><span>'+esc(t.b1)+'</span><span>'+esc(t.b2)+'</span></div></div></div>'+
-      '<div class="s-trust">'+t.trust.map(function(x){return'<span>'+esc(x)+'</span>'}).join('')+'</div>'+
-      '<div class="s-body"><div class="s-sec"><b>'+esc(t.work)+'</b><div class="s-grid">'+c.g.map(function(g){return'<img src="'+ph(g,400)+'" alt="" loading="lazy">'}).join('')+'</div></div>'+
-      '<div class="s-quote"><b>'+esc(t.q)+'</b>'+t.f.map(function(f){return'<i>'+esc(f)+'</i>'}).join('')+'<em>'+esc(t.send)+'</em></div></div></div>'+
-      '<span class="fictional">'+(LANG==='es'?'Negocio ficticio':'Fictional business')+'</span>';
-  }
-  var $=function(id){return document.getElementById(id)};
-  var cur=0;
-  function renderTrades(){
-    $('trades').innerHTML=C.map(function(c,i){return'<button type="button" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'"><span class="dot" style="background:'+c.dot+'"></span>'+esc(c[LANG].trade)+'</button>'}).join('')+
-      '<button type="button" role="tab" aria-selected="false" data-real="1"><span class="dot" style="background:#F26B1D"></span>'+(LANG==='es'?'Basements y remodelación':'Basements & remodels')+' · '+(LANG==='es'?'real':'real')+'</button>';
-  }
-  function renderConcept(anim){
-    var c=C[cur],t=c[LANG];
-    $('cDesk').innerHTML=site(c,true);$('cPhone').innerHTML=site(c,false);$('cUrl').textContent=c.url;
-    $('cInfo').innerHTML='<div><h3>'+esc(c.name)+' <span style="font:600 13px Inter;color:var(--muted)">· '+esc(t.trade)+'</span></h3><ul>'+t.feat.map(function(f){return'<li>'+esc(f)+'</li>'}).join('')+'</ul><small>'+(LANG==='es'?'Negocio ficticio, creado para mostrar el estilo. Tu sitio usaría tu nombre, tus fotos y tus proyectos.':'Fictional business, made to show the style. Your site would use your name, your photos and your projects.')+'</small></div>'+
-      '<a class="btn or" href="book/?from=home-'+c.id+'&amp;n='+encodeURIComponent('Concepto '+t.trade)+'">'+(LANG==='es'?'Quiero uno así':'I want one like this')+'</a>';
-    if(anim){$('concept').classList.remove('fade');void $('concept').offsetWidth;$('concept').classList.add('fade')}
-  }
-  $('trades').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.real){location.hash='work';return}cur=+b.dataset.i;renderTrades();renderConcept(true)});
-  $('trades').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(this.querySelectorAll('button'));var i=bs.indexOf(document.activeElement);var n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();e.preventDefault()});
-  document.querySelector('.viewtoggle').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('concept').dataset.view=b.dataset.view;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})});
+var TRADES=[
+ {k:'All',ks:'Todos',q:'Need a<br>website?',a:'We got<br>you.',qs:'¿Necesitas<br>una web?',as:'Te<br>cubrimos.'},
+ {k:'Roofing',ks:'Techos',q:'Roof leads<br>slow?',a:'Fixed.',qs:'¿Pocos<br>techos?',as:'Resuelto.'},
+ {k:'Landscaping',ks:'Jardinería',q:'Need more<br>yards?',a:'Booked.',qs:'¿Más<br>jardines?',as:'Agendado.'},
+ {k:'Remodels',ks:'Remodelación',q:'Clients lost<br>in texts?',a:'Sorted.',qs:'¿Clientes<br>perdidos?',as:'Ordenado.'},
+ {k:'HVAC',ks:'HVAC',q:'Missed<br>calls?',a:'Answered.',qs:'¿Llamadas<br>perdidas?',as:'Atendidas.'}];
+// each theme: [layer A colors, layer B colors]
+var THEMES=[
+ [{bg:'#F26B1D',fg:'#1C1C1E',acc:'#1C1C1E',accfg:'#F7F5F2',chip:'rgba(0,0,0,.1)'},{bg:'#F26B1D',fg:'#F7F5F2',acc:'#1C1C1E',accfg:'#F7F5F2',chip:'rgba(0,0,0,.1)'}],
+ [{bg:'#1C1C1E',fg:'#F7F5F2',acc:'#F26B1D',accfg:'#1C1C1E',chip:'rgba(255,255,255,.08)'},{bg:'#F26B1D',fg:'#1C1C1E',acc:'#1C1C1E',accfg:'#F7F5F2',chip:'rgba(0,0,0,.1)'}],
+ [{bg:'#F7F5F2',fg:'#1C1C1E',acc:'#F26B1D',accfg:'#1C1C1E',chip:'rgba(0,0,0,.06)'},{bg:'#F7F5F2',fg:'#F26B1D',acc:'#1C1C1E',accfg:'#F7F5F2',chip:'rgba(0,0,0,.06)'}],
+ [{bg:'#1C1C1E',fg:'#8E8A86',acc:'#F26B1D',accfg:'#1C1C1E',chip:'rgba(255,255,255,.08)'},{bg:'#1C1C1E',fg:'#F7F5F2',acc:'#F26B1D',accfg:'#1C1C1E',chip:'rgba(255,255,255,.08)'}]];
+var hero=document.getElementById('hero'),A=document.getElementById('A'),B=document.getElementById('B'),tpl=document.getElementById('tpl');
+[A,B].forEach(function(l){l.appendChild(tpl.content.cloneNode(true))});
+B.querySelectorAll('a,button').forEach(function(e){e.tabIndex=-1});
+var LANG='en',trade=0,theme=0;
+try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('obraLang');LANG=(q==='es'||q==='en')?q:(s==='es'||s==='en')?s:(/^es\b/i.test(navigator.language||'')?'es':'en')}catch(e){}
+function paint(){
+ document.documentElement.lang=LANG;
+ var t=THEMES[theme];[A,B].forEach(function(l,i){var c=t[i];for(var k in c)l.style.setProperty('--'+k,c[k])});
+ [A,B].forEach(function(l){
+  var T=TRADES[trade],isB=l===B;
+  l.querySelector('.h-en').innerHTML=isB?T.a:T.q;l.querySelector('.h-es').innerHTML=isB?T.as:T.qs;
+  if(!isB){l.querySelector('.h-en').insertAdjacentHTML('beforeend','<span class="sr"> '+T.a.replace(/<br>/g,' ')+'</span>');l.querySelector('.h-es').insertAdjacentHTML('beforeend','<span class="sr"> '+T.as.replace(/<br>/g,' ')+'</span>')}
+  l.querySelectorAll('.tabs,.tabs-m').forEach(function(g){g.innerHTML=TRADES.map(function(x,i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(i===trade)+'"'+(l===B?' tabindex="-1"':'')+'>'+(LANG==='es'?x.ks:x.k)+'</button>'}).join('')});
+  l.querySelectorAll('.lg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===LANG))});
+ });
+ var ropeCol=t[0].fg;line.setAttribute('stroke',ropeCol);pin.setAttribute('fill',ropeCol);
+ bob.setAttribute('aria-label',LANG==='es'?'Logo de Obra Digital. Presiona Enter para empujarlo.':'Obra Digital logo. Press Enter to give it a push.');
+}
+var line=document.getElementById('line'),pin=document.getElementById('pin'),bob=document.getElementById('bob'),hint=document.getElementById('hint');
+hero.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lang){LANG=b.dataset.lang;try{localStorage.setItem('obraLang',LANG)}catch(_){}paint()}
+ else if(b.dataset.t){trade=+b.dataset.t;w+=(th>=0?-1:1)*3.2;paint()}
+});
 
-  /* hero rotation */
-  var h=0,timer;
-  function renderHero(){var c=C[h];$('heroDesk').innerHTML=site(c,true);$('heroPhone').innerHTML=site(C[(h+1)%C.length],false);$('heroUrl').textContent=c.url;$('tick').textContent=c[LANG].trade+' · '+C[(h+1)%C.length][LANG].trade}
-  function startHero(){clearInterval(timer);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){h=(h+1)%C.length;renderHero()},4500)}
+// pendulum
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,P={x:0,y:0},L,th=RM?.22:.55,w=0,G=2600,drag=false,samples=[],acc=0,touched=false,hold=false;
+ window.__pend={hold:function(v){hold=v;if(v){th=0;w=0}},kick:function(v){w=v},bob:function(){return bob.getBoundingClientRect()}};
+function size(){W=hero.clientWidth;H=hero.clientHeight;var m=W<820;P.x=W*(m?.5:.5);P.y=0;L=m?H*.4:H*.46}
+size();addEventListener('resize',size);
+function clip(px,py,dx,dy){ // half-plane on the right side of the line (direction d, normal (-dy,dx))
+ var nx=-dy,ny=dx,R=[[0,0],[W,0],[W,H],[0,H]],out=[];
+ function side(p){return (p[0]-px)*nx+(p[1]-py)*ny}
+ for(var i=0;i<4;i++){var a=R[i],b=R[(i+1)%4],sa=side(a),sb=side(b);
+  if(sa>=0)out.push(a);
+  if((sa>=0)!==(sb>=0)){var t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
+ return out.length?'polygon('+out.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')':'polygon(0 0,0 0,0 0)';
+}
+var last=performance.now();
+function frame(now){
+ var dt=Math.min(.033,(now-last)/1000);last=now;
+ if(hold){th=0;w=0}
+ if(!drag&&!RM&&!hold){
+  var steps=4,h=dt/steps;
+  for(var i=0;i<steps;i++){var a=-(G/L)*Math.sin(th)-.22*w;w+=a*h;th+=w*h;
+   if(th>Math.PI){th-=2*Math.PI;flip()}else if(th<-Math.PI){th+=2*Math.PI;flip()}}
+  // keep a gentle idle swing
+  var E=.5*w*w+(G/L)*(1-Math.cos(th)),Emin=(G/L)*(1-Math.cos(W<820?.45:.42));
+  if(E<Emin)w+=(w>=0?1:-1)*2.2*dt;
+ }
+ var dx=Math.sin(th),dy=Math.cos(th),bx=P.x+dx*L,by=P.y+dy*L;
+ B.style.clipPath=clip(P.x,P.y,dx,dy);
+ line.setAttribute('x1',P.x);line.setAttribute('y1',P.y);line.setAttribute('x2',bx);line.setAttribute('y2',by);
+ pin.setAttribute('cx',P.x);pin.setAttribute('cy',P.y+3);
+ bob.style.transform='translate('+bx+'px,'+by+'px) rotate('+(-th)+'rad)';
+ hint.style.transform='translate('+(bx+44)+'px,'+(by-14)+'px)';
+ if(!RM)requestAnimationFrame(frame);
+}
+function flip(){theme=(theme+1)%THEMES.length;paint();if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+function angleAt(e){var r=hero.getBoundingClientRect();return Math.atan2(e.clientX-r.left-P.x,e.clientY-r.top-P.y)}
+bob.addEventListener('pointerdown',function(e){drag=true;bob.setPointerCapture(e.pointerId);samples=[];acc=0;if(!touched){touched=true;hint.classList.add('gone')}});
+bob.addEventListener('pointermove',function(e){if(!drag)return;var a=angleAt(e),d=a-th;
+ if(d>Math.PI)d-=2*Math.PI;else if(d<-Math.PI)d+=2*Math.PI;
+ acc+=d;th=a;if(Math.abs(acc)>2*Math.PI){acc=0;flip()}
+ samples.push([performance.now(),th,d]);if(samples.length>6)samples.shift();if(RM)frame(performance.now())});
+function release(){if(!drag)return;drag=false;
+ if(samples.length>1){var s0=samples[0],s1=samples[samples.length-1],dtt=(s1[0]-s0[0])/1000,sum=0;samples.forEach(function(s,i){if(i)sum+=s[2]});w=dtt>0?Math.max(-28,Math.min(28,sum/dtt)):0}else w=0;}
+bob.addEventListener('pointerup',release);bob.addEventListener('pointercancel',release);
+bob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(RM){flip()}else{w+=(w>=0?1:-1)*9}}});
+paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('gone')},6000);
+})();
 
-  /* before / after */
-  var ba=$('ba');$('baNew').innerHTML=site(C[0],true).replace('class="fictional"','class="fictional" style="top:52px"');
-  ba.querySelector('input').addEventListener('input',function(){ba.style.setProperty('--x',this.value+'%')});
+(function(){var cards=[].slice.call(document.querySelectorAll('.get .card')),big=[].slice.call(document.querySelectorAll('.cards .card')),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cards.indexOf(e.target);setTimeout(function(){e.target.classList.add('in')},(i%3)*110);io.unobserve(e.target)}})},{threshold:.15});
+ cards.forEach(function(c){io.observe(c)});
+ if(RM)return;
+ var hover=matchMedia('(hover:hover)').matches,tilt={};
+ cards.forEach(function(c,i){if(!hover)return;
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tilt[i]=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];frame()});
+  c.addEventListener('pointerleave',function(){delete tilt[i];frame()})});
+ var queued=false;function frame(){if(!queued){queued=true;requestAnimationFrame(run)}}
+ function run(){queued=false;var vh=innerHeight,mob=innerWidth<820;
+  cards.forEach(function(c,i){var r=c.getBoundingClientRect(),k=Math.max(-1.2,Math.min(1.2,(r.top+r.height/2-vh/2)/vh)),mo=c.querySelector('.morph'),img=c.querySelector('.ic img:not(.real)');
+   if(mo){var mr=mo.getBoundingClientRect(),mc=mr.top+mr.height/2,raw=Math.min(1,Math.max(0,(vh*.9-mc)/(vh*.42)));mo.style.setProperty('--p',(raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2).toFixed(3))}
+   // icon follows scroll: drift and turn
+   if(img)img.style.transform='rotate('+(k*-10).toFixed(2)+'deg)';
+   var t=tilt[i],tr='';if(t)tr='rotateY('+(t[0]*12)+'deg) rotateX('+(-t[1]*12)+'deg)';
+   // phone: stacked cards shrink as the next one slides over
+   var bi=big.indexOf(c);if(mob&&bi>-1&&bi<big.length-1){var n=big[bi+1].getBoundingClientRect(),p=Math.max(0,Math.min(1,(r.bottom-n.top)/r.height));tr='scale('+(1-p*.07).toFixed(3)+')';c.style.filter='brightness('+(1-p*.35).toFixed(3)+')'}else c.style.filter='';
+   c.style.transform=tr})}
+ addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);frame();
+ // idle float when not scrolling
+})();
 
-  /* job app demo */
-  var view='client',approved=false;
-  function japp(){
-    var es=LANG==='es';
-    var steps=es?['Permiso','Estructura','Eléctrico','Acabados','Entrega']:['Permit','Framing','Electrical','Finish','Walkthrough'];
-    var h='<div class="jh"><small>'+(es?'Proyecto · ejemplo':'Project · example')+'</small><b>'+(es?'Terminar basement':'Basement finish')+'</b><span style="color:#777">Eagle Mountain, UT</span></div>'+
-      '<div class="jtabs"><button type="button" data-v="client" aria-pressed="'+(view==='client')+'">'+(es?'Vista del cliente':'Client view')+'</button><button type="button" data-v="team" aria-pressed="'+(view==='team')+'">'+(es?'Vista del equipo':'Team view')+'</button></div>'+
-      '<div class="card"><h6>'+(es?'Avance':'Progress')+' · 62%</h6><div class="prog"><i></i></div><div class="steps">'+steps.map(function(s,i){return'<span class="'+(i===2?'on':'')+'">'+s+'</span>'}).join('')+'</div></div>';
-    if(view==='client'){
-      h+='<div class="card"><h6>'+(es?'Fotos de hoy':'Today\'s photos')+' <span class="pill new">'+(es?'3 nuevas':'3 new')+'</span></h6><div class="ph"><img src="'+ph('1621905251189-08b45d6a269e',300)+'" alt=""><img src="'+ph('1758101755915-462eddc23f57',300)+'" alt=""><img src="'+ph('1660330589693-99889d60181e',300)+'" alt=""></div></div>'+
-        '<div class="card"><h6>'+(es?'Orden de cambio':'Change order')+'</h6><div class="row"><span>'+(es?'Agregar 2 luces empotradas':'Add 2 recessed lights')+'</span>'+(approved?'<span class="pill ok">'+(es?'Aprobada':'Approved')+'</span>':'<span class="pill due">'+(es?'Pendiente':'Pending')+'</span>')+'</div>'+(approved?'':'<button type="button" class="act or" data-approve="1">'+(es?'Aprobar y firmar':'Approve and sign')+'</button>')+'</div>'+
-        '<div class="card"><h6>'+(es?'Pagos':'Payments')+'</h6><div class="row"><span>'+(es?'Depósito':'Deposit')+'</span><span class="pill ok">'+(es?'Pagado':'Paid')+'</span></div><div class="row"><span>'+(es?'Hito 2: estructura':'Milestone 2: framing')+'</span><span class="pill ok">'+(es?'Pagado':'Paid')+'</span></div><div class="row"><span>'+(es?'Hito 3: eléctrico':'Milestone 3: electrical')+'</span><span class="pill due">'+(es?'Al terminar':'On completion')+'</span></div></div>';
-    } else {
-      h+='<div class="card"><h6>'+(es?'Reporte del día':'Daily log')+'</h6><div class="row"><span>'+(es?'Cuadrilla en sitio':'Crew on site')+'</span><b>3</b></div><div class="row"><span>'+(es?'Inspección eléctrica':'Electrical inspection')+'</span><span class="pill new">'+(es?'Jueves':'Thursday')+'</span></div><button type="button" class="act" data-photo="1">'+(es?'Subir fotos al cliente':'Upload photos for client')+'</button></div>'+
-        '<div class="card"><h6>'+(es?'Orden de cambio':'Change order')+'</h6><div class="row"><span>'+(es?'2 luces empotradas':'2 recessed lights')+'</span>'+(approved?'<span class="pill ok">'+(es?'Firmada por el cliente':'Signed by client')+'</span>':'<span class="pill due">'+(es?'Esperando al cliente':'Waiting on client')+'</span>')+'</div></div>'+
-        '<div class="card"><h6>'+(es?'Esta semana':'This week')+'</h6><div class="row"><span>'+(es?'Proyectos activos':'Active projects')+'</span><b>4</b></div><div class="row"><span>'+(es?'Cotizaciones nuevas':'New estimate requests')+'</span><b>6</b></div><div class="row"><span>'+(es?'Firmas pendientes':'Signatures pending')+'</span><b>'+(approved?0:1)+'</b></div></div>';
-    }
-    $('japp').innerHTML=h;
-  }
-  $('japp').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(t.dataset.v){view=t.dataset.v}else if(t.dataset.approve){approved=true}else if(t.dataset.photo){t.textContent=LANG==='es'?'Fotos enviadas ✓':'Photos sent ✓';return}japp()});
+(function(){var st=document.getElementById('stage'),loaded=false;
+ function load(){if(loaded)return;loaded=true;var sc=document.createElement('script');sc.type='module';sc.src='lab/pendulo/vendor/model-viewer.min.js';sc.onload=function(){
+  var mv=document.createElement('model-viewer');mv.setAttribute('src','lab/pendulo/3d/obra-logo.glb');mv.setAttribute('alt','Obra Digital 3D logo');mv.setAttribute('camera-controls','');mv.setAttribute('disable-zoom','');mv.setAttribute('disable-pan','');mv.setAttribute('interaction-prompt','none');mv.setAttribute('shadow-intensity','0.8');mv.setAttribute('exposure','1.05');mv.setAttribute('environment-image','neutral');mv.setAttribute('camera-orbit','20deg 75deg 105%');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){mv.setAttribute('auto-rotate','');mv.setAttribute('auto-rotate-delay','0');mv.setAttribute('rotation-per-second','24deg')}
+  mv.addEventListener('load',function(){var ph=st.querySelector('.ph');if(ph)ph.remove()});
+  st.appendChild(mv);
+  // scroll adds a tilt
+  addEventListener('scroll',function(){var r=st.getBoundingClientRect(),k=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));mv.setAttribute('orientation','0deg '+(k*-18).toFixed(1)+'deg 0deg')},{passive:true})};
+  document.head.appendChild(sc)}
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe(st)})();
 
+(function(){var ph=document.getElementById('phone'),show=document.getElementById('show'),steps=[].slice.call(document.querySelectorAll('.step')),scs=[].slice.call(document.querySelectorAll('.sc'));
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0;
+ function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});scs.forEach(function(s,k){s.classList.toggle('on',k===i)})}
+ function tick(){var r=show.getBoundingClientRect(),vh=innerHeight,prog=Math.max(0,Math.min(1,(vh*.5-r.top)/(r.height-vh*.5)));
+  var best=0,bd=1e9;steps.forEach(function(s,k){var b=s.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh*(innerWidth<820?.76:.5));if(d<bd){bd=d;best=k}});set(best);
+  if(!RM){var y=-28+prog*56,x=10-prog*14,z=Math.sin(prog*Math.PI)*-6;ph.style.transform='rotateY('+y.toFixed(2)+'deg) rotateX('+x.toFixed(2)+'deg) rotateZ('+z.toFixed(2)+'deg)'}}
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+ document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){var b=document.querySelector('#A [data-t="'+t.dataset.trade+'"]');if(b)b.click();document.getElementById('hero').scrollIntoView({behavior:RM?'auto':'smooth'})})});
+})();
 
-  /* dashboard */
-  var dtab='leads';
-  function dash(){
-    var es=LANG==='es';
-    var tabs=[['leads',es?'Clientes nuevos':'New leads','6'],['jobs',es?'Obras':'Jobs',''],['crew',es?'Cuadrillas':'Crew schedule',''],['site',es?'Tu sitio':'Website stats','']];
-    $('dashNav').innerHTML='<div class="who"><i></i>'+(es?'Tu negocio':'Your business')+'</div><div role="tablist" aria-label="Dashboard" style="display:contents">'+tabs.map(function(t){return'<button type="button" role="tab" aria-selected="'+(dtab===t[0])+'" data-t="'+t[0]+'">'+t[1]+(t[2]?'<b>'+t[2]+'</b>':'')+'</button>'}).join('')+'</div>';
-    var m='';
-    if(dtab==='leads'){
-      m='<h4>'+(es?'Clientes nuevos':'New leads')+'</h4><p class="sub">'+(es?'Llegan solos desde tu sitio, en el idioma del cliente.':'They arrive on their own from your site, in the client\'s language.')+'</p>'+
-      '<div class="kpis"><div><small>'+(es?'Esta semana':'This week')+'</small><b>6</b><em>+2 '+(es?'vs semana pasada':'vs last week')+'</em></div><div><small>'+(es?'Llamar hoy':'Call back today')+'</small><b>3</b></div><div><small>'+(es?'Cotizaciones enviadas':'Estimates sent')+'</small><b>4</b></div><div><small>'+(es?'Ganadas este mes':'Won this month')+'</small><b>5</b></div></div>'+
-      '<div class="tbl"><div class="r"><span>'+(es?'Cliente':'Client')+'</span><span>'+(es?'Trabajo':'Job')+'</span><span>'+(es?'Origen':'Source')+'</span><span>'+(es?'Estado':'Status')+'</span></div>'+
-      [['M. Rivera · Lehi',es?'Techo nuevo':'Roof replacement','Web · ES','n',es?'Nuevo':'New'],['J. Thompson · Saratoga',es?'Deck composite':'Composite deck','Web · EN','q',es?'Cotizando':'Quoting'],['A. López · Eagle Mtn',es?'Terminar basement':'Basement finish','Google','n',es?'Nuevo':'New'],['K. Smith · Orem',es?'Patio y pavers':'Patio and pavers','Web · EN','w',es?'Ganado':'Won'],['R. Gómez · Provo',es?'Pintura exterior':'Exterior paint','Web · ES','q',es?'Cotizando':'Quoting'],['D. Hall · Lindon','HVAC','Referral','l',es?'Perdido':'Lost']].map(function(r){return'<div class="r"><span><b>'+r[0]+'</b></span><span>'+r[1]+'</span><span class="src">'+r[2]+'</span><span class="st '+r[3]+'">'+r[4]+'</span></div>'}).join('')+'</div>';
-    } else if(dtab==='jobs'){
-      var cols=es?['Cotización','Agendado','En obra','Terminado']:['Estimate','Scheduled','In progress','Done'];
-      var cards=[[[es?'Deck composite':'Composite deck','Saratoga',10],[es?'Pintura exterior':'Exterior paint','Provo',5]],[[es?'Patio y pavers':'Patio and pavers','Orem',20]],[[es?'Terminar basement':'Basement finish','Eagle Mtn',62],[es?'Techo nuevo':'Roof replacement','Lehi',35]],[[es?'Cerca de madera':'Wood fence','American Fork',100]]];
-      m='<h4>'+(es?'Obras':'Jobs')+'</h4><p class="sub">'+(es?'Del primer contacto al último pago, en una vista.':'From first call to final payment, in one view.')+'</p><div class="kan">'+cols.map(function(c,i){return'<div class="col"><small>'+c+' · '+cards[i].length+'</small>'+cards[i].map(function(x){return'<div class="cd"><b>'+x[0]+'</b><span>'+x[1]+'</span><i style="--p:'+x[2]+'%"></i></div>'}).join('')+'</div>'}).join('')+'</div>';
-    } else if(dtab==='crew'){
-      var d=es?['Lun','Mar','Mié','Jue','Vie']:['Mon','Tue','Wed','Thu','Fri'];
-      m='<h4>'+(es?'Cuadrillas':'Crew schedule')+'</h4><p class="sub">'+(es?'Quién va a qué obra cada día. Tu equipo lo ve en su teléfono.':'Who goes to which job each day. Your crew sees it on their phone.')+'</p><div class="cal"><div class="hd"></div>'+d.map(function(x){return'<div class="hd">'+x+'</div>'}).join('')+
-      '<div class="cr">'+(es?'Equipo A':'Crew A')+'</div><div class="j">Basement</div><div class="j">Basement</div><div class="j">Basement</div><div></div><div class="j2">'+(es?'Techo':'Roof')+'</div>'+
-      '<div class="cr">'+(es?'Equipo B':'Crew B')+'</div><div class="j2">'+(es?'Techo':'Roof')+'</div><div class="j2">'+(es?'Techo':'Roof')+'</div><div></div><div class="j3">Patio</div><div class="j3">Patio</div>'+
-      '<div class="cr">'+(es?'Visitas':'Estimates')+'</div><div class="j3">Saratoga 9am</div><div></div><div class="j3">Provo 4pm</div><div class="j3">Lehi 10am</div><div></div></div>';
-    } else {
-      var w=es?['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6']:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],v=[28,35,31,48,52,61],q=[2,3,2,5,4,6];
-      m='<h4>'+(es?'Tu sitio':'Website stats')+'</h4><p class="sub">'+(es?'Visitas y pedidos de cotización por semana. Sabes qué funciona.':'Visits and estimate requests per week. You know what is working.')+'</p>'+
-      '<div class="kpis"><div><small>'+(es?'Visitas (6 sem)':'Visits (6 wks)')+'</small><b>255</b></div><div><small>'+(es?'Pedidos':'Requests')+'</small><b>22</b></div><div><small>'+(es?'En español':'In Spanish')+'</small><b>41%</b></div><div><small>'+(es?'Desde el teléfono':'From a phone')+'</small><b>78%</b></div></div>'+
-      '<div class="bars">'+v.map(function(x,i){return'<div style="height:'+(x/61*100)+'%" title="'+x+'"><span>'+w[i]+'</span></div>'}).join('')+'</div>'+
-      '<p class="dnote">'+(es?'Barras naranjas: visitas por semana.':'Orange bars: visits per week.')+'</p>';
-    }
-    $('dashMain').innerHTML=m;
-  }
-  $('dashNav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;dtab=b.dataset.t;dash()});
+(function(){var el=document.getElementById('intro'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+ try{seen=sessionStorage.getItem('obraIntro')==='1'||new URLSearchParams(location.search).has('nointro')}catch(e){}
+ if(RM||seen){el.remove();return}
+ document.body.classList.add('pre');document.documentElement.style.overflow='hidden';
+ var w=el.querySelector('.word');'OBRA DIGITAL'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=(.42+i*.03)+'s';w.appendChild(s)});
+ window.__pend&&__pend.hold(true);
+ var done=false,t1,t2;
+ function finish(fast){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);try{sessionStorage.setItem('obraIntro','1')}catch(e){}
+  var tile=el.querySelector('.tile'),a=tile.getBoundingClientRect(),b=__pend.bob(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+  var dur=fast?380:720,ease='cubic-bezier(.7,0,.2,1)';
+  tile.animate([{transform:'none'},{transform:'translate('+(cx-(a.left+a.width/2))+'px,'+(cy-(a.top+a.height/2))+'px) scale('+(b.width/a.width)+')'}],{duration:dur,easing:ease,fill:'forwards'});
+  el.querySelector('.word').animate([{opacity:1},{opacity:0}],{duration:dur*.4,fill:'forwards'});
+  el.querySelector('.skip').remove();
+  el.animate([{clipPath:'circle(150% at '+cx+'px '+cy+'px)'},{clipPath:'circle('+(b.width*.56)+'px at '+cx+'px '+cy+'px)'}],{duration:dur,easing:ease,fill:'forwards'}).onfinish=function(){
+   __pend.hold(false);__pend.kick(innerWidth<820?3.2:2.6);document.documentElement.style.overflow='';document.body.classList.remove('pre');
+   el.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=function(){el.remove()}}}
+ el.addEventListener('click',function(){finish(true)});addEventListener('keydown',function(){finish(true)},{once:true});
+ t1=setTimeout(function(){finish(false)},1150);
+})();
 
-  /* language */
-  function setLang(l){LANG=l;document.documentElement.lang=l;try{localStorage.setItem('obraLang',l)}catch(e){}
-    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
-    document.title=l==='es'?'Obra Digital | Páginas web y apps para negocios en Utah y todo el mundo':'Obra Digital | Websites and job apps for businesses in Utah and worldwide';
-    renderTrades();renderConcept(false);renderHero();japp();dash();$('baNew').innerHTML=site(C[0],true).replace('class="fictional"','class="fictional" style="top:52px"')}
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
-  setLang(LANG);startHero();
-
-  /* rotating headline (pulido-de-apps-prueba: titular que cambia) */
-  (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var k=0;setInterval(function(){k=(k+1)%3;document.querySelectorAll('.hero .rot').forEach(function(r){[].forEach.call(r.children,function(s,i){s.classList.toggle('on',i===k)})})},3200)})();
-
-  /* ghost cursor demo in the job app (pulido-de-apps-prueba: cursor fantasma) */
-  (function(){
-    var box=$('japp'),scr=box.parentNode,stop=false,ran=false;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-    var g=document.createElement('div');g.className='ghost';g.setAttribute('aria-hidden','true');
-    g.innerHTML='<svg width="22" height="28" viewBox="0 0 22 28"><path d="M2 2l17 13-8 1.5 4.5 9-3 1.5-4.5-9L2 24z" fill="#1C1C1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-    scr.appendChild(g);
-    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-    function moveTo(sel){var el=box.querySelector(sel);if(!el)return Promise.resolve(null);var a=scr.getBoundingClientRect(),b=el.getBoundingClientRect();
-      g.style.transform='translate('+(b.left-a.left+b.width*.6)+'px,'+(b.top-a.top+b.height*.5)+'px)';return wait(950).then(function(){return el})}
-    function tap(el){if(stop||!el)return wait(0);g.classList.remove('tap');void g.offsetWidth;g.classList.add('tap');return wait(220).then(function(){if(!stop)el.click()}).then(function(){return wait(900)})}
-    box.addEventListener('pointerdown',function(e){if(e.isTrusted){stop=true;g.classList.remove('on')}});
-    function run(){if(ran)return;ran=true;g.style.transition='none';g.style.transform='translate(190px,420px)';void g.offsetWidth;g.style.transition='';g.classList.add('on');
-      wait(400).then(function(){return moveTo('[data-approve]')}).then(tap)
-      .then(function(){return stop?null:moveTo('[data-v="team"]')}).then(tap)
-      .then(function(){return stop?null:moveTo('[data-photo]')}).then(tap)
-      .then(function(){return wait(1600)}).then(function(){g.classList.remove('on');if(!stop){view='client';approved=false;japp()}})}
-    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();setTimeout(run,700)}},{threshold:.6});o.observe(scr);
-  })();
-
-  /* reveal */
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+(function(){var sec=document.getElementById('work'),track=document.getElementById('track'),icon=document.getElementById('wicon'),dots=[].slice.call(document.querySelectorAll('#wdots i'));
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){sec.classList.remove('pre');return}
+ var slides=[].slice.call(track.children),first=slides[0].querySelector('.bframe'),N=slides.length,geo=null;
+ var SCR={x0:.325,x1:.703,y0:.359,y1:.70};// orange screen inside the 3D icon
+ function measure(){sec.style.height=(innerHeight*(1.6+N*.75))+'px';first.style.transform='none';track.style.transform='none';icon.style.transform='none';icon.style.opacity=1;
+  var fr=first.getBoundingClientRect(),ir=icon.getBoundingClientRect(),tr=track.getBoundingClientRect();
+  geo={fr:fr,ir:ir,dist:Math.max(0,track.scrollWidth-innerWidth)};tick()}
+ function clamp(v){return Math.max(0,Math.min(1,v))}
+ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function tick(){if(!geo)return;var r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)),A=.22;
+  var t=ease(clamp(p/A)),u=clamp((p-A)/(1-A));
+  // icon screen rect in viewport-space at t=0
+  var ir=geo.ir,fr=geo.fr,sx=(ir.width*(SCR.x1-SCR.x0))/fr.width,sy=(ir.height*(SCR.y1-SCR.y0))/fr.height,
+      dx=ir.left+ir.width*SCR.x0-fr.left,dy=ir.top+ir.height*SCR.y0-fr.top;
+  var k=1-t;first.style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px) scale('+(sx+(1-sx)*t)+','+(sy+(1-sy)*t)+')';
+  first.style.borderRadius=(4+12*t)+'px';first.style.opacity=Math.min(1,.15+t*3);
+  icon.style.transform='scale('+(1+t*1.9)+')';icon.style.opacity=String(1-ease(clamp(t*1.25)));
+  sec.classList.toggle('pre',t<.97);
+  track.style.transform='translateX('+(-u*geo.dist)+'px)';
+  var idx=Math.round(u*(N-1));dots.forEach(function(d,i){d.classList.toggle('on',i===idx)})}
+ addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',measure);
+ if(icon.complete)measure();else icon.onload=measure;setTimeout(measure,600);
 })();
 </script>
-
 <script>
 /* Formulario corto de contacto.
    LEAD_URL: la URL /exec del Apps Script con doPost (ver tools/leads-apps-script.gs). Mientras esté vacía,
@@ -877,6 +612,5 @@ footer a{display:inline-block;padding:10px 2px}
 </script>
 <script src="assets/contact-bar.js" data-from="home" defer></script>
 <script src="assets/obra-track.js" data-demo="home" data-name="Obra Digital site" data-page="wrapper" defer></script>
-<script>(function(){function fit(){document.querySelectorAll('.dtile .pv').forEach(function(p){var f=p.querySelector('iframe');f.style.transform='scale('+(p.clientWidth/1440)+')'})}addEventListener('resize',fit);fit();})();</script>
 </body>
 </html>
