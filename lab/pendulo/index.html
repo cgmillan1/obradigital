@@ -47,24 +47,6 @@ h1 em{font-style:normal;color:var(--acc)}
 @media(max-width:820px){.tabs{display:none}.tabs-m{display:flex}.nav{padding:14px 16px}.mid{padding:0 20px 6vh}.sub{margin-top:14px;max-width:30ch}h1{font-size:clamp(38px,12vw,64px)}#bob{width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:17px}#bob svg{width:42px;height:42px}}
 .tabs-m button{font:600 13px Inter,sans-serif;border:0;border-radius:99px;padding:8px 13px;min-height:38px;background:var(--chip);color:var(--fg);cursor:pointer}
 .tabs-m button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.get{background:#ECE8E2;padding:clamp(64px,10vw,130px) max(5vw,18px);color:var(--ch)}
-.get h2{font:900 clamp(34px,5.4vw,72px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;max-width:14ch;text-wrap:balance}
-.get h2 em{font-style:normal;color:var(--or)}
-.get .lead{margin-top:14px;font-size:18px;color:#5E5A56;max-width:46ch}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
-.card{position:relative;background:#F7F5F2;border-radius:28px;padding:22px 22px 26px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -34px rgba(28,28,30,.35);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;opacity:0;translate:0 40px}
-.card.in{opacity:1;translate:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1)}
-.card img{display:block;width:78%;height:auto;margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);transform:translateZ(40px);animation:float 6s ease-in-out infinite}
-.card:nth-child(2) img{animation-delay:-2s}.card:nth-child(3) img{animation-delay:-4s}
-@keyframes float{50%{translate:0 -8px}}
-.card h3{margin-top:16px;font:800 22px/1.1 Archivo,sans-serif;transform:translateZ(24px)}
-.card p{margin-top:6px;color:#5E5A56;font-size:15px;transform:translateZ(16px)}
-.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.mini .card{display:flex;align-items:center;gap:18px;padding:16px}
-.mini .card img{width:96px;height:96px;margin:0;flex:none}
-.mini .card h3{margin:0}
-@media(max-width:820px){.cards,.mini{grid-template-columns:1fr}.card{transform:none!important}}
-@media(prefers-reduced-motion:reduce){.card,.card.in{opacity:1;translate:none;transition:none}.card img{animation:none}}
 .made{background:#1C1C1E;color:#F7F5F2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(56px,8vw,110px) max(5vw,18px);overflow:hidden}
 .made h2{font:900 clamp(34px,5.4vw,72px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
 .made h2 em{font-style:normal;color:#F26B1D}
@@ -181,6 +163,36 @@ body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:n
 .wdots i.on{background:#F26B1D;width:38px}
 @media(max-width:820px){.slide{width:84vw}.ph2{width:26%;right:-3%;bottom:-6%;border-width:4px;border-radius:16px}.bframe{aspect-ratio:4/3.2}.cap{flex-direction:column;align-items:flex-start}.mock div{max-width:90%}}
 @media(prefers-reduced-motion:reduce){.work{height:auto!important}.wpin{position:relative;height:auto}.track{position:relative;flex-direction:column;transform:none!important}.wicon{display:none}.work.pre .slide:not(:first-child),.work.pre .slide .after{opacity:1}.whead{position:relative;padding:60px 0 0}}
+.get{background:#ECE8E2;padding:clamp(64px,10vw,130px) max(5vw,18px);color:#1C1C1E}
+.get h2{font:900 clamp(34px,5.4vw,72px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em;max-width:14ch;text-wrap:balance}
+.get h2 em{font-style:normal;color:#F26B1D}
+.get .lead{margin-top:14px;font-size:18px;color:#5E5A56;max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
+.card{--bg:#F7F5F2;--fg:#1C1C1E;--mut:#5E5A56;--chip:rgba(28,28,30,.07);position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:30px;padding:26px 24px 26px;min-height:460px;display:flex;flex-direction:column;box-shadow:0 30px 70px -40px rgba(28,28,30,.55);transform-origin:50% 0;transform-style:preserve-3d;opacity:0;translate:0 40px;transition:opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card.in{opacity:1;translate:0 0}
+.card.k-dark{--bg:#1C1C1E;--fg:#F7F5F2;--mut:#B5B0AA;--chip:rgba(255,255,255,.09)}
+.card.k-or{--bg:#F26B1D;--fg:#1C1C1E;--mut:rgba(28,28,30,.75);--chip:rgba(28,28,30,.12)}
+.card .num{display:flex;justify-content:space-between;align-items:center;font:800 13px Inter,sans-serif;letter-spacing:.14em;color:var(--mut)}
+.card .num span:last-child{font-weight:700;letter-spacing:.04em;text-transform:none;background:var(--chip);padding:6px 10px;border-radius:99px}
+.card .ic{flex:1;display:grid;place-items:center;min-height:200px;position:relative}
+.card .ic::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%)}
+.card.k-or .ic::before{background:radial-gradient(circle,rgba(255,240,225,.45),transparent 66%)}
+.card .ic img{position:relative;width:min(62%,240px);height:auto;filter:drop-shadow(0 24px 22px rgba(0,0,0,.28));will-change:transform}
+.card h3{font:900 clamp(28px,3vw,38px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.card p{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips>span{font:600 12.5px Inter,sans-serif;background:var(--chip);padding:7px 10px;border-radius:99px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.mini .card{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:18px 22px}
+.mini .card .ic{flex:none;min-height:0;width:96px}
+.mini .card .ic::before{display:none}
+.mini .card .ic img{width:96px}
+.mini .card h3{font-size:22px}
+@media(max-width:820px){.cards{display:block;margin-top:30px}
+ .cards .card{position:sticky;top:calc(84px + var(--i)*14px);min-height:min(560px,74vh);margin-bottom:22px;will-change:transform}
+ .card .ic img{width:min(56%,220px)}
+ .mini{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card,.card.in{opacity:1;translate:none;transition:none}.cards .card{position:relative;top:auto;transform:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{background:var(--paper);color:var(--ch);padding:40px max(5vw,18px);text-align:center;font-size:15px}
 .note a{color:#A8430F;font-weight:700}
@@ -208,13 +220,13 @@ body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:n
  <h2><span lang="en">Everything your <em>business</em> runs on.</span><span lang="es">Todo lo que tu <em>negocio</em> necesita.</span></h2>
  <p class="lead"><span lang="en">Three tools that work together, with your name and colors.</span><span lang="es">Tres herramientas que trabajan juntas, con tu nombre y tus colores.</span></p>
  <div class="cards">
-  <article class="card"><img src="img/web.webp" alt="" width="640" height="640" loading="lazy"><h3><span lang="en">Website</span><span lang="es">Página web</span></h3><p><span lang="en">Fast, bilingual and built to turn visits into estimate requests.</span><span lang="es">Rápida, bilingüe y hecha para que las visitas pidan presupuesto.</span></p></article>
-  <article class="card"><img src="img/app.webp" alt="" width="640" height="640" loading="lazy"><h3><span lang="en">Client app</span><span lang="es">App para clientes</span></h3><p><span lang="en">Your clients see progress, photos and payments without calling you.</span><span lang="es">Tus clientes ven avance, fotos y pagos sin llamarte.</span></p></article>
-  <article class="card"><img src="img/crew.webp" alt="" width="640" height="640" loading="lazy"><h3><span lang="en">Crew app</span><span lang="es">App para tu equipo</span></h3><p><span lang="en">Your crew uploads photos, expenses and finished work from the job.</span><span lang="es">Tu equipo sube fotos, gastos y trabajo terminado desde la obra.</span></p></article>
+  <article class="card k-dark" style="--i:0"><div class="num"><span>01</span><span lang="en">For new clients</span><span lang="es">Para clientes nuevos</span></div><div class="ic"><img src="img/t-web.webp" alt="" width="560" height="560" loading="lazy"></div><h3><span lang="en">Website</span><span lang="es">Página web</span></h3><p><span lang="en">Fast, bilingual and built to turn visits into estimate requests.</span><span lang="es">Rápida, bilingüe y hecha para que las visitas pidan presupuesto.</span></p><div class="chips"><span><span lang="en">Online estimates</span><span lang="es">Presupuesto en línea</span></span><span><span lang="en">Google reviews</span><span lang="es">Reseñas de Google</span></span><span><span lang="en">Book a call</span><span lang="es">Agendar llamada</span></span></div></article>
+  <article class="card k-or" style="--i:1"><div class="num"><span>02</span><span lang="en">For your clients</span><span lang="es">Para tus clientes</span></div><div class="ic"><img src="img/t-app.webp" alt="" width="560" height="560" loading="lazy"></div><h3><span lang="en">Client app</span><span lang="es">App de clientes</span></h3><p><span lang="en">Your clients see progress, photos and payments without calling you.</span><span lang="es">Tus clientes ven avance, fotos y pagos sin llamarte.</span></p><div class="chips"><span><span lang="en">Live progress</span><span lang="es">Avance en vivo</span></span><span><span lang="en">Job photos</span><span lang="es">Fotos de la obra</span></span><span><span lang="en">Payments</span><span lang="es">Pagos</span></span></div></article>
+  <article class="card" style="--i:2"><div class="num"><span>03</span><span lang="en">For your crew</span><span lang="es">Para tu equipo</span></div><div class="ic"><img src="img/t-crew.webp" alt="" width="560" height="560" loading="lazy"></div><h3><span lang="en">Crew app</span><span lang="es">App del equipo</span></h3><p><span lang="en">Your crew uploads photos, expenses and finished work from the job.</span><span lang="es">Tu equipo sube fotos, gastos y trabajo terminado desde la obra.</span></p><div class="chips"><span><span lang="en">Big buttons</span><span lang="es">Botones grandes</span></span><span><span lang="en">Expenses</span><span lang="es">Gastos</span></span><span><span lang="en">Voice notes</span><span lang="es">Notas de voz</span></span></div></article>
  </div>
  <div class="mini">
-  <article class="card"><img src="img/cal.webp" alt="" width="640" height="640" loading="lazy"><div><h3><span lang="en">Online booking</span><span lang="es">Citas en línea</span></h3><p><span lang="en">Clients pick a time, you get the details.</span><span lang="es">El cliente elige la hora y te llegan los datos.</span></p></div></article>
-  <article class="card"><img src="img/lang.webp" alt="" width="640" height="640" loading="lazy"><div><h3><span lang="en">English &amp; Spanish</span><span lang="es">Inglés y español</span></h3><p><span lang="en">Every screen, both languages.</span><span lang="es">Cada pantalla, en los dos idiomas.</span></p></div></article>
+  <article class="card"><div class="ic"><img src="img/t-cal.webp" alt="" width="560" height="560" loading="lazy"></div><div><h3><span lang="en">Online booking</span><span lang="es">Citas en línea</span></h3><p><span lang="en">Clients pick a time, you get the details.</span><span lang="es">El cliente elige la hora y te llegan los datos.</span></p></div></article>
+  <article class="card k-dark"><div class="ic"><img src="img/t-lang.webp" alt="" width="560" height="560" loading="lazy"></div><div><h3><span lang="en">English &amp; Spanish</span><span lang="es">Inglés y español</span></h3><p><span lang="en">Every screen, both languages.</span><span lang="es">Cada pantalla, en los dos idiomas.</span></p></div></article>
  </div>
 </section>
 <section class="trades" id="trades">
@@ -371,12 +383,26 @@ bob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.pr
 paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('gone')},6000);
 })();
 
-(function(){var cards=document.querySelectorAll('.card');
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=[].indexOf.call(cards,e.target);setTimeout(function(){e.target.classList.add('in')},(i%3)*110);io.unobserve(e.target)}})},{threshold:.2});
- cards.forEach(function(c){io.observe(c);
-  if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
-   c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)';c.style.boxShadow=(-x*30)+'px '+(30-y*20)+'px 70px -34px rgba(28,28,30,.45)'});
-   c.addEventListener('pointerleave',function(){c.style.transform='';c.style.boxShadow=''})}})})();
+(function(){var cards=[].slice.call(document.querySelectorAll('.get .card')),big=[].slice.call(document.querySelectorAll('.cards .card')),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cards.indexOf(e.target);setTimeout(function(){e.target.classList.add('in')},(i%3)*110);io.unobserve(e.target)}})},{threshold:.15});
+ cards.forEach(function(c){io.observe(c)});
+ if(RM)return;
+ var hover=matchMedia('(hover:hover)').matches,tilt={};
+ cards.forEach(function(c,i){if(!hover)return;
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tilt[i]=[(e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5];frame()});
+  c.addEventListener('pointerleave',function(){delete tilt[i];frame()})});
+ var queued=false;function frame(){if(!queued){queued=true;requestAnimationFrame(run)}}
+ function run(){queued=false;var vh=innerHeight,mob=innerWidth<820;
+  cards.forEach(function(c,i){var r=c.getBoundingClientRect(),k=Math.max(-1.2,Math.min(1.2,(r.top+r.height/2-vh/2)/vh)),img=c.querySelector('.ic img');
+   // icon follows scroll: drift and turn
+   if(img)img.style.transform='translate3d(0,'+(k*-28).toFixed(1)+'px,0) rotate('+(k*-12).toFixed(2)+'deg) scale('+(1-Math.abs(k)*.08).toFixed(3)+')';
+   var t=tilt[i],tr='';if(t)tr='rotateY('+(t[0]*12)+'deg) rotateX('+(-t[1]*12)+'deg)';
+   // phone: stacked cards shrink as the next one slides over
+   var bi=big.indexOf(c);if(mob&&bi>-1&&bi<big.length-1){var n=big[bi+1].getBoundingClientRect(),p=Math.max(0,Math.min(1,(r.bottom-n.top)/r.height));tr='scale('+(1-p*.07).toFixed(3)+')';c.style.filter='brightness('+(1-p*.35).toFixed(3)+')'}else c.style.filter='';
+   c.style.transform=tr})}
+ addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);frame();
+ // idle float when not scrolling
+})();
 
 (function(){var st=document.getElementById('stage'),loaded=false;
  function load(){if(loaded)return;loaded=true;var sc=document.createElement('script');sc.type='module';sc.src='vendor/model-viewer.min.js';sc.onload=function(){
