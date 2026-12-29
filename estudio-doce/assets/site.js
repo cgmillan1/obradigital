@@ -202,6 +202,26 @@
       base = 1 - base; cur = (cur + 1) % order.length; dir = -dir; setLabel();
       fill(L[1 - base], order[(cur + 1) % order.length]); setRoles();
     };
+    /* soga de verdad: una cadena de puntos con peso e inercia que se curva cuando la cámara se mueve */
+    const RN = 14, rp = [], rq = [];
+    const rope = (x0, y0, x1, y1, dt) => {
+      const len = Math.hypot(x1 - x0, y1 - y0) * 1.035, seg = len / RN;
+      if (!rp.length || Math.abs(rp[0][0] - x0) > 400) for (let i = 0; i <= RN; i++) { const t = i / RN; rp[i] = [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]; rq[i] = rp[i].slice(); }
+      const gy = 1400 * dt * dt;
+      for (let i = 1; i < RN; i++) {               /* inercia + gravedad */
+        const p = rp[i], q = rq[i], vx = (p[0] - q[0]) * .985, vy = (p[1] - q[1]) * .985;
+        q[0] = p[0]; q[1] = p[1]; p[0] += vx; p[1] += vy + gy;
+      }
+      rp[0] = [x0, y0]; rp[RN] = [x1, y1];
+      for (let k = 0; k < 10; k++) for (let i = 0; i < RN; i++) {   /* largo fijo entre puntos */
+        const a = rp[i], b = rp[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, f = (d - seg) / d / 2;
+        if (i > 0) { a[0] += dx * f; a[1] += dy * f; } else { b[0] -= dx * f * 2; b[1] -= dy * f * 2; continue; }
+        if (i + 1 < RN) { b[0] -= dx * f; b[1] -= dy * f; } else { a[0] += dx * f; a[1] += dy * f; }
+      }
+      let d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;
+      for (let i = 1; i < RN; i++) { const mx = (rp[i][0] + rp[i + 1][0]) / 2, my = (rp[i][1] + rp[i + 1][1]) / 2; d += ` Q${rp[i][0].toFixed(1)} ${rp[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
+      line.setAttribute('d', d + ` L${x1.toFixed(1)} ${y1.toFixed(1)}`);
+    };
     const step = now => {
       if (!vis) { lastT = 0; return; }
       const dt = lastT ? Math.min(.033, (now - lastT) / 1000) : .016; lastT = now;
@@ -231,7 +251,7 @@
       if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
       commitIfDone();
       const bx = px + R * Math.sin(th), by = py + R * Math.cos(th);
-      line.setAttribute('x1', px); line.setAttribute('y1', py); line.setAttribute('x2', eo ? eo.x : bx); line.setAttribute('y2', eo ? eo.y : by);
+      rope(px, py, eo ? eo.x : bx, eo ? eo.y : by, dt);
       line.style.opacity = eo ? (eo.rope || 0) : '';
       bob.style.transform = `translate(${bx - bob.offsetWidth / 2}px,${by}px) rotate(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
       const [e0, e1, ek] = edges(th), on = ek < 1 ? 1 : 0;   /* borde de luz donde la imagen nueva entra */

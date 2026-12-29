@@ -331,3 +331,4 @@ dialog.case[open]{animation:caseIn .45s cubic-bezier(.2,.8,.2,1)}
 .intro.fade{transition:opacity .5s ease;opacity:0}
 .intro.dark video,.intro.dark .intro-brand,.intro.dark .intro-skip{opacity:0;transition:opacity .2s ease}
 .intro.dark{background:radial-gradient(70% 60% at 50% 46%,#1A1F22,#060708)}
+.pd-rope #pdLine{fill:none;stroke:#E6E8E4;stroke-width:1.7;stroke-linecap:round;opacity:.92}
