@@ -2,6 +2,8 @@
 (function () {
   const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* lo pesado (video del reel y cámara 3D) espera a que la página termine de cargar */
+  const afterLoad = fn => { const go = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 }), 300); document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true }); };
 
   /* menú y barra fija */
   const nav = $('#nav'), mbar = $('#mbar'), burger = $('#burger'), mnav = $('#mnav');
@@ -79,7 +81,7 @@
 
   /* reel 2025 en una ventana */
   const dlg = $('#reel'), rv = $('#reelVid');
-  $$('[data-reel]').forEach(b => b.addEventListener('click', () => { if (!rv.src) rv.src = rv.dataset.src; dlg.showModal(); rv.play().catch(() => {}); }));
+  $$('[data-reel]').forEach(b => b.addEventListener('click', () => { if (!rv.src) { rv.poster = rv.dataset.poster; rv.src = rv.dataset.src; } dlg.showModal(); rv.play().catch(() => {}); }));
   const close = () => { rv.pause(); dlg.close(); };
   $('#closeReel').addEventListener('click', close);
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
@@ -115,9 +117,10 @@
     const fill = (el, k) => {
       if (k === 'reel') {                            /* primera toma: el reel 2025 en movimiento */
         el.dataset.k = k;
-        const src = innerWidth <= 620 ? 'hero-m.mp4' : 'hero-d.mp4', pos = innerWidth <= 620 ? 'hero-poster-m.webp' : 'hero-poster.webp';
-        el.innerHTML = `<img src="assets/photos/${pos}" alt="" draggable="false"><video muted playsinline loop autoplay preload="auto" poster="assets/photos/${pos}" src="assets/photos/${src}"></video><div class="pd-txt"><span class="mono">Reel 2025</span><b>Filmamos donde se construye</b><span>Minería, obra e industria en San Juan</span></div>`;
-        const v = el.querySelector('video'); v.play().catch(() => {});
+        const src = innerWidth <= 620 ? 'hero-l-m.mp4' : 'hero-l-d.mp4', pos = innerWidth <= 620 ? 'hero-poster-m.webp' : 'hero-poster.webp';
+        el.innerHTML = `<img src="assets/photos/${pos}" alt="" draggable="false" fetchpriority="high"><video muted playsinline loop preload="none"></video><div class="pd-txt"><span class="mono">Reel 2025</span><b>Filmamos donde se construye</b><span>Minería, obra e industria en San Juan</span></div>`;
+        const v = el.querySelector('video');
+        afterLoad(() => { v.src = 'assets/photos/' + src; v.play().catch(() => {}); });   /* el video baja cuando la página ya cargó */
         return;
       }
       const c = (window.CASES || {})[k] || {};
@@ -196,7 +199,7 @@
       L[1 - base].style.clipPath = clipFor(th);
       requestAnimationFrame(step);
     };
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); load3d(); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); afterLoad(load3d); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
 
     /* agarrar y tirar */
     let lastA = 0, lastAT = 0;
