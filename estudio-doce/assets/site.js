@@ -35,11 +35,11 @@
         const T = vert ? { x: .559, y: .296, h: .297 } : { x: .539, y: .056, h: .64 };   /* arriba de la cámara real en el último cuadro (x, y) y su alto */
         api.entry(ox + T.x * nw * sc, oy + T.y * nh * sc, T.h * nh * sc, -2.2);
         intro.classList.add('dark');                   /* el video se apaga y queda el fondo negro: zoom out con la cámara girando */
-        setTimeout(() => { document.documentElement.classList.remove('intro-on'); intro.classList.add('fade'); }, 700);
-        setTimeout(() => intro.remove(), 1500);
+        setTimeout(() => { document.documentElement.classList.remove('intro-on'); intro.classList.add('fade'); }, 420);
+        setTimeout(() => intro.remove(), 1100);
       } else iris();
     };
-    iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .08) { iv.pause(); finish(); } });
+    iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .36) { iv.pause(); finish(); }   /* sin esperar el último tramo quieto */ });
     iv.addEventListener('ended', () => finish()); iv.addEventListener('error', () => finish(true));
     $('#introSkip').addEventListener('click', () => finish(true));
     const p = iv.play(); if (p && p.catch) p.catch(() => finish(true));
@@ -207,7 +207,7 @@
       const dt = lastT ? Math.min(.033, (now - lastT) / 1000) : .016; lastT = now;
       let eo = null;
       if (ent) {                                       /* 1,6 s seguidos: cámara real → 3D, zoom out girando y a la soga, sin frenar en el medio */
-        const u = window.__doceU != null ? window.__doceU : Math.min(1, (now - ent.t0) / 1600);
+        const u = window.__doceU != null ? window.__doceU : Math.min(1, (now - ent.t0) / 1100);
         th = 0; om = 0; t0pump = 0;
         const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
         const e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
