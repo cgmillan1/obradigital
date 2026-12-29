@@ -79,6 +79,36 @@
     requestAnimationFrame(run);
   }
 
+  /* cámara colgante: péndulo + scroll elige el proyecto */
+  const sw = $('#swing');
+  if (sw) {
+    const arm = $('#swArm'), scr = $('#swScreen'), simgs = [...scr.querySelectorAll('img')], flash = $('#swFlash');
+    const n = simgs.length, p2 = x => String(x).padStart(2, '0');
+    let cur = 0, kick = 0, lastY = scrollY, vis = false, t0 = performance.now();
+    const setProj = i => {
+      if (i === cur) return;
+      simgs[cur].classList.remove('on'); simgs[i].classList.add('on'); cur = i;
+      const k = simgs[i].dataset.k, c = (window.CASES || {})[k] || {};
+      $('#swS').textContent = c.s || ''; $('#swC').textContent = c.c || ''; $('#swP').textContent = c.p || '';
+      $('#swN').textContent = `${p2(i + 1)} / ${p2(n)}`;
+      scr.href = '#' + k; scr.dataset.case = k;
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+      kick += (i % 2 ? -1 : 1) * 5;
+    };
+    const loop = now => {
+      if (!vis) return;
+      const y = scrollY; kick += (y - lastY) * .025; lastY = y; kick *= .95; kick = Math.max(-14, Math.min(14, kick));
+      const ang = reduce ? 0 : 4.5 * Math.sin((now - t0) / 1000 * 1.9) + kick;
+      arm.style.transform = `translateX(-50%) rotate(${ang.toFixed(2)}deg)`;
+      const dx = -Math.sin(ang * Math.PI / 180) * 14;
+      simgs[cur].style.transform = `translate3d(${dx.toFixed(2)}%,0,0)`;
+      const r = sw.getBoundingClientRect(), pr = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight)));
+      setProj(Math.floor(pr * n));
+      requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { lastY = scrollY; requestAnimationFrame(loop); } }).observe(sw);
+  }
+
   /* ficha de cada proyecto */
   const cd = $('#case');
   const openCase = k => {

@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/photos/hero-poster.webp" as="image" fetchpriority="high" media="(min-width:621px)">
 <link rel="preload" href="assets/fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Estudio Doce","url":"https://estudiodoce.net/","areaServed":"San Juan, Argentina","email":"estudiodoce.contacto@gmail.com","sameAs":["https://www.instagram.com/estudio.doce.arg/"],"address":{"@type":"PostalAddress","streetAddress":"Laprida 670 Oeste","addressLocality":"San Juan","addressRegion":"San Juan","addressCountry":"AR"},"description":"Comunicación audiovisual empresarial para minería, construcción, arquitectura, industria y energía."}
 </script>
@@ -112,15 +112,56 @@
   <div class="wrap">
     <p class="kick rv">02 · Trabajos</p>
     <h2 class="rv">Material <em>real,</em> siempre.</h2>
-    <p class="sub rv">Algunos clientes y piezas. Tocá cada uno para ver el proyecto. Las imágenes son cuadros de nuestro reel 2025, filmados por el estudio.</p>
-    <div class="grid">
-      <a class="tile t-big rv" href="#altar" data-case="altar"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/campera-s.webp" srcset="v2/media/campera-s.webp 800w, v2/media/campera.webp 1600w" sizes="(max-width:960px) 100vw, 66vw" alt=""><span class="cap"><span class="mono">Minería</span><b>Proyecto Altar</b><span>Perforistas en altura</span></span><span class="go">Ver proyecto</span></a>
-      <a class="tile rv" href="#sigma" data-case="sigma"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/planta-s.webp" srcset="v2/media/planta-s.webp 800w, v2/media/planta.webp 1600w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt=""><span class="cap"><span class="mono">Industria</span><b>Sigma S.A.</b><span>Rebranding</span></span><span class="go">Ver proyecto</span></a>
-      <a class="tile rv" href="#veladero" data-case="veladero"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/nieve-s.webp" srcset="v2/media/nieve-s.webp 800w, v2/media/nieve.webp 1600w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt=""><span class="cap"><span class="mono">Minería</span><b>Veladero</b><span>Registro en cordillera</span></span><span class="go">Ver proyecto</span></a>
-      <a class="tile rv" href="#alade" data-case="alade"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/render-s.webp" srcset="v2/media/render-s.webp 800w, v2/media/render.webp 1600w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt=""><span class="cap"><span class="mono">Arquitectura</span><b>Grupo Alade</b><span>Lanzamiento inmobiliario</span></span><span class="go">Ver proyecto</span></a>
-      <a class="tile rv" href="#azules" data-case="azules"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/fila-s.webp" srcset="v2/media/fila-s.webp 800w, v2/media/fila.webp 1600w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt=""><span class="cap"><span class="mono">Minería</span><b>Los Azules</b><span>Desarrollo de comunidades</span></span><span class="go">Ver proyecto</span></a>
-      <a class="tile rv" href="#velodromo" data-case="velodromo"><img loading="lazy" decoding="async" width="1600" height="680" src="v2/media/pala-s.webp" srcset="v2/media/pala-s.webp 800w, v2/media/pala.webp 1600w" sizes="(max-width:620px) 100vw, (max-width:960px) 50vw, 33vw" alt=""><span class="cap"><span class="mono">Construcción</span><b>Velódromo Vicente Chancay</b><span>Registro de obra por etapas</span></span><span class="go">Ver proyecto</span></a>
+    <p class="sub rv">La cámara va mostrando algunos clientes y piezas mientras bajás. Tocá la pantalla para ver cada proyecto. Las imágenes son cuadros de nuestro reel 2025.</p>
+    <div class="swing" id="swing">
+      <div class="swing-pin">
+        <div class="sw-arm" id="swArm">
+          <i class="sw-cable"></i>
+          <svg class="sw-cam" viewBox="0 0 160 210" aria-hidden="true">
+            <rect x="70" y="0" width="20" height="14" rx="3" fill="#2A3134"/>
+            <path d="M52 22h56a6 6 0 0 1 6 6v6H46v-6a6 6 0 0 1 6-6z" fill="#2A3134"/>
+            <rect x="34" y="34" width="92" height="86" rx="10" fill="#1A1F22" stroke="#3A4245" stroke-width="2"/>
+            <rect x="44" y="46" width="44" height="26" rx="3" fill="#0D1012"/>
+            <text x="48" y="63" fill="#8B9593" font-family="JetBrains Mono,monospace" font-size="9">DOCE</text>
+            <circle cx="112" cy="48" r="4" fill="#F03C1E" class="sw-rec"/>
+            <rect x="126" y="52" width="26" height="34" rx="3" fill="#232A2E" stroke="#3A4245" stroke-width="1.5"/>
+            <rect x="130" y="56" width="18" height="26" rx="1" fill="#0D1012"/>
+            <rect x="58" y="120" width="44" height="12" fill="#2A3134"/>
+            <rect x="54" y="132" width="52" height="40" rx="4" fill="#232A2E" stroke="#3A4245" stroke-width="2"/>
+            <rect x="54" y="142" width="52" height="4" fill="#8B9593" opacity=".6"/>
+            <rect x="54" y="156" width="52" height="3" fill="#8B9593" opacity=".4"/>
+            <path d="M48 172h64l10 26H38z" fill="#1A1F22" stroke="#3A4245" stroke-width="2"/>
+            <ellipse cx="80" cy="198" rx="40" ry="5" fill="#0D1012"/>
+            <ellipse cx="80" cy="198" rx="22" ry="3" fill="#FF7A45" opacity=".55"/>
+          </svg>
+          <div class="sw-beam"></div>
+        </div>
+        <a class="sw-screen" id="swScreen" href="#altar" data-case="altar" aria-label="Ver proyecto">
+          <img src="v2/media/campera-s.webp" srcset="v2/media/campera-s.webp 800w, v2/media/campera.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Proyecto Altar: Perforistas en altura" class="on" data-k="altar">
+          <img src="v2/media/fila-s.webp" srcset="v2/media/fila-s.webp 800w, v2/media/fila.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Los Azules: Desarrollo de comunidades" loading="lazy" data-k="azules">
+          <img src="v2/media/nieve-s.webp" srcset="v2/media/nieve-s.webp 800w, v2/media/nieve.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Veladero: Registro en cordillera" loading="lazy" data-k="veladero">
+          <img src="v2/media/pala-s.webp" srcset="v2/media/pala-s.webp 800w, v2/media/pala.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Velódromo Vicente Chancay: Registro de obra por etapas" loading="lazy" data-k="velodromo">
+          <img src="v2/media/render-s.webp" srcset="v2/media/render-s.webp 800w, v2/media/render.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Grupo Alade: Lanzamiento inmobiliario" loading="lazy" data-k="alade">
+          <img src="v2/media/vinos-s.webp" srcset="v2/media/vinos-s.webp 800w, v2/media/vinos.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Bodega Xumek: Publicidad" loading="lazy" data-k="xumek">
+          <img src="v2/media/evento-s.webp" srcset="v2/media/evento-s.webp 800w, v2/media/evento.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="MapalSigma: Stand en ExpoMinera" loading="lazy" data-k="mapal">
+          <img src="v2/media/planta-s.webp" srcset="v2/media/planta-s.webp 800w, v2/media/planta.webp 1600w" sizes="(max-width:700px) 92vw, 70vw" alt="Sigma S.A.: Rebranding" loading="lazy" data-k="sigma">
+          <span class="sw-flash" id="swFlash"></span>
+          <span class="sw-cap"><span class="mono" id="swS">Minería</span><b id="swC">Proyecto Altar</b><span id="swP">Perforistas en altura</span></span>
+          <span class="sw-go">Ver proyecto</span>
+          <span class="sw-n mono" id="swN">01 / 08</span>
+        </a>
+      </div>
     </div>
+    <ul class="sw-list">
+      <li><a href="#altar" data-case="altar"><b>Proyecto Altar</b><span>Perforistas en altura</span></a></li>
+      <li><a href="#azules" data-case="azules"><b>Los Azules</b><span>Desarrollo de comunidades</span></a></li>
+      <li><a href="#veladero" data-case="veladero"><b>Veladero</b><span>Registro en cordillera</span></a></li>
+      <li><a href="#velodromo" data-case="velodromo"><b>Velódromo Vicente Chancay</b><span>Registro de obra por etapas</span></a></li>
+      <li><a href="#alade" data-case="alade"><b>Grupo Alade</b><span>Lanzamiento inmobiliario</span></a></li>
+      <li><a href="#xumek" data-case="xumek"><b>Bodega Xumek</b><span>Publicidad</span></a></li>
+      <li><a href="#mapal" data-case="mapal"><b>MapalSigma</b><span>Stand en ExpoMinera</span></a></li>
+      <li><a href="#sigma" data-case="sigma"><b>Sigma S.A.</b><span>Rebranding</span></a></li>
+    </ul>
     <div class="reel-cta rv">
       <button class="btn btn-ghost btn-lg" id="openReel" type="button" data-reel><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 5l12 7-12 7z"/></svg>Ver showreel 2025</button>
     </div>
@@ -265,6 +306,6 @@
   <video id="reelVid" controls playsinline preload="none" poster="assets/photos/hero-poster.webp" data-src="https://estudiodoce.net/wp-content/uploads/2025/07/video-web.mp4"></video>
 </dialog>
 
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
