@@ -10,26 +10,23 @@
   burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); mnav.hidden = !o; nav.classList.add('solid'); });
   mnav.addEventListener('click', e => { if (e.target.tagName === 'A') { burger.setAttribute('aria-expanded', 'false'); mnav.hidden = true; } });
 
-  /* hero: tomas reales de su reel 2025 en 4K, en movimiento. Cada pantalla baja su versión:
-     celular vertical 772x1372 (2 MB), computadora 2560 px (4,8 MB), pantallas grandes o retina 3456 px (7 MB).
-     El video empieza a bajar cuando la página ya cargó; mientras tanto se ve la portada. */
-  const vid = $('#heroVid'), himg = $('#heroImg'), tags = $$('.hero-tags li');
-  const CUTS = [1.04, 2.04, 3.0, 3.76, 4.76, 5.76, 6.6];   // fin de cada toma: viñedos, cordillera, rajo, maquinaria, nieve, dique, equipo
-  const setTag = i => tags.forEach((li, k) => li.classList.toggle('on', k === i));
-  const save = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
-  const still = () => { if (innerWidth > 620) himg.src = 'assets/photos/hero-last.webp'; setTag(6); };
-  const pick = () => innerWidth <= 620 ? 'hero-m.mp4' : (screen.width * (devicePixelRatio || 1) >= 3000 && innerWidth >= 1200 ? 'hero-k.mp4' : 'hero-d.mp4');
-  if (reduce || save) { vid.remove(); still(); }
-  else {
-    const start = () => {
-      vid.src = 'assets/photos/' + pick();
-      vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
-      vid.addEventListener('timeupdate', () => { const t = vid.currentTime; setTag(Math.max(0, CUTS.findIndex(c => t < c))); });
-      vid.addEventListener('error', () => { vid.remove(); still(); }, { once: true });
-      const pr = vid.play(); if (pr && pr.catch) pr.catch(() => { vid.remove(); still(); });
-      setTag(0);
+  /* intro: la cámara colgada de Higgsfield; termina en el lente y el sitio se abre como un diafragma desde ahí */
+  const intro = $('#intro');
+  if (intro && !intro.hidden) {
+    const iv = $('#introVid'); let done = false;
+    iv.src = 'assets/intro/' + (innerWidth / innerHeight < .9 ? 'intro-m.mp4' : 'intro-d.mp4');
+    const finish = () => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('doce-intro', '1'); } catch (_) {}
+      intro.classList.add('open');                      /* el agujero del lente se agranda y deja ver la página */
+      document.documentElement.classList.remove('intro-on');
+      setTimeout(() => intro.remove(), 1300);
     };
-    if (document.readyState === 'complete') setTimeout(start, 150); else addEventListener('load', () => setTimeout(start, 150), { once: true });
+    iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .55) finish(); });
+    iv.addEventListener('ended', finish); iv.addEventListener('error', finish);
+    $('#introSkip').addEventListener('click', finish);
+    const p = iv.play(); if (p && p.catch) p.catch(finish);
+    setTimeout(finish, 9000);                          /* por si el video tarda en bajar */
   }
 
   /* portal de ejemplo: el anillo cuenta hasta 57 */
@@ -88,7 +85,7 @@
     const load3d = () => {                          /* la cámara 3D se carga solo cuando se ve la sección */
       if (tried3d || reduce || !window.WebGLRenderingContext) return; tried3d = true;
       import('./3d/doce3d.js').then(m => {
-        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 92 : 128, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
+        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 110 : 170, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
       }).catch(() => {});
     };
     const fill = (el, k) => {
@@ -103,10 +100,11 @@
     let W = 0, H = 0, px = 0, py = 0, R = 0, Afull = 30;
     const size = () => {
       const r = pd.getBoundingClientRect(); W = r.width; H = r.height;
-      px = W / 2; py = -0.35 * H; R = (W < 700 ? 0.78 : 0.95) * H;
+      const hero = pd.classList.contains('pd-hero');
+      px = W / 2; py = -0.35 * H; R = (hero ? (W < 700 ? 0.55 : 0.66) : (W < 700 ? 0.78 : 0.95)) * H;
       Afull = Math.atan((W * .66) / (H - py)) * 180 / Math.PI;
       $('#pdRope').setAttribute('viewBox', `0 0 ${W} ${H}`);
-      if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 92 : 128); }
+      if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 110 : 170); }
     };
     size(); addEventListener('resize', size);
     const g = 1.95;                                /* período de unos 4,5 s */
