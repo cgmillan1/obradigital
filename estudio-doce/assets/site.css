@@ -327,3 +327,5 @@ dialog.case[open]{animation:caseIn .45s cubic-bezier(.2,.8,.2,1)}
 .area:nth-child(2) .obj{animation-delay:-2s}.area:nth-child(3) .obj{animation-delay:-4s}
 @media (prefers-reduced-motion:reduce){.morph{--p:1}.morph .obj{animation:none}}
 @keyframes objFloat{50%{margin-top:-7px}}
+.pd-3d.lift{position:fixed;z-index:260;pointer-events:none;transition:opacity .3s ease}.pd-3d.lift.in{opacity:0}
+.intro.fade{transition:opacity .6s ease .1s;opacity:0}

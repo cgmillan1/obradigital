@@ -19,18 +19,31 @@
     const vert = innerWidth / innerHeight < .9;
     iv.poster = 'assets/intro/' + (vert ? 'intro-poster-m.webp' : 'intro-poster.webp');
     iv.src = 'assets/intro/' + (vert ? 'intro-m.mp4' : 'intro-d.mp4');
-    const finish = () => {
-      if (done) return; done = true;
-      try { sessionStorage.setItem('doce-intro', '1'); } catch (_) {}
-      intro.classList.add('open'); dispatchEvent(new Event('doce-intro-done'));                      /* el agujero del lente se agranda y deja ver la página */
+    const iris = () => {                              /* respaldo: el sitio se abre como un diafragma */
+      intro.classList.add('open'); dispatchEvent(new Event('doce-intro-done'));
       document.documentElement.classList.remove('intro-on');
       setTimeout(() => intro.remove(), 1300);
     };
-    iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .55) finish(); });
-    iv.addEventListener('ended', finish); iv.addEventListener('error', finish);
-    $('#introSkip').addEventListener('click', finish);
-    const p = iv.play(); if (p && p.catch) p.catch(finish);
-    setTimeout(finish, 9000);                          /* por si el video tarda en bajar */
+    const finish = skip => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('doce-intro', '1'); } catch (_) {}
+      /* la cámara real del último cuadro pasa a ser la cámara 3D: mismo lugar, mismo tamaño, mismo ángulo */
+      const api = window.__doceCam;
+      if (skip !== true && api && api.ready()) {
+        const nw = iv.videoWidth || (vert ? 540 : 1280), nh = iv.videoHeight || (vert ? 960 : 720);
+        const sc = Math.max(innerWidth / nw, innerHeight / nh), ox = (innerWidth - nw * sc) / 2, oy = (innerHeight - nh * sc) / 2;
+        const T = vert ? { x: .559, y: .296, h: .297 } : { x: .539, y: .056, h: .64 };   /* arriba de la cámara real en el último cuadro (x, y) y su alto */
+        api.entry(ox + T.x * nw * sc, oy + T.y * nh * sc, T.h * nh * sc, -2.2);
+        document.documentElement.classList.remove('intro-on');
+        intro.classList.add('fade');
+        setTimeout(() => intro.remove(), 900);
+      } else iris();
+    };
+    iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .08) { iv.pause(); finish(); } });
+    iv.addEventListener('ended', () => finish()); iv.addEventListener('error', () => finish(true));
+    $('#introSkip').addEventListener('click', () => finish(true));
+    const p = iv.play(); if (p && p.catch) p.catch(() => finish(true));
+    setTimeout(() => finish(true), 9000);                          /* por si el video tarda en bajar */
   }
 
   /* áreas: al bajar, cada objeto 3D se achica a la esquina y desde él se abre lo real (foto, portal o rodaje) */
@@ -113,7 +126,7 @@
     const load3d = () => {                          /* la cámara 3D se carga solo cuando se ve la sección */
       if (tried3d || reduce || !window.WebGLRenderingContext) return; tried3d = true;
       import('./3d/doce3d.js').then(m => {
-        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 80 : 118, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
+        cam3d = m.mount(pd, 'assets/3d/camara-real.glb', { size: W < 700 ? 80 : 118, baseYaw: -0.55, onReady: () => pd.classList.add('has3d') });
       }).catch(() => {});
     };
     const fill = (el, k) => {
@@ -159,6 +172,20 @@
     const g = 2.2;                                 /* ritmo tranquilo: una pasada en unos 2,5 s */
     let th = 0.02, om = 0, t0pump = 0, drag = false, lastT = 0, vis = false, moved = 0;
     addEventListener('doce-intro-done', () => { if (!drag) { th = 0.02; om = 0; t0pump = 0; } });
+    /* entrada desde la intro: la cámara 3D aparece exactamente donde estaba la real y sube hasta la soga */
+    let ent = null;
+    window.__doceCam = {
+      ready: () => !!(cam3d && cam3d.ready && pd.getBoundingClientRect().top > -10),
+      entry(cx, topY, hScreen, yaw0) {
+        const r = pd.getBoundingClientRect(), d = cam3d.dims();
+        const s0 = hScreen / d.h * .82;                     /* escala para que mida lo mismo que la real */
+        th = 0; om = 0; t0pump = 0;
+        const cv = cam3d.canvas;                       /* el lienzo 3D pasa por encima de la intro mientras dura el cambio */
+        cv.classList.add('lift', 'in'); cv.style.left = r.left + 'px'; cv.style.top = r.top + 'px'; cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+        document.body.appendChild(cv); requestAnimationFrame(() => cv.classList.remove('in'));
+        ent = { t0: performance.now(), x0: cx - r.left - .2 * hScreen, y0: topY - r.top, s0, yaw0 };   /* el modelo cuelga del centro; la caja de arriba queda un poco a la derecha */
+      }
+    };
     const amp = () => Afull * Math.PI / 180;
     /* la soga barre: abajo pasa primero; cuando pasó la esquina de abajo, la de arriba la sigue hasta cubrir todo */
     const edges = t => {
@@ -178,7 +205,15 @@
     const step = now => {
       if (!vis) { lastT = 0; return; }
       const dt = lastT ? Math.min(.033, (now - lastT) / 1000) : .016; lastT = now;
-      if (!drag && !reduce) {
+      let eo = null;
+      if (ent) {                                       /* 1,5 s: de la mano del camarógrafo a la soga */
+        const u = window.__doceFreeze ? 0 : Math.min(1, (now - ent.t0) / 1500), e = 1 - Math.pow(1 - u, 3);   /* arranca enseguida (el ojo sigue el movimiento) y se posa suave en la soga */
+        th = 0; om = 0; t0pump = 0;
+        const tx = px, ty = py + R;
+        eo = { x: ent.x0 + (tx - ent.x0) * e, y: ent.y0 + (ty - ent.y0) * e, scale: ent.s0 + (1 - ent.s0) * e, yaw: ent.yaw0, mix: e };
+        if (u >= 1) { const cv = cam3d.canvas; cv.classList.remove('lift', 'in'); cv.removeAttribute('style'); pd.appendChild(cv); ent = null; eo = null; dispatchEvent(new Event('doce-intro-done')); }
+      }
+      if (!drag && !reduce && !ent) {
         om += -g * Math.sin(th) * dt; om *= .9995; th += om * dt;
         /* mantiene la energía para que siempre complete la pasada */
         const A = amp(), E = .5 * om * om + g * (1 - Math.cos(th)), Et = g * (1 - Math.cos(A));
@@ -191,13 +226,14 @@
       if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
       commitIfDone();
       const bx = px + R * Math.sin(th), by = py + R * Math.cos(th);
-      line.setAttribute('x1', px); line.setAttribute('y1', py); line.setAttribute('x2', bx); line.setAttribute('y2', by);
+      line.setAttribute('x1', px); line.setAttribute('y1', py); line.setAttribute('x2', eo ? eo.x : bx); line.setAttribute('y2', eo ? eo.y : by);
+      line.style.opacity = eo ? eo.mix : '';
       bob.style.transform = `translate(${bx - bob.offsetWidth / 2}px,${by}px) rotate(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
       const [e0, e1, ek] = edges(th), on = ek < 1 ? 1 : 0;   /* borde de luz donde la imagen nueva entra */
       eg.setAttribute('x1', e0); eg.setAttribute('y1', 0); eg.setAttribute('x2', e1); eg.setAttribute('y2', H);
       ec.setAttribute('x1', e0); ec.setAttribute('y1', 0); ec.setAttribute('x2', e1); ec.setAttribute('y2', H);
       eg.style.opacity = on * .55; ec.style.opacity = on * .85;
-      if (cam3d) cam3d.frame(bx, by, th, om, now / 1000);
+      if (cam3d) eo ? cam3d.frame(eo.x, eo.y, 0, 0, now / 1000, eo) : cam3d.frame(bx, by, th, om, now / 1000);
       L[1 - base].style.clipPath = clipFor(th);
       requestAnimationFrame(step);
     };
