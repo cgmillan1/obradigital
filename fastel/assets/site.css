@@ -340,3 +340,4 @@ body.at-top .lang button[aria-pressed=true]{background:#fff;color:var(--night)}
 @media(max-width:900px){.hero.night .map-w{margin:8px calc(var(--pad)*-1) 0}.hero.night .legend{padding:0 var(--pad)}}
 @media(prefers-reduced-motion:reduce){.hero.night .h-xl .l:nth-child(2)>span{animation:none;transform:none;background-position:50% 0}.hero.night .map .home.tw,.hero.night .map .cglow{animation:none}}
 .map .city{transition:opacity .4s}.map .city.away{opacity:.18}
+.hero.night .map{overflow:hidden}
