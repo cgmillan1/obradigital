@@ -79,34 +79,89 @@
     requestAnimationFrame(run);
   }
 
-  /* cámara colgante: péndulo + scroll elige el proyecto */
-  const sw = $('#swing');
-  if (sw) {
-    const arm = $('#swArm'), scr = $('#swScreen'), simgs = [...scr.querySelectorAll('img')], flash = $('#swFlash');
-    const n = simgs.length, p2 = x => String(x).padStart(2, '0');
-    let cur = 0, kick = 0, lastY = scrollY, vis = false, t0 = performance.now();
-    const setProj = i => {
-      if (i === cur) return;
-      simgs[cur].classList.remove('on'); simgs[i].classList.add('on'); cur = i;
-      const k = simgs[i].dataset.k, c = (window.CASES || {})[k] || {};
-      $('#swS').textContent = c.s || ''; $('#swC').textContent = c.c || ''; $('#swP').textContent = c.p || '';
-      $('#swN').textContent = `${p2(i + 1)} / ${p2(n)}`;
-      scr.href = '#' + k; scr.dataset.case = k;
-      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
-      kick += (i % 2 ? -1 : 1) * 5;
+  /* péndulo: la cámara colgada barre de un proyecto al siguiente; se puede agarrar y tirar */
+  const pd = $('#pd');
+  if (pd) {
+    const order = JSON.parse(pd.dataset.order), imgs = JSON.parse(pd.dataset.imgs);
+    const L = [...pd.querySelectorAll('.pd-layer')], bob = $('#pdBob'), line = $('#pdLine'), hint = $('#pdHint');
+    const fill = (el, k) => {
+      const c = (window.CASES || {})[k] || {};
+      el.dataset.k = k;
+      el.innerHTML = `<img src="v2/media/${imgs[k]}-s.webp" srcset="v2/media/${imgs[k]}-s.webp 800w, v2/media/${imgs[k]}.webp 1600w" sizes="(max-width:700px) 92vw, 1180px" alt="" draggable="false"><div class="pd-txt"><span class="mono">${c.s || ''}</span><b>${c.c || ''}</b><span>${c.p || ''}</span></div>`;
     };
-    const loop = now => {
-      if (!vis) return;
-      const y = scrollY; kick += (y - lastY) * .025; lastY = y; kick *= .95; kick = Math.max(-14, Math.min(14, kick));
-      const ang = reduce ? 0 : 4.5 * Math.sin((now - t0) / 1000 * 1.9) + kick;
-      arm.style.transform = `translateX(-50%) rotate(${ang.toFixed(2)}deg)`;
-      const dx = -Math.sin(ang * Math.PI / 180) * 14;
-      simgs[cur].style.transform = `translate3d(${dx.toFixed(2)}%,0,0)`;
-      const r = sw.getBoundingClientRect(), pr = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight)));
-      setProj(Math.floor(pr * n));
-      requestAnimationFrame(loop);
+    let cur = 0, base = 0, dir = 1;               /* base: capa de abajo; dir: hacia dónde barre */
+    fill(L[0], order[0]); fill(L[1], order[1]);
+    const setRoles = () => { L[base].style.zIndex = 1; L[base].style.clipPath = 'none'; L[1 - base].style.zIndex = 2; };
+    setRoles();
+    let W = 0, H = 0, px = 0, py = 0, R = 0, Afull = 30;
+    const size = () => {
+      const r = pd.getBoundingClientRect(); W = r.width; H = r.height;
+      px = W / 2; py = -0.35 * H; R = (W < 700 ? 0.78 : 0.95) * H;
+      Afull = Math.atan((W * .66) / (H - py)) * 180 / Math.PI;
+      $('#pdRope').setAttribute('viewBox', `0 0 ${W} ${H}`);
     };
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { lastY = scrollY; requestAnimationFrame(loop); } }).observe(sw);
+    size(); addEventListener('resize', size);
+    const g = 1.95;                                /* período de unos 4,5 s */
+    let th = -(Afull + 3) * Math.PI / 180, om = 0, drag = false, lastT = 0, vis = false, moved = 0;
+    const amp = () => (Afull + 3) * Math.PI / 180;
+    /* la soga barre: abajo pasa primero; cuando pasó la esquina de abajo, la de arriba la sigue hasta cubrir todo */
+    const edges = t => {
+      const tn = Math.tan(t), x0 = px + (0 - py) * tn, x1 = px + (H - py) * tn;
+      if (dir > 0) { const k = Math.max(0, Math.min(1, (x1 - W) / (W * .12))); return [x0 + (Math.max(x0, W) - x0) * k, x1, k]; }
+      const k = Math.max(0, Math.min(1, (0 - x1) / (W * .12))); return [x0 - (x0 - Math.min(x0, 0)) * k, x1, k];
+    };
+    const clipFor = t => {
+      const [x0, x1] = edges(t);
+      return dir > 0 ? `polygon(-2px -2px,${x0}px -2px,${x1}px ${H + 2}px,-2px ${H + 2}px)` : `polygon(${x0}px -2px,${W + 2}px -2px,${W + 2}px ${H + 2}px,${x1}px ${H + 2}px)`;
+    };
+    const commitIfDone = () => {
+      if (edges(th)[2] < 1) return;
+      base = 1 - base; cur = (cur + 1) % order.length; dir = -dir;
+      fill(L[1 - base], order[(cur + 1) % order.length]); setRoles();
+    };
+    const step = now => {
+      if (!vis) { lastT = 0; return; }
+      const dt = lastT ? Math.min(.033, (now - lastT) / 1000) : .016; lastT = now;
+      if (!drag && !reduce) {
+        om += -g * Math.sin(th) * dt; om *= .9995; th += om * dt;
+        /* mantiene la energía para que siempre complete la pasada */
+        const A = amp(), E = .5 * om * om + g * (1 - Math.cos(th)), Et = g * (1 - Math.cos(A));
+        if (Math.abs(th) < .25 && E < Et) om += Math.sign(om || 1) * Math.min(.06, Et - E);
+        if (E > Et * 1.6) om *= .985;
+      }
+      if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
+      commitIfDone();
+      const bx = px + R * Math.sin(th), by = py + R * Math.cos(th);
+      line.setAttribute('x1', px); line.setAttribute('y1', py); line.setAttribute('x2', bx); line.setAttribute('y2', by);
+      bob.style.transform = `translate(${bx - bob.offsetWidth / 2}px,${by}px) rotate(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
+      L[1 - base].style.clipPath = clipFor(th);
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
+
+    /* agarrar y tirar */
+    let lastA = 0, lastAT = 0;
+    const angAt = e => { const r = pd.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - px, e.clientY - r.top - py); };
+    bob.addEventListener('pointerdown', e => {
+      drag = true; moved = 0; bob.setPointerCapture(e.pointerId); lastA = angAt(e); lastAT = performance.now(); om = 0; hint.classList.add('off');
+    });
+    bob.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const a = Math.max(-1.35, Math.min(1.35, angAt(e))), t = performance.now(), d = (t - lastAT) / 1000;
+      if (d > 0) om = om * .5 + ((a - lastA) / d) * .5;
+      moved += Math.abs(a - th); th = a; lastA = a; lastAT = t;
+      if (om * dir < 0 && Math.abs(om) > .5) { /* lo tiran hacia el otro lado: barrida en esa dirección */ }
+    });
+    const up = () => { if (!drag) return; drag = false; om = Math.max(-6, Math.min(6, om)); };
+    bob.addEventListener('pointerup', up); bob.addEventListener('pointercancel', up);
+
+    /* tocar el proyecto abre su ficha (el del lado que se ve en ese punto) */
+    pd.addEventListener('click', e => {
+      if (e.target.closest('.pd-bob')) return;
+      const r = pd.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const [e0, e1] = edges(th), lx = e0 + (e1 - e0) * (y / H), onNext = dir > 0 ? x < lx : x > lx;
+      openCase(L[onNext ? 1 - base : base].dataset.k);
+    });
   }
 
   /* ficha de cada proyecto */
