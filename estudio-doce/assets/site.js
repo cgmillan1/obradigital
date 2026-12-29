@@ -83,7 +83,14 @@
   const pd = $('#pd');
   if (pd) {
     const order = JSON.parse(pd.dataset.order), imgs = JSON.parse(pd.dataset.imgs);
-    const L = [...pd.querySelectorAll('.pd-layer')], bob = $('#pdBob'), line = $('#pdLine'), hint = $('#pdHint');
+    const L = [...pd.querySelectorAll('.pd-layer')], bob = $('#pdBob'), line = $('#pdLine'), hint = $('#pdHint'), eg = $('#pdEdge'), ec = $('#pdEdgeCore');
+    let cam3d = null, tried3d = false;
+    const load3d = () => {                          /* la cámara 3D se carga solo cuando se ve la sección */
+      if (tried3d || reduce || !window.WebGLRenderingContext) return; tried3d = true;
+      import('./3d/doce3d.js').then(m => {
+        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 92 : 128, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
+      }).catch(() => {});
+    };
     const fill = (el, k) => {
       const c = (window.CASES || {})[k] || {};
       el.dataset.k = k;
@@ -99,6 +106,7 @@
       px = W / 2; py = -0.35 * H; R = (W < 700 ? 0.78 : 0.95) * H;
       Afull = Math.atan((W * .66) / (H - py)) * 180 / Math.PI;
       $('#pdRope').setAttribute('viewBox', `0 0 ${W} ${H}`);
+      if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 92 : 128); }
     };
     size(); addEventListener('resize', size);
     const g = 1.95;                                /* período de unos 4,5 s */
@@ -134,10 +142,15 @@
       const bx = px + R * Math.sin(th), by = py + R * Math.cos(th);
       line.setAttribute('x1', px); line.setAttribute('y1', py); line.setAttribute('x2', bx); line.setAttribute('y2', by);
       bob.style.transform = `translate(${bx - bob.offsetWidth / 2}px,${by}px) rotate(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
+      const [e0, e1, ek] = edges(th), on = ek < 1 ? 1 : 0;   /* borde de luz donde la imagen nueva entra */
+      eg.setAttribute('x1', e0); eg.setAttribute('y1', 0); eg.setAttribute('x2', e1); eg.setAttribute('y2', H);
+      ec.setAttribute('x1', e0); ec.setAttribute('y1', 0); ec.setAttribute('x2', e1); ec.setAttribute('y2', H);
+      eg.style.opacity = on * .55; ec.style.opacity = on * .85;
+      if (cam3d) cam3d.frame(bx, by, th, om, now / 1000);
       L[1 - base].style.clipPath = clipFor(th);
       requestAnimationFrame(step);
     };
-    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); load3d(); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
 
     /* agarrar y tirar */
     let lastA = 0, lastAT = 0;
