@@ -32,6 +32,7 @@
   const plans = F.PLANS(), P = id => plans.find(p => p.id === id) || plans[1];
   const order = (F.get('fastel-demo-leads', []) || []).find(l => l.type === 'order');
   const out = F.outage();
+  const EMBED = /[?&]embed=1/.test(location.search);
 
   /* ---------- shell ---------- */
   const TABS = [['home', 'home', () => T('Home', 'Inicio')], ['wifi', 'wifi', () => 'Wi-Fi'], ['bill', 'bill', () => T('Bill', 'Factura')], ['help', 'help', () => T('Help', 'Ayuda')], ['acct', 'user', () => T('Account', 'Cuenta')]];
@@ -39,11 +40,16 @@
     $('#bnav').innerHTML = TABS.map(([k, ic, l]) => `<button type="button" data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${F.svg(ic)}<span>${l()}</span>${k === 'help' && S.tickets.some(t => t.status === 'open') ? '<i class="badge">1</i>' : ''}</button>`).join('');
   }
   $('#bnav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
-  function go(t) { tab = t; render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); }
+  const ORDER = ['home', 'wifi', 'bill', 'help', 'acct'];
+  function go(t) {
+    const dir = ORDER.indexOf(t) >= ORDER.indexOf(tab) ? 'fwd' : 'back'; document.documentElement.dataset.dir = dir;
+    const doIt = () => { tab = t; render(); scrollTo(0, 0); $('#view').focus({ preventScroll: true }); };
+    if (document.startViewTransition && !F.reduce && t !== tab) document.startViewTransition(doIt); else doIt();
+  }
   $('#langSlot').append(F.langSeg(() => { texts(); render(); }));
   function texts() {
     document.documentElement.lang = F.lang;
-    $('#demoBar').textContent = T('Demo with sample data. Nothing you tap here changes a real account.', 'Demo con datos de ejemplo. Nada de lo que toques cambia una cuenta real.');
+    if ($('#demoBar')) $('#demoBar').textContent = T('Demo with sample data. Nothing you tap here changes a real account.', 'Demo con datos de ejemplo. Nada de lo que toques cambia una cuenta real.');
     $('#wHi').textContent = T('Hi ', 'Hola ') + S.name; $('#wSub').textContent = T('Welcome back to My Fastel', 'Bienvenida de nuevo a Mi Fastel');
   }
   function render() {
@@ -60,17 +66,28 @@
   function slides() {
     const ev = newEvents(), has = k => ev.some(e => e.k === k), days = Math.round((Date.now() - new Date(lastSeen())) / 864e5);
     const sl = [];
-    if (out) sl.push({ c: '#D64545', i: '⚠', h: T('Heads up: service issue near you', 'Aviso: falla cerca de ti'), p: (F.lang === 'es' ? out.es : out.en) + ' ' + T('Estimated fix: ', 'Arreglo estimado: ') + out.eta, cta: [T('See details', 'Ver detalles'), 'help'] });
+    if (out) sl.push({ c: '#D64545', i: 'out', h: T('Heads up: service issue near you', 'Aviso: falla cerca de ti'), p: (F.lang === 'es' ? out.es : out.en) + ' ' + T('Estimated fix: ', 'Arreglo estimado: ') + out.eta, cta: [T('See details', 'Ver detalles'), 'help'] });
     sl.push({ ring: 1, h: T(`Since your last visit, ${days} days ago`, `Desde tu última visita, hace ${days} días`), p: has('upgrade') ? T(`Your speed went from ${F.spd(P(S.prevPlan).spd)} to ${F.spd(P(S.plan).spd)}.`, `Tu velocidad pasó de ${F.spd(P(S.prevPlan).spd)} a ${F.spd(P(S.plan).spd)}.`) : T('Here is what happened on your account.', 'Esto pasó en tu cuenta.') });
-    if (has('maint')) sl.push({ c: '#16A36A', i: '✓', h: T('Network upgrade in Draper: done', 'Mejora de la red en Draper: lista'), p: T('Finished at 3:12 am. You were offline for 4 minutes while you slept.', 'Terminó a las 3:12 am. Estuviste sin internet 4 minutos mientras dormías.'), list: [T('New fiber equipment in your building', 'Equipo de fibra nuevo en tu edificio'), T('Your router got a security update', 'Tu router recibió una actualización de seguridad')] });
-    if (has('paid')) sl.push({ c: '#2287CF', i: '$', h: T(`Payment received: ${F.money(S.bills[0].amt)}`, `Pago recibido: ${F.money(S.bills[0].amt)}`), p: T('Thanks! Autopay worked. Your receipt is in Bill.', '¡Gracias! El pago automático funcionó. Tu recibo está en Factura.'), cta: [T('See receipt', 'Ver recibo'), 'bill'] });
-    if (has('device')) sl.push({ c: '#FF7A00', i: '📺', h: T('A new device joined your Wi-Fi', 'Un aparato nuevo se unió a tu Wi-Fi'), p: T('"Samsung TV" connected yesterday at 6:40 pm. Not yours? Pause it in one tap.', '"Samsung TV" se conectó ayer a las 6:40 pm. ¿No es tuyo? Páusalo con un toque.'), cta: [T('Review devices', 'Revisar aparatos'), 'wifi'] });
-    if (has('reply')) { const m = S.tickets[0].msgs.at(-1); sl.push({ c: '#132C52', i: '💬', h: T('Jake from Fastel answered', 'Jake de Fastel te contestó'), p: '"' + m[F.lang] + '"', cta: [T('Reply', 'Responder'), 'ticket'] }); }
-    sl.push({ c: '#FF7A00', i: '!', h: T('We need one thing from you', 'Necesitamos algo de ti'), p: T('Choose how you want your free mesh point: delivered Thursday or shipped.', 'Elige cómo quieres tu punto mesh gratis: entregado el jueves o por paquetería.'), cta: [T('Choose now', 'Elegir ahora'), 'ticket'] });
-    sl.push({ c: '#2287CF', i: '→', h: T('What is next', 'Lo que sigue'), p: S.next[F.lang] });
+    if (has('maint')) sl.push({ c: '#16A36A', i: 'net', h: T('Network upgrade in Draper: done', 'Mejora de la red en Draper: lista'), p: T('Finished at 3:12 am. You were offline for 4 minutes while you slept.', 'Terminó a las 3:12 am. Estuviste sin internet 4 minutos mientras dormías.'), list: [T('New fiber equipment in your building', 'Equipo de fibra nuevo en tu edificio'), T('Your router got a security update', 'Tu router recibió una actualización de seguridad')] });
+    if (has('paid')) sl.push({ c: '#2287CF', i: 'paid', h: T(`Payment received: ${F.money(S.bills[0].amt)}`, `Pago recibido: ${F.money(S.bills[0].amt)}`), p: T('Thanks! Autopay worked. Your receipt is in Bill.', '¡Gracias! El pago automático funcionó. Tu recibo está en Factura.'), cta: [T('See receipt', 'Ver recibo'), 'bill'] });
+    if (has('device')) sl.push({ c: '#FF7A00', i: 'tv', h: T('A new device joined your Wi-Fi', 'Un aparato nuevo se unió a tu Wi-Fi'), p: T('"Samsung TV" connected yesterday at 6:40 pm. Not yours? Pause it in one tap.', '"Samsung TV" se conectó ayer a las 6:40 pm. ¿No es tuyo? Páusalo con un toque.'), cta: [T('Review devices', 'Revisar aparatos'), 'wifi'] });
+    if (has('reply')) { const m = S.tickets[0].msgs.at(-1); sl.push({ c: '#132C52', i: 'chat', h: T('Jake from Fastel answered', 'Jake de Fastel te contestó'), p: '"' + m[F.lang] + '"', cta: [T('Reply', 'Responder'), 'ticket'] }); }
+    sl.push({ c: '#FF7A00', i: 'need', h: T('We need one thing from you', 'Necesitamos algo de ti'), p: T('Choose how you want your free mesh point: delivered Thursday or shipped.', 'Elige cómo quieres tu punto mesh gratis: entregado el jueves o por paquetería.'), cta: [T('Choose now', 'Elegir ahora'), 'ticket'] });
+    sl.push({ c: '#2287CF', i: 'cal', h: T('What is next', 'Lo que sigue'), p: S.next[F.lang] });
     return sl;
   }
   let st = { i: 0, t: 0, raf: 0, paused: false, list: [] };
+  /* drawn illustrations for the story (stroke draws in) */
+  const sv = b => `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  const ILL = {
+    out: sv('<path pathLength="1" d="M10 70h30l8-14M72 56l8 14h30"/><path pathLength="1" d="M50 48l20 20M70 48 50 68" class="hot"/><circle pathLength="1" cx="60" cy="58" r="28" class="soft"/>'),
+    net: sv('<circle pathLength="1" cx="60" cy="24" r="9"/><circle pathLength="1" cx="22" cy="92" r="9"/><circle pathLength="1" cx="98" cy="92" r="9"/><path pathLength="1" d="M55 32 27 84M65 32l28 52M31 92h58"/><path pathLength="1" d="m48 62 9 9 17-19" class="hot"/>'),
+    paid: sv('<path pathLength="1" d="M32 14h56v92l-9-6-9 6-10-6-10 6-9-6-9 6z"/><path pathLength="1" d="M44 36h32M44 50h32M44 64h18"/><path pathLength="1" d="m62 84 7 7 14-15" class="hot"/>'),
+    tv: sv('<rect pathLength="1" x="16" y="40" width="88" height="56" rx="6"/><path pathLength="1" d="M44 106h32"/><path pathLength="1" d="M42 26a26 26 0 0 1 36 0M50 33a14 14 0 0 1 20 0" class="hot"/>'),
+    chat: sv('<path pathLength="1" d="M18 26h60a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H44l-16 14V72H18a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z"/><path pathLength="1" d="M94 50h8a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-6v12l-14-12H62" class="soft"/><path pathLength="1" d="M28 46h40M28 56h26" class="hot"/>'),
+    need: sv('<rect pathLength="1" x="26" y="16" width="68" height="90" rx="8"/><path pathLength="1" d="M42 42h36M42 60h36M42 78h20"/><circle pathLength="1" cx="88" cy="88" r="16" class="hot"/><path pathLength="1" d="M88 80v9M88 95v1" class="hot"/>'),
+    cal: sv('<rect pathLength="1" x="16" y="24" width="88" height="80" rx="8"/><path pathLength="1" d="M16 46h88M38 14v18M82 14v18"/><path pathLength="1" d="M40 68h8M56 68h8M72 68h8M40 84h8" class="soft"/><circle pathLength="1" cx="76" cy="84" r="7" class="hot"/>')
+  };
   function story() {
     st.list = slides(); st.i = 0;
     const el = $('#story'); el.classList.add('on'); el.focus?.();
@@ -82,7 +99,7 @@
     el.innerHTML = `<div class="st-bars">${st.list.map((_, j) => `<i><b style="width:${j < st.i ? 100 : 0}%"></b></i>`).join('')}</div>
       <div class="st-head"><img src="icons/logo.png" alt=""><span class="grow">${T('What is new', 'Lo nuevo')}</span><button type="button" data-st="pause" aria-label="${T('Pause', 'Pausar')}">${st.paused ? '▶' : '❚❚'}</button><button type="button" data-st="close" aria-label="${T('Close', 'Cerrar')}">✕</button></div>
       <div class="st-body"><div class="st-tap l" data-st="prev"></div><div class="st-tap r" data-st="next"></div>
-        ${s.ring ? `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle cx="75" cy="75" r="64" stroke="#FF7A00" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="${402 - 402 * pct / 100}" style="transition:stroke-dashoffset 1.2s"/></svg><div>${F.spd(P(S.plan).spd)}<small>${T('your speed', 'tu velocidad')}</small></div></div>` : `<div class="st-ic" style="background:${s.c}">${s.i}</div>`}
+        ${s.ring ? `<div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle cx="75" cy="75" r="64" stroke="#FF7A00" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="${402 - 402 * pct / 100}" style="transition:stroke-dashoffset 1.2s"/></svg><div>${F.spd(P(S.plan).spd)}<small>${T('your speed', 'tu velocidad')}</small></div></div>` : `<div class="st-ill" style="--c:${s.c}">${ILL[s.i] || ''}</div>`}
         <h2>${s.h}</h2><p>${F.esc(s.p).replace(/&quot;/g, '"')}</p>
         ${s.list ? s.list.map(x => `<div class="chk"><i>✓</i>${x}</div>`).join('') : ''}
         ${s.cta ? `<div class="st-cta"><button class="btn btn-o" type="button" data-st-go="${s.cta[1]}">${s.cta[0]}</button></div>` : ''}
@@ -117,10 +134,11 @@
     const ord = order ? `<div class="card start"><h3>${T('Your new install', 'Tu instalación nueva')}<span class="pill o">${T('Scheduled', 'Agendada')}</span></h3>
       <p class="muted" style="margin:0 0 10px">${F.esc(order.address || S.addr)} · ${F.esc(order.slot || '')}</p>
       <div class="steps">${[[T('Order placed', 'Pedido hecho'), 1], [T('Install time booked', 'Hora de instalación reservada'), 1], [T('Tech on the way (we text you)', 'Técnico en camino (te avisamos por mensaje)'), 0], [T('You are online', 'Quedas conectado'), 0]].map(([t, d]) => `<div class="stp"><span style="${d ? '' : 'color:var(--gray)'}">${t} ${d ? '✓' : ''}</span></div>`).join('')}</div></div>` : '';
-    return `${ord}${out ? `<div class="card" style="border-color:#F3B4B4;background:var(--badb)"><h3 style="color:var(--bad)">${F.svg('alert')} ${T('Service issue near you', 'Falla cerca de ti')}</h3><p>${F.esc(F.lang === 'es' ? out.es : out.en)}</p><p class="b">${T('Estimated fix: ', 'Arreglo estimado: ')}${F.esc(out.eta)}</p><p class="small muted" style="margin:0">${T('No need to call. We will text you when it is fixed.', 'No necesitas llamar. Te avisamos por mensaje cuando quede.')}</p></div>` : ''}
+    return `${ord}${out ? `<div class="card" style="border-color:#F3B4B4;background:var(--badb)"><h3 style="color:var(--bad)">${F.svg('alert')} ${T('Service issue near you', 'Falla cerca de ti')}</h3><p>${F.esc(F.lang === 'es' ? out.es : out.en)}</p>${outMap()}<p class="b">${T('Estimated fix: ', 'Arreglo estimado: ')}${F.esc(out.eta)}</p><p class="small muted" style="margin:0">${T('No need to call. We will text you when it is fixed.', 'No necesitas llamar. Te avisamos por mensaje cuando quede.')}</p></div>` : ''}
       <button class="newsbar" type="button" data-story>${F.svg('bell')}<span class="grow">${T(`There are <b>${n} updates</b> since your last visit`, `Hay <b>${n} novedades</b> desde tu última visita`)}</span><b>${T('View', 'Ver')}</b></button>
       <div class="card hero"><div class="row"><span class="dot"></span><b class="grow">${T('You are online', 'Estás en línea')}</b><span class="pill" style="background:rgba(255,255,255,.12);color:#fff">${F.spd(p.spd)}</span></div>
-        <div style="margin:16px 0 6px" class="big" id="spdNum">${Math.round(p.spd * .94)} <small>/ ${Math.round(p.spd * .93)} Mbps</small></div>
+        <div class="gwrap"><svg class="gauge2" viewBox="0 0 220 128" aria-hidden="true"><path d="M20 112a90 90 0 0 1 180 0" class="g-bg"/><path d="M20 112a90 90 0 0 1 180 0" class="g-on" pathLength="1" id="gOn" style="stroke-dasharray:${(.94).toFixed(3)} 1"/>${[...Array(11)].map((_, i) => { const a = Math.PI * (1 - i / 10), x1 = 110 + Math.cos(a) * 78, y1 = 112 - Math.sin(a) * 78, x2 = 110 + Math.cos(a) * (i % 5 ? 72 : 66), y2 = 112 - Math.sin(a) * (i % 5 ? 72 : 66); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="g-t"/>`; }).join('')}<g id="gNeedle" style="transform:rotate(${(-90 + 180 * .94).toFixed(1)}deg)"><line x1="110" y1="112" x2="110" y2="44" class="g-n"/></g><circle cx="110" cy="112" r="6" class="g-c"/></svg>
+        <div class="big" id="spdNum">${Math.round(p.spd * .94)} <small>/ ${Math.round(p.spd * .93)} Mbps</small></div></div>
         <div class="small" style="color:#9FB2CC" id="spdWhen">${T('Download / upload · tested 2 min ago', 'Bajada / subida · prueba hace 2 min')}</div>
         <div class="row" style="margin-top:14px;gap:8px"><button class="btn btn-o btn-sm" type="button" data-act="speed">${F.svg('speed')}${T('Run speed test', 'Probar velocidad')}</button><button class="btn btn-w btn-sm" type="button" data-act="restart">${F.svg('restart')}${T('Restart router', 'Reiniciar router')}</button></div></div>
       <div class="qa" style="margin-bottom:12px">
@@ -133,6 +151,10 @@
         <div class="card" style="margin:0"><small class="muted b">${T('Your area', 'Tu zona')}</small><div class="row" style="margin:8px 0 4px"><span class="dot ${out ? 'bad' : ''}"></span><b>${out ? T('Issue', 'Falla') : T('All good', 'Todo bien')}</b></div><span class="small muted">${T('Draper network', 'Red de Draper')}</span></div></div>
       <div class="card" style="margin-top:12px"><h3>${T('Latest updates', 'Últimas novedades')}</h3><div class="list">${feed().slice(0, 4).map(f => `<button type="button" class="li" style="border-left:0;border-right:0;border-top:0;background:none;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit" data-tab2="${f.tab}"><span class="av">${F.svg(f.ic)}</span><span class="t"><b>${f.h}</b><span>${F.rel(f.at)}</span></span>${f.isNew ? `<span class="pill o">${T('New', 'Nuevo')}</span>` : ''}</button>`).join('')}</div></div>
       <div class="card"><h3>${T('Coming up', 'Lo que sigue')}</h3><p class="muted" style="margin:0">${S.next[F.lang]}</p></div>`;
+  }
+  function outMap() {
+    const st = [...Array(7)].map((_, i) => `<path d="M0 ${18 + i * 22}H320" class="om-r"/>`).join('') + [...Array(9)].map((_, i) => `<path d="M${20 + i * 36} 0V160" class="om-r"/>`).join('');
+    return `<svg class="omap" viewBox="0 0 320 160" role="img" aria-label="${T('Map of the affected area', 'Mapa de la zona afectada')}">${st}<path d="M0 84H320" class="om-m"/><path d="M164 0V160" class="om-m"/><circle cx="164" cy="84" r="58" class="om-a"/><path d="M156 76l16 16M172 76l-16 16" class="om-x"/><circle cx="214" cy="58" r="6" class="om-h"/><text x="224" y="52" class="om-t">${T('You', 'Tú')}</text></svg>`;
   }
   function feed() {
     const m = { upgrade: ['speed', T(`Speed upgraded to ${F.spd(P(S.plan).spd)}`, `Velocidad subió a ${F.spd(P(S.plan).spd)}`), 'acct'], paid: ['pay', T(`Payment received ${F.money(S.bills[0].amt)}`, `Pago recibido ${F.money(S.bills[0].amt)}`), 'bill'], maint: ['net', T('Network upgrade in Draper finished', 'Terminó la mejora de la red en Draper'), 'home'], device: ['tv', T('New device: Samsung TV', 'Aparato nuevo: Samsung TV'), 'wifi'], reply: ['chat', T('Support answered your ticket', 'Soporte contestó tu reporte'), 'help'] };
@@ -205,7 +227,7 @@
       const s = e.target.closest('[data-story]'); if (s) return story();
       const t2 = e.target.closest('[data-tab2]'); if (t2) return go(t2.dataset.tab2);
       const tk = e.target.closest('[data-ticket]'); if (tk) return openTicket(tk.dataset.ticket);
-      const pz = e.target.closest('[data-pause]'); if (pz) { const d = S.devices[pz.dataset.pause]; d.paused = !d.paused; d.newDev = false; save(); render(); F.toast(d.paused ? T(`${d.n} is paused`, `${d.n} quedó en pausa`) : T(`${d.n} is back online`, `${d.n} volvió a estar en línea`)); return; }
+      const pz = e.target.closest('[data-pause]'); if (pz) { if (navigator.vibrate) navigator.vibrate(8); const d = S.devices[pz.dataset.pause]; d.paused = !d.paused; d.newDev = false; save(); render(); F.toast(d.paused ? T(`${d.n} is paused`, `${d.n} quedó en pausa`) : T(`${d.n} is back online`, `${d.n} volvió a estar en línea`)); return; }
       const rc = e.target.closest('[data-rcpt]'); if (rc) { const b = S.bills.find(x => x.id === rc.dataset.rcpt); F.sheet(`<h2>${T('Receipt', 'Recibo')} ${b.id}</h2><div class="list"><div class="li"><span class="t">Fastel Fiber ${F.spd(P(S.plan).spd)}</span><b>${F.money(b.amt)}</b></div><div class="li"><span class="t">${T('Paid with', 'Pagado con')}</span><b>${S.card}</b></div><div class="li"><span class="t">${T('Date', 'Fecha')}</span><b>${F.date(b.paid, { dateStyle: 'medium' })}</b></div></div><p class="small muted">Fastel Fiber · 66 E. Wadsworth Park Dr., Suite 200, Draper, UT 84020</p><button class="btn btn-n btn-full" type="button" onclick="window.print()">${T('Print or save PDF', 'Imprimir o guardar PDF')}</button>`); return; }
       const a = e.target.closest('[data-act]'); if (!a || a.matches('input')) return;
       ({ speed, restart, share, pay, fix, plans: changePlan, facts, move, refer, bedtime, newticket,
@@ -223,16 +245,43 @@
   }
   function speed() {
     if (tab !== 'home') go('home');
-    const p = P(S.plan), el = $('#spdNum'), w = $('#spdWhen'); let t0 = performance.now();
+    const p = P(S.plan), el = $('#spdNum'), w = $('#spdWhen'), nd = $('#gNeedle'), on = $('#gOn');
     const d = Math.round(p.spd * (.92 + Math.random() * .05)), u = Math.round(p.spd * (.91 + Math.random() * .05));
+    let val = 0, vel = 0, phase = 'down', t0 = performance.now(), shownD = 0;
+    const max = p.spd * 1.05;
     w.textContent = T('Testing download...', 'Probando bajada...');
-    const run = now => { const k = Math.min(1, (now - t0) / 2200); const ease = 1 - Math.pow(1 - k, 3);
-      el.innerHTML = `${Math.round(d * ease)} <small>/ ${k < 1 ? '...' : u} Mbps</small>`; if (k < 1) requestAnimationFrame(run); else w.textContent = T('Download / upload · tested just now · 3 ms', 'Bajada / subida · prueba ahora · 3 ms'); };
-    requestAnimationFrame(run);
+    const step = now => {
+      const t = (now - t0) / 1000;
+      const goal = phase === 'down' ? (t < 2.4 ? d * (1 + Math.sin(t * 9) * .02) : d) : (t < 2.2 ? u * (1 + Math.sin(t * 8) * .025) : u);
+      vel += (goal - val) * .09; vel *= .78; val += vel;
+      const f = Math.max(0, Math.min(1, val / max));
+      nd.style.transform = `rotate(${(-90 + 180 * f).toFixed(2)}deg)`; on.style.strokeDasharray = `${f.toFixed(3)} 1`;
+      if (phase === 'down') el.innerHTML = `${Math.round(val)} <small>/ ... Mbps</small>`;
+      else el.innerHTML = `${shownD} <small>/ ${Math.round(val)} Mbps</small>`;
+      if (phase === 'down' && t > 2.8) { phase = 'up'; shownD = d; t0 = now; val = 0; vel = 0; w.textContent = T('Testing upload...', 'Probando subida...'); if (navigator.vibrate) navigator.vibrate(6); }
+      else if (phase === 'up' && t > 2.8) { el.innerHTML = `${d} <small>/ ${u} Mbps</small>`; w.textContent = T('Download / upload · tested just now · 3 ms', 'Bajada / subida · prueba ahora · 3 ms'); if (navigator.vibrate) navigator.vibrate([8, 40, 8]); return; }
+      requestAnimationFrame(step);
+    };
+    if (F.reduce) { el.innerHTML = `${d} <small>/ ${u} Mbps</small>`; w.textContent = T('Download / upload · tested just now · 3 ms', 'Bajada / subida · prueba ahora · 3 ms'); return; }
+    requestAnimationFrame(step);
   }
   function restart() {
-    F.sheet(`<h2>${T('Restart your router?', '¿Reiniciar tu router?')}</h2><p class="muted">${T('Everyone will be offline for about 2 minutes.', 'Todos se quedan sin internet unos 2 minutos.')}</p><div class="bar" style="margin:14px 0"><i id="rb"></i></div><p id="rt" class="b"></p><button class="btn btn-o btn-full" id="rgo" type="button">${T('Restart now', 'Reiniciar ahora')}</button>`, box => {
-      $('#rgo', box).onclick = () => { $('#rgo', box).disabled = true; let k = 0; const iv = setInterval(() => { k += 5; $('#rb', box).style.width = k + '%'; $('#rt', box).textContent = k < 100 ? T('Restarting...', 'Reiniciando...') : T('Back online. All 8 devices reconnected.', 'En línea de nuevo. Los 8 aparatos se reconectaron.'); if (k >= 100) clearInterval(iv); }, 150); };
+    const leds = [['pwr', 'Power'], ['pon', 'PON'], ['los', 'LOS'], ['net', T('Internet', 'Internet')], ['wifi', 'Wi-Fi']];
+    F.sheet(`<h2>${T('Restart your router?', '¿Reiniciar tu router?')}</h2><p class="muted">${T('Everyone will be offline for about 2 minutes. Watch the lights: when Internet and Wi-Fi are solid green, you are back.', 'Todos se quedan sin internet unos 2 minutos. Mira las luces: cuando Internet y Wi-Fi quedan verdes fijas, ya volviste.')}</p>
+      <div class="router"><div class="rbody"><img src="../assets/img/mark.png" alt=""><div class="leds">${leds.map(([k, l]) => `<div class="led" data-led="${k}"><i></i><span>${l}</span></div>`).join('')}</div></div></div>
+      <p id="rt" class="b" style="min-height:1.5em;text-align:center"></p><button class="btn btn-o btn-full" id="rgo" type="button">${T('Restart now', 'Reiniciar ahora')}</button>`, box => {
+      const set = (k, st) => { const e = $(`[data-led="${k}"]`, box); e.className = 'led ' + st; };
+      leds.forEach(([k]) => set(k, k === 'los' ? '' : 'on'));
+      const seq = [
+        [0, () => { leds.forEach(([k]) => set(k, '')); $('#rt', box).textContent = T('Turning off...', 'Apagando...'); }],
+        [900, () => { set('pwr', 'on'); $('#rt', box).textContent = T('Starting up', 'Encendiendo'); }],
+        [1800, () => { set('pon', 'blink'); $('#rt', box).textContent = T('Finding the fiber signal', 'Buscando la señal de la fibra'); }],
+        [3600, () => { set('pon', 'on'); $('#rt', box).textContent = T('Fiber signal found', 'Señal de fibra encontrada'); }],
+        [4300, () => { set('net', 'blink'); $('#rt', box).textContent = T('Connecting to the internet', 'Conectando a internet'); }],
+        [5800, () => { set('net', 'on'); set('wifi', 'blink'); $('#rt', box).textContent = T('Turning Wi-Fi on', 'Prendiendo el Wi-Fi'); }],
+        [7000, () => { set('wifi', 'on'); $('#rt', box).textContent = T('Back online. All 8 devices reconnected.', 'En línea de nuevo. Los 8 aparatos se reconectaron.'); if (navigator.vibrate) navigator.vibrate([10, 50, 10]); $('#rgo', box).textContent = T('Done', 'Listo'); $('#rgo', box).disabled = false; $('#rgo', box).onclick = F.close; }]
+      ];
+      $('#rgo', box).onclick = () => { $('#rgo', box).disabled = true; seq.forEach(([t, f]) => setTimeout(f, F.reduce ? 0 : t)); };
     });
   }
   function share() {
@@ -287,5 +336,6 @@
   /* ---------- start ---------- */
   texts(); render();
   const w = $('#welcome');
-  setTimeout(() => { w.style.opacity = 0; setTimeout(() => { w.remove(); if (newEvents().length || out) story(); }, 500); }, F.reduce ? 300 : 2400);
+  if (EMBED) { w.remove(); $('#demoBar').remove(); document.body.classList.add('embed'); }
+  else setTimeout(() => { w.style.opacity = 0; setTimeout(() => { w.remove(); if (newEvents().length || out) story(); }, 500); }, F.reduce ? 300 : 2600);
 })();

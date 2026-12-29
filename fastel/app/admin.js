@@ -110,7 +110,7 @@
       const all = [...web, ...S.orders];
       return `<div class="ph"><div class="grow"><h1>${T('Orders & installs', 'Pedidos e instalaciones')}</h1><span class="muted">${T('From the website order to the welcome text, in one board.', 'Del pedido en la web al mensaje de bienvenida, en un solo tablero.')}</span></div><button class="btn btn-o btn-sm" type="button" data-act="neworder">${F.svg('plus')}${T('New order', 'Pedido nuevo')}</button></div>
         ${web.length ? `<div class="card start"><b>${web.length} ${T('order(s) just came in from the website', 'pedido(s) acaban de llegar de la web')}</b> <span class="muted">${T('(the one you placed on the site)', '(el que hiciste en el sitio)')}</span></div>` : ''}
-        <div class="kan">${Object.entries(stageL()).map(([k, l]) => { const c = all.filter(o => o.stage === k); return `<div class="kcol"><h4>${l}<span>${c.length}</span></h4>${c.map(o => `<div class="kc ${o.web ? 'web' : ''}" data-order="${o.id}" tabindex="0" role="button"><b>${F.esc(o.n)}</b><span>${F.esc(o.addr)}</span><div class="row" style="margin-top:6px;justify-content:space-between"><span class="pill">${F.spd(P(o.plan).spd)}</span><span class="small muted">${F.esc(o.src)}</span></div>${o.slot ? `<div class="small muted" style="margin-top:4px">${F.esc(o.slot)}</div>` : ''}</div>`).join('')}</div>`; }).join('')}</div>`;
+        <div class="kan">${Object.entries(stageL()).map(([k, l]) => { const c = all.filter(o => o.stage === k); return `<div class="kcol" data-stage="${k}"><h4>${l}<span>${c.length}</span></h4>${c.map(o => `<div class="kc ${o.web ? 'web' : ''}" data-order="${o.id}" tabindex="0" role="button" ${o.web ? '' : 'draggable="true"'}><b>${F.esc(o.n)}</b><span>${F.esc(o.addr)}</span><div class="row" style="margin-top:6px;justify-content:space-between"><span class="pill">${F.spd(P(o.plan).spd)}</span><span class="small muted">${F.esc(o.src)}</span></div>${o.slot ? `<div class="small muted" style="margin-top:4px">${F.esc(o.slot)}</div>` : ''}</div>`).join('')}</div>`; }).join('')}</div>`;
     },
     custs() {
       const list = S.custs.filter(c => !q || (c.n + c.addr + c.id).toLowerCase().includes(q.toLowerCase()));
@@ -129,6 +129,7 @@
       const out = F.outage();
       return `<div class="ph"><div class="grow"><h1>${T('Network', 'Red')}</h1><span class="muted">${T('Health of every area and building, plus outage notices that reach customers in their app.', 'Salud de cada zona y edificio, y avisos de falla que llegan a los clientes en su app.')}</span></div><button class="btn btn-n btn-sm" type="button" data-act="outage">${F.svg('mega')}${out ? T('Update outage', 'Actualizar falla') : T('Post outage notice', 'Publicar aviso de falla')}</button></div>
         ${out ? `<div class="card" style="background:var(--badb);border-color:#F3B4B4"><b style="color:var(--bad)">${T('Live notice', 'Aviso activo')}:</b> ${F.esc(out.area)}. ${F.esc(F.lang === 'es' ? out.es : out.en)} · ${T('ETA', 'Estimado')} ${F.esc(out.eta)} <button class="btn btn-g btn-sm" type="button" data-act="resolve">${T('Mark fixed and text customers', 'Marcar resuelto y avisar')}</button></div>` : ''}
+        <div class="card"><h3>${T('Live traffic', 'Tráfico en vivo')}<span class="small muted">${T('Each moving dot is traffic on that line', 'Cada punto que se mueve es tráfico en esa línea')}</span></h3>${netMap(out)}</div>
         <div class="card tw" style="padding:6px 10px"><table class="tbl"><thead><tr><th>${T('Area', 'Zona')}</th><th>OLT</th><th>${T('Customers', 'Clientes')}</th><th>${T('Peak use', 'Uso pico')}</th><th>${T('Status', 'Estado')}</th></tr></thead><tbody>
           ${S.areas.map(a => `<tr><td><b>${a.n}</b></td><td>${a.olt}</td><td>${a.subs.toLocaleString()}</td><td><div class="row"><div class="util grow"><i class="${a.util > 80 ? 'warn' : ''}" style="width:${a.util}%"></i></div><span class="small">${a.util}%</span></div></td><td>${a.st === 'build' ? `<span class="pill">${T('Building', 'En obra')}</span>` : out && out.area === a.n ? `<span class="pill bad">${T('Outage', 'Falla')}</span>` : a.st === 'warn' ? `<span class="pill warn">${T('Near capacity', 'Cerca del límite')}</span>` : `<span class="pill ok">OK</span>`}</td></tr>`).join('')}</tbody></table></div>
         <div class="card"><h3>${T('Recent events', 'Eventos recientes')}</h3><div class="list">${S.inc.map(i => `<div class="li"><span class="av">${F.svg('net')}</span><span class="t"><b>${F.esc(i.en)}</b><span>${F.rel(i.at)}</span></span><span class="pill ok">${T('Closed', 'Cerrado')}</span></div>`).join('')}</div></div>
@@ -167,6 +168,20 @@
     }
   };
 
+  function netMap(out) {
+    const core = [400, 150], pos = { 'Draper North': [190, 62], 'Draper South': [250, 235], 'Sandy': [560, 60], 'South Jordan': [110, 150], 'Lehi (building now)': [600, 250] };
+    let links = '', nodes = '';
+    S.areas.forEach((a, i) => {
+      const [x, y] = pos[a.n] || [400, 280], id = 'nl' + i, down = out && out.area === a.n, build = a.st === 'build';
+      const d = `M${core[0]} ${core[1]} Q ${(core[0] + x) / 2} ${(core[1] + y) / 2 - 30} ${x} ${y}`;
+      links += `<path id="${id}" d="${d}" class="nl ${down ? 'down' : build ? 'build' : a.util > 80 ? 'hot' : ''}"/>`;
+      if (!down && !build) { const cnt = Math.max(1, Math.round(a.util / 18)), dur = (2.6 - a.util / 60).toFixed(2);
+        for (let k = 0; k < cnt; k++) links += `<circle r="3" class="pk ${a.util > 80 ? 'hot' : ''}"><animateMotion dur="${dur}s" begin="${(k * dur / cnt).toFixed(2)}s" repeatCount="indefinite" keyPoints="${k % 2 ? '1;0' : '0;1'}" keyTimes="0;1" calcMode="linear"><mpath href="#${id}"/></animateMotion></circle>`; }
+      nodes += `<g class="nn ${down ? 'down' : build ? 'build' : a.st === 'warn' ? 'warn' : ''}"><circle cx="${x}" cy="${y}" r="${build ? 9 : 11}"/>${down ? `<circle cx="${x}" cy="${y}" r="11" class="pulse"/>` : ''}<text x="${x}" y="${y + 30}" text-anchor="middle">${a.n.replace(' (building now)', '')}</text><text x="${x}" y="${y + 46}" text-anchor="middle" class="s">${down ? T('Outage', 'Falla') : build ? T('Building', 'En obra') : a.util + '% ' + T('at peak', 'en pico')}</text></g>`;
+    });
+    return `<svg class="netmap" viewBox="0 0 700 310" role="img" aria-label="${T('Network map', 'Mapa de la red')}">${links}${nodes}<g class="core"><circle cx="${core[0]}" cy="${core[1]}" r="18"/><text x="${core[0] + 26}" y="${core[1] + 44}" text-anchor="start">${T('Fastel core, Wadsworth Park', 'Núcleo Fastel, Wadsworth Park')}</text></g></svg>`;
+  }
+
   /* ---------- chart ---------- */
   function chart() {
     const c = $('#chart'); if (!c) return;
@@ -185,18 +200,33 @@
     for (let i = 0; i <= 4; i++) { const yv = mn + (mx - mn) * i / 4, y = Tp + h - h * i / 4; x.beginPath(); x.moveTo(L, y); x.lineTo(W - R, y); x.stroke(); x.fillText(chartOpt.m === 'mrr' ? '$' + Math.round(yv / 1000) + 'k' : Math.round(yv).toLocaleString(), 4, y + 4); }
     months.forEach((m, i) => { if (n > 6 && i % 2) return; x.fillText(m, L + w * i / (n - 1) - 10, H - 6); });
     const cols = ['#2287CF', '#FF7A00'];
-    if (chartOpt.m === 'churn') {
-      const bw = w / n / 3;
-      series.forEach((s, j) => s.forEach((v, i) => { const bh = h * (v - mn) / (mx - mn); x.fillStyle = cols[j]; x.beginPath(); x.roundRect(L + w * i / (n - 1) - bw + j * bw - (i === n - 1 ? bw : 0) + (i === 0 ? bw / 2 : 0), Tp + h - bh, bw * .9, bh, 4); x.fill(); }));
-      x.fillStyle = cols[0]; x.fillText('● ' + T('New', 'Altas'), L + 6, Tp + 12); x.fillStyle = cols[1]; x.fillText('● ' + T('Cancels', 'Bajas'), L + 60, Tp + 12);
-    } else {
-      const s = series[0], pts = s.map((v, i) => [L + w * i / (n - 1), Tp + h - h * (v - mn) / (mx - mn)]);
-      const g = x.createLinearGradient(0, Tp, 0, Tp + h); g.addColorStop(0, 'rgba(34,135,207,.25)'); g.addColorStop(1, 'rgba(34,135,207,0)');
-      x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.lineTo(pts.at(-1)[0], Tp + h); x.lineTo(L, Tp + h); x.closePath(); x.fillStyle = g; x.fill();
-      x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = '#2287CF'; x.lineWidth = 2.5; x.stroke();
-      const [lx, ly] = pts.at(-1); x.fillStyle = '#FF7A00'; x.beginPath(); x.arc(lx, ly, 5, 0, 7); x.fill();
-    }
+    const norm = series.map(sr => sr.map(v => (v - mn) / (mx - mn)));
+    const resample = (a, m) => !a ? Array(m).fill(0) : a.length === m ? a : [...Array(m)].map((_, i) => { const f = i * (a.length - 1) / (m - 1), lo = Math.floor(f), hi = Math.ceil(f); return a[lo] + (a[hi] - a[lo]) * (f - lo); });
+    const from = norm.map((sr, j) => resample(chartState.kind === (chartOpt.m === 'churn' ? 'bar' : 'line') ? chartState.norm[j] : null, sr.length));
+    const kind = chartOpt.m === 'churn' ? 'bar' : 'line';
+    const bgImg = x.getImageData(0, 0, c.width, c.height);
+    const t0 = performance.now(), dur = F.reduce ? 0 : 520;
+    cancelAnimationFrame(chartState.raf);
+    const drawData = k => {
+      x.putImageData(bgImg, 0, 0); x.setTransform(d, 0, 0, d, 0, 0);
+      const cur = norm.map((sr, j) => sr.map((v, i) => from[j][i] + (v - from[j][i]) * k));
+      if (kind === 'bar') {
+        const bw = w / n / 3;
+        cur.forEach((sr, j) => sr.forEach((v, i) => { const bh = Math.max(0, h * v); x.fillStyle = cols[j]; x.beginPath(); x.roundRect(L + w * i / (n - 1) - bw + j * bw - (i === n - 1 ? bw : 0) + (i === 0 ? bw / 2 : 0), Tp + h - bh, bw * .9, bh, 4); x.fill(); }));
+        x.fillStyle = cols[0]; x.fillText('\u25CF ' + T('New', 'Altas'), L + 6, Tp + 12); x.fillStyle = cols[1]; x.fillText('\u25CF ' + T('Cancels', 'Bajas'), L + 60, Tp + 12);
+      } else {
+        const pts = cur[0].map((v, i) => [L + w * i / (n - 1), Tp + h - h * v]);
+        const g = x.createLinearGradient(0, Tp, 0, Tp + h); g.addColorStop(0, 'rgba(34,135,207,.25)'); g.addColorStop(1, 'rgba(34,135,207,0)');
+        x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.lineTo(pts.at(-1)[0], Tp + h); x.lineTo(L, Tp + h); x.closePath(); x.fillStyle = g; x.fill();
+        x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = '#2287CF'; x.lineWidth = 2.5; x.stroke();
+        const [lx, ly] = pts.at(-1); x.fillStyle = '#FF7A00'; x.beginPath(); x.arc(lx, ly, 5, 0, 7); x.fill();
+      }
+    };
+    const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3); drawData(e); if (k < 1) chartState.raf = requestAnimationFrame(step); };
+    chartState.raf = requestAnimationFrame(step);
+    chartState.norm = norm; chartState.kind = kind;
   }
+  const chartState = { norm: null, kind: null, raf: 0 };
 
   /* ---------- actions ---------- */
   function bindView(v) {
@@ -217,6 +247,10 @@
         resetplans() { localStorage.removeItem('fastel-demo-plans'); render(); F.toast(T('Back to sample prices', 'Precios de ejemplo de nuevo')); }
       })[a.dataset.act]?.();
     };
+    v.ondragstart = e => { const c = e.target.closest('.kc'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.order); c.classList.add('drag'); };
+    v.ondragend = e => { $$('.kc.drag,.kcol.over', v).forEach(x => x.classList.remove('drag', 'over')); };
+    v.ondragover = e => { const col = e.target.closest('.kcol'); if (!col) return; e.preventDefault(); $$('.kcol.over', v).forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); };
+    v.ondrop = e => { const col = e.target.closest('.kcol'); if (!col) return; e.preventDefault(); const id = e.dataTransfer.getData('text/plain'); const o = S.orders.find(x => String(x.id) === id); if (!o || o.stage === col.dataset.stage) return render(); o.stage = col.dataset.stage; save(); render(); F.toast(T(`Moved to "${stageL()[o.stage]}". Customer texted.`, `Movido a "${stageL()[o.stage]}". Cliente avisado.`)); };
     v.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('[data-order]')) orderSheet(e.target.dataset.order); };
     const qi = $('#q', v); if (qi) qi.oninput = () => { q = qi.value; const pos = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
   }
