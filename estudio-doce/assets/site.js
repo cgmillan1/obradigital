@@ -85,7 +85,7 @@
     const load3d = () => {                          /* la cámara 3D se carga solo cuando se ve la sección */
       if (tried3d || reduce || !window.WebGLRenderingContext) return; tried3d = true;
       import('./3d/doce3d.js').then(m => {
-        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 110 : 170, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
+        cam3d = m.mount(pd, 'assets/3d/camara.glb', { size: W < 700 ? 80 : 118, baseYaw: -0.3, onReady: () => pd.classList.add('has3d') });
       }).catch(() => {});
     };
     const fill = (el, k) => {
@@ -100,24 +100,37 @@
       el.dataset.k = k;
       el.innerHTML = `<img src="v2/media/${imgs[k]}-s.webp" srcset="v2/media/${imgs[k]}-s.webp 800w, v2/media/${imgs[k]}.webp 1600w" sizes="(max-width:700px) 92vw, 1180px" alt="" draggable="false"><div class="pd-txt"><span class="mono">${c.s || ''}</span><b>${c.c || ''}</b><span>${c.p || ''}</span></div>`;
     };
+    const lab = $('#pdLabel');
+    const setLabel = () => {                         /* un solo título arriba a la derecha, cambia con un fundido */
+      if (!lab) return; const t = L[base].querySelector('.pd-txt'); if (!t) return;
+      lab.classList.add('swap'); setTimeout(() => { lab.innerHTML = t.innerHTML; lab.classList.remove('swap'); }, 180);
+    };
     let cur = 0, base = 0, dir = 1;               /* base: capa de abajo; dir: hacia dónde barre */
-    fill(L[0], order[0]); fill(L[1], order[1]);
+    fill(L[0], order[0]); fill(L[1], order[1]); setLabel();
     const setRoles = () => { L[base].style.zIndex = 1; L[base].style.clipPath = 'none'; L[1 - base].style.zIndex = 2; };
     setRoles();
     let W = 0, H = 0, px = 0, py = 0, R = 0, Afull = 30;
     const size = () => {
       const r = pd.getBoundingClientRect(); W = r.width; H = r.height;
       const hero = pd.classList.contains('pd-hero');
-      px = W / 2; py = -0.35 * H; R = (hero ? (W < 700 ? 0.55 : 0.66) : (W < 700 ? 0.78 : 0.95)) * H;
-      Afull = Math.atan((W * .66) / (H - py)) * 180 / Math.PI;
+      px = W / 2;
+      if (hero) {                                    /* portada: la cámara llega hasta las esquinas de arriba */
+        const a = .45 * W / H, m = W < 700 ? .3 : .45;   /* a: distancia a la esquina; m: altura en el centro */
+        const p = Math.max(.05, (a * a + .0036 - m * m) / (2 * m - .12));
+        py = -p * H; R = (m + p) * H;
+        Afull = Math.asin(Math.min(.98, a * H / R)) * 180 / Math.PI;
+      } else {
+        py = -0.35 * H; R = (W < 700 ? 0.78 : 0.95) * H;
+        Afull = Math.atan((W * .66) / (H - py)) * 180 / Math.PI + 3;
+      }
       $('#pdRope').setAttribute('viewBox', `0 0 ${W} ${H}`);
-      if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 110 : 170); }
+      if (cam3d) { cam3d.resize(); cam3d.set(W < 700 ? 80 : 118); }
     };
     size(); addEventListener('resize', size);
-    const g = 1.95;                                /* período de unos 4,5 s */
+    const g = 3.2;                                 /* más rápida: una pasada en algo menos de 2 s */
     let th = 0.02, om = 0, t0pump = 0, drag = false, lastT = 0, vis = false, moved = 0;
     addEventListener('doce-intro-done', () => { if (!drag) { th = 0.02; om = 0; t0pump = 0; } });
-    const amp = () => (Afull + 3) * Math.PI / 180;
+    const amp = () => Afull * Math.PI / 180;
     /* la soga barre: abajo pasa primero; cuando pasó la esquina de abajo, la de arriba la sigue hasta cubrir todo */
     const edges = t => {
       const tn = Math.tan(t), x0 = px + (0 - py) * tn, x1 = px + (H - py) * tn;
@@ -130,7 +143,7 @@
     };
     const commitIfDone = () => {
       if (edges(th)[2] < 1) return;
-      base = 1 - base; cur = (cur + 1) % order.length; dir = -dir;
+      base = 1 - base; cur = (cur + 1) % order.length; dir = -dir; setLabel();
       fill(L[1 - base], order[(cur + 1) % order.length]); setRoles();
     };
     const step = now => {
@@ -141,9 +154,9 @@
         /* mantiene la energía para que siempre complete la pasada */
         const A = amp(), E = .5 * om * om + g * (1 - Math.cos(th)), Et = g * (1 - Math.cos(A));
         if (!t0pump) t0pump = now;
-        const ramp = Math.min(1, (now - t0pump) / 4000);   /* arranca quieta en el centro y va tomando vuelo de a poco */
+        const ramp = Math.min(1, (now - t0pump) / 2500);   /* arranca quieta en el centro y va tomando vuelo de a poco */
         const Er = Et * (.12 + .88 * ramp * ramp);
-        if (Math.abs(th) < .35 && E < Er) om += Math.sign(om || 1) * Math.min(.025, Er - E);
+        if (Math.abs(th) < .35 && E < Er) om += Math.sign(om || 1) * Math.min(.05, Er - E);
         if (E > Et * 1.6) om *= .985;
       }
       if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
