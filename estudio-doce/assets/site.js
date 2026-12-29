@@ -35,8 +35,8 @@
         const T = vert ? { x: .559, y: .296, h: .297 } : { x: .539, y: .056, h: .64 };   /* arriba de la cámara real en el último cuadro (x, y) y su alto */
         api.entry(ox + T.x * nw * sc, oy + T.y * nh * sc, T.h * nh * sc, -2.2);
         intro.classList.add('dark');                   /* el video se apaga y queda el fondo negro: zoom out con la cámara girando */
-        setTimeout(() => { document.documentElement.classList.remove('intro-on'); intro.classList.add('fade'); }, 1650);
-        setTimeout(() => intro.remove(), 2700);
+        setTimeout(() => { document.documentElement.classList.remove('intro-on'); intro.classList.add('fade'); }, 700);
+        setTimeout(() => intro.remove(), 1500);
       } else iris();
     };
     iv.addEventListener('timeupdate', () => { if (iv.duration && iv.currentTime > iv.duration - .08) { iv.pause(); finish(); } });
@@ -206,20 +206,16 @@
       if (!vis) { lastT = 0; return; }
       const dt = lastT ? Math.min(.033, (now - lastT) / 1000) : .016; lastT = now;
       let eo = null;
-      if (ent) {                                       /* 2,6 s: cámara real → 3D, zoom out girando, y a la soga */
-        const u = window.__doceU != null ? window.__doceU : Math.min(1, (now - ent.t0) / 2600);
-        const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      if (ent) {                                       /* 1,6 s seguidos: cámara real → 3D, zoom out girando y a la soga, sin frenar en el medio */
+        const u = window.__doceU != null ? window.__doceU : Math.min(1, (now - ent.t0) / 1600);
         th = 0; om = 0; t0pump = 0;
-        const d = cam3d.dims(), sMid = W < 700 ? 1.9 : 2.3, yEnd = -0.55 + Math.PI * 2;   /* termina mirando igual que en el balanceo */
-        const cx = W / 2, cyTop = H * .46 - d.h * sMid / 2;
-        if (u < .12) eo = { x: ent.x0, y: ent.y0, scale: ent.s0, yaw: ent.yaw0, mix: 0 };
-        else if (u < .6) {                             /* zoom out al centro mientras gira una vuelta */
-          const b = io((u - .12) / .48);
-          eo = { x: ent.x0 + (cx - ent.x0) * b, y: ent.y0 + (cyTop - ent.y0) * b, scale: ent.s0 + (sMid - ent.s0) * b, yaw: ent.yaw0 + (yEnd - ent.yaw0) * b, mix: 0 };
-        } else {                                       /* sube a la soga y empieza el balanceo */
-          const c = io((u - .6) / .4);
-          eo = { x: cx + (px - cx) * c, y: cyTop + (py + R - cyTop) * c, scale: sMid + (1 - sMid) * c, yaw: yEnd, mix: c, rope: c };
-        }
+        const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+        const e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const d = cam3d.dims(), sMid = W < 700 ? 1.9 : 2.3, yEnd = -0.55 + Math.PI * 2;
+        const cx = W / 2, cyTop = H * .46 - d.h * sMid / 2, k = 1 - e;   /* curva suave: pasa cerca del centro y sigue a la soga */
+        const bz = (p0, p1, p2) => k * k * p0 + 2 * k * e * p1 + e * e * p2;
+        eo = { x: bz(ent.x0, cx, px), y: bz(ent.y0, cyTop, py + R), scale: bz(ent.s0, sMid, 1),
+               yaw: ent.yaw0 + (yEnd - ent.yaw0) * sm(0, .8, u), mix: sm(.55, 1, u), rope: sm(.55, 1, u) };
         if (u >= 1) { const cv = cam3d.canvas; cv.classList.remove('lift', 'in'); cv.removeAttribute('style'); pd.appendChild(cv); ent = null; eo = null; dispatchEvent(new Event('doce-intro-done')); }
       }
       if (!drag && !reduce && !ent) {
