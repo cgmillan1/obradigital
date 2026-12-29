@@ -54,7 +54,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
 .card{position:relative;background:#F7F5F2;border-radius:28px;padding:22px 22px 26px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -34px rgba(28,28,30,.35);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;opacity:0;translate:0 40px}
 .card.in{opacity:1;translate:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1)}
-.card img{display:block;width:78%;height:auto;margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:20px;mix-blend-mode:multiply;transform:translateZ(40px);animation:float 6s ease-in-out infinite}
+.card img{display:block;width:78%;height:auto;margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);transform:translateZ(40px);animation:float 6s ease-in-out infinite}
 .card:nth-child(2) img{animation-delay:-2s}.card:nth-child(3) img{animation-delay:-4s}
 @keyframes float{50%{translate:0 -8px}}
 .card h3{margin-top:16px;font:800 22px/1.1 Archivo,sans-serif;transform:translateZ(24px)}
@@ -82,7 +82,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .tile{border:0;background:#ECE8E2;border-radius:24px;padding:14px 14px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
 .tile:hover{translate:0 -6px;background:#E6E0D8}
 .tile:focus-visible{outline:3px solid #F26B1D;outline-offset:3px}
-.tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px;mix-blend-mode:multiply;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);transition:scale .4s cubic-bezier(.2,.8,.2,1)}
 .tile:hover img{scale:1.06}
 .tile b{display:block;margin-top:10px;font:800 19px Archivo,sans-serif}
 .tile span.go{display:block;font-size:14px;color:#5E5A56}
@@ -143,6 +143,44 @@ h1 em{font-style:normal;color:var(--acc)}
 .hero .mid>*{transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.2,1)}
 body.pre .hero .mid>*{opacity:0;translate:0 26px}
 body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:nth-child(3){transition-delay:.16s}
+.work{position:relative;background:#F7F5F2;color:#1C1C1E}
+.wpin{position:sticky;top:0;height:100vh;overflow:hidden}
+.whead{position:absolute;left:max(5vw,18px);top:clamp(28px,6vh,64px);z-index:3;max-width:560px}
+.whead h2{font:900 clamp(30px,4.6vw,60px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.whead h2 em{font-style:normal;color:#F26B1D}
+.whead p{margin-top:8px;color:#5E5A56;font-size:16px}
+.wicon{position:absolute;left:50%;top:54%;width:min(420px,70vw);translate:-50% -50%;z-index:2;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);transform-origin:center;pointer-events:none}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:clamp(24px,4vw,56px);padding:clamp(150px,24vh,210px) max(5vw,18px) 56px;will-change:transform}
+.slide{position:relative;flex:none;width:min(820px,84vw,calc((100vh - 330px)*1.6))}
+.bframe{position:relative;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.04),0 40px 90px -40px rgba(28,28,30,.45);transform-origin:0 0;aspect-ratio:16/10}
+.bframe .bar{height:28px;background:#ECE8E2;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bframe .bar i{width:9px;height:9px;border-radius:50%;background:#D5CFC6}
+.bframe .bar span{margin-left:10px;font:600 11px Inter,sans-serif;color:#8E8A86}
+.bframe img.shot{display:block;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top}
+.ph2{position:absolute;right:-2%;bottom:2%;width:15%;aspect-ratio:9/19.5;border-radius:22px;border:5px solid #1C1C1E;overflow:hidden;background:#1C1C1E;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.ph2 img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:22px}
+.cap b{display:block;font:800 clamp(20px,2.2vw,28px)/1.1 Archivo,sans-serif}
+.cap small{display:block;margin-top:4px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8E8A86}
+.cap small.real{color:#1F8A4C}
+.cap a{flex:none;font:700 14px Inter,sans-serif;color:#1C1C1E;text-decoration:none;border:2px solid #1C1C1E;border-radius:12px;padding:10px 14px}
+.cap a:hover{background:#1C1C1E;color:#F7F5F2}
+.mock{position:relative;height:calc(100% - 28px);background-size:cover;background-position:center;color:#fff;display:flex;flex-direction:column}
+.mock::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.1) 70%)}
+.mock nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;font:800 14px Archivo,sans-serif}
+.mock nav span{font:600 11px Inter,sans-serif;opacity:.85}
+.mock div{position:relative;margin:auto 0;padding:0 26px 8%;max-width:62%}
+.mock h3{font:900 clamp(20px,3.2vw,42px)/.98 Archivo,sans-serif;text-transform:uppercase}
+.mock p{margin-top:8px;font-size:clamp(11px,1.1vw,14px);opacity:.9}
+.mock em{display:inline-block;margin-top:14px;font:700 clamp(11px,1vw,13px) Inter,sans-serif;font-style:normal;padding:9px 14px;border-radius:10px;background:var(--c);color:var(--cf)}
+.concept-tag{position:absolute;top:40px;right:12px;z-index:2;font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.9);color:#1C1C1E;padding:5px 8px;border-radius:7px}
+.slide .after{transition:opacity .4s}
+.work.pre .slide:not(:first-child),.work.pre .slide .after{opacity:0}
+.wdots{position:absolute;bottom:22px;left:50%;translate:-50% 0;display:flex;gap:6px;z-index:3}
+.wdots i{width:22px;height:4px;border-radius:4px;background:#D5CFC6;transition:background .3s,width .3s}
+.wdots i.on{background:#F26B1D;width:38px}
+@media(max-width:820px){.slide{width:84vw}.ph2{width:26%;right:-3%;bottom:-6%;border-width:4px;border-radius:16px}.bframe{aspect-ratio:4/3.2}.cap{flex-direction:column;align-items:flex-start}.mock div{max-width:90%}}
+@media(prefers-reduced-motion:reduce){.work{height:auto!important}.wpin{position:relative;height:auto}.track{position:relative;flex-direction:column;transform:none!important}.wicon{display:none}.work.pre .slide:not(:first-child),.work.pre .slide .after{opacity:1}.whead{position:relative;padding:60px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .note{background:var(--paper);color:var(--ch);padding:40px max(5vw,18px);text-align:center;font-size:15px}
 .note a{color:#A8430F;font-weight:700}
@@ -202,6 +240,22 @@ body.pre .hero .mid>*:nth-child(2){transition-delay:.08s}body.pre .hero .mid>*:n
    <div class="sc"><div class="top">Peak Remodeling<small>DEMO</small></div><h4><span lang="en">Payments</span><span lang="es">Pagos</span></h4><div class="list"><div><span lang="en">Deposit</span><span lang="es">Anticipo</span><span class="ok">$6,000 ✓</span></div><div><span lang="en">Change: extra outlet</span><span lang="es">Cambio: enchufe extra</span><span class="ok">$180 ✓</span></div></div><div class="pay"><span lang="en">Next payment</span><span lang="es">Próximo pago</span><b>$4,200</b><span class="muted" style="color:#B5B0AA"><span lang="en">Due when drywall is done</span><span lang="es">Al terminar el drywall</span></span><div class="btn2"><span lang="en">Pay now</span><span lang="es">Pagar ahora</span></div></div></div>
    <div class="sc"><div class="top"><span lang="en">Crew · Today</span><span lang="es">Equipo · Hoy</span><small>DEMO</small></div><h4><span lang="en">What are you doing?</span><span lang="es">¿Qué vas a hacer?</span></h4><div class="big"><div><em>📷</em><span lang="en">Photo</span><span lang="es">Foto</span></div><div><em>🧾</em><span lang="en">Expense</span><span lang="es">Gasto</span></div><div><em>✅</em><span lang="en">Done</span><span lang="es">Terminado</span></div><div><em>🔁</em><span lang="en">Change</span><span lang="es">Cambio</span></div><div><em>💵</em><span lang="en">Payment</span><span lang="es">Pago</span></div><div><em>📦</em><span lang="en">Materials</span><span lang="es">Materiales</span></div></div></div>
   </div></div></div>
+ </div>
+</section>
+<section class="work pre" id="work">
+ <div class="wpin">
+  <div class="whead"><h2><span lang="en">From idea to <em>real work.</em></span><span lang="es">De la idea a <em>obras reales.</em></span></h2><p><span lang="en">Sites and apps we built, plus a few concepts.</span><span lang="es">Webs y apps que hicimos, y algunos conceptos.</span></p></div>
+  <img class="wicon" id="wicon" src="img/web.webp" alt="" width="640" height="640">
+  <div class="track" id="track">
+   <div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>gruposonec</span></div><img class="shot" src="../../assets/work/sonec-site.webp" alt="Grupo Sonec website" loading="lazy"></div><div class="ph2 after"><img src="../../assets/work/sonec-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Grupo Sonec</b><small class="real"><span lang="en">Real client · decks, basements & roofs</span><span lang="es">Cliente real · decks, basements y techos</span></small></div><a href="../../work/sonec/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>caccermotorsports</span></div><img class="shot" src="../../assets/work/caccer-site.webp" alt="Caccer Motorsports website" loading="lazy"></div><div class="ph2 after"><img src="../../assets/work/caccer-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Caccer Motorsports</b><small class="real"><span lang="en">Real client · car dealer + admin app</span><span lang="es">Cliente real · concesionaria + app admin</span></small></div><a href="../../work/caccer-motorsports/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>petitatelier</span></div><img class="shot" src="../../assets/work/petit-site.webp" alt="Petit Atelier Events website" loading="lazy"></div><div class="ph2 after"><img src="../../assets/work/petit-phone.webp" alt="" loading="lazy"></div>
+   <div class="cap after"><div><b>Petit Atelier Events</b><small class="real"><span lang="en">Real client · party decor + booking</span><span lang="es">Cliente real · decoración de fiestas + reservas</span></small></div><a href="../../work/petit-atelier/"><span lang="en">See the case</span><span lang="es">Ver el caso</span> →</a></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(img/c-roof.webp);--c:#C8102E;--cf:#fff"><nav>Ridgecrest Roofing Co.<span>ES | EN</span></nav><div><h3><span lang="en">Roofs built for Utah winters.</span><span lang="es">Techos para el invierno de Utah.</span></h3><p><span lang="en">Free inspection in 24 hours.</span><span lang="es">Inspección gratis en 24 horas.</span></p><em><span lang="en">Get my free inspection</span><span lang="es">Quiero mi inspección</span></em></div></div></div>
+   <div class="cap after"><div><b>Ridgecrest Roofing Co.</b><small><span lang="en">Concept · fictional business · roofing</span><span lang="es">Concepto · negocio ficticio · techos</span></small></div></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(img/c-land.webp);--c:#7BAE3F;--cf:#12210a"><nav>Juniper & Stone Landscape<span>ES | EN</span></nav><div><h3><span lang="en">Backyards you actually use.</span><span lang="es">Patios que sí vas a usar.</span></h3><p><span lang="en">Pavers, lawns and fire pits.</span><span lang="es">Adoquines, césped y fogones.</span></p><em><span lang="en">Plan my backyard</span><span lang="es">Diseñar mi patio</span></em></div></div></div>
+   <div class="cap after"><div><b>Juniper & Stone Landscape</b><small><span lang="en">Concept · fictional business · landscaping</span><span lang="es">Concepto · negocio ficticio · jardinería</span></small></div></div></div><div class="slide"><div class="bframe"><div class="bar"><i></i><i></i><i></i><span>concept</span></div><span class="concept-tag"><span lang="en">Concept</span><span lang="es">Concepto</span></span><div class="mock" style="background-image:url(img/c-deck.webp);--c:#E8B04A;--cf:#1C1C1E"><nav>Timberline Decks & Patios<span>ES | EN</span></nav><div><h3><span lang="en">Your summer starts out back.</span><span lang="es">Tu verano empieza atrás.</span></h3><p><span lang="en">Composite decks, built in 2 weeks.</span><span lang="es">Decks de composite en 2 semanas.</span></p><em><span lang="en">Price my deck</span><span lang="es">Cotizar mi deck</span></em></div></div></div>
+   <div class="cap after"><div><b>Timberline Decks & Patios</b><small><span lang="en">Concept · fictional business · decks</span><span lang="es">Concepto · negocio ficticio · decks</span></small></div></div></div>
+  </div>
+  <div class="wdots" id="wdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
  </div>
 </section>
 <section class="made" id="made">
@@ -363,6 +417,30 @@ paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('g
    el.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=function(){el.remove()}}}
  el.addEventListener('click',function(){finish(true)});addEventListener('keydown',function(){finish(true)},{once:true});
  t1=setTimeout(function(){finish(false)},1150);
+})();
+
+(function(){var sec=document.getElementById('work'),track=document.getElementById('track'),icon=document.getElementById('wicon'),dots=[].slice.call(document.querySelectorAll('#wdots i'));
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){sec.classList.remove('pre');return}
+ var slides=[].slice.call(track.children),first=slides[0].querySelector('.bframe'),N=slides.length,geo=null;
+ var SCR={x0:.325,x1:.703,y0:.359,y1:.70};// orange screen inside the 3D icon
+ function measure(){sec.style.height=(innerHeight*(1.6+N*.75))+'px';first.style.transform='none';track.style.transform='none';icon.style.transform='none';icon.style.opacity=1;
+  var fr=first.getBoundingClientRect(),ir=icon.getBoundingClientRect(),tr=track.getBoundingClientRect();
+  geo={fr:fr,ir:ir,dist:Math.max(0,track.scrollWidth-innerWidth)};tick()}
+ function clamp(v){return Math.max(0,Math.min(1,v))}
+ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function tick(){if(!geo)return;var r=sec.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)),A=.22;
+  var t=ease(clamp(p/A)),u=clamp((p-A)/(1-A));
+  // icon screen rect in viewport-space at t=0
+  var ir=geo.ir,fr=geo.fr,sx=(ir.width*(SCR.x1-SCR.x0))/fr.width,sy=(ir.height*(SCR.y1-SCR.y0))/fr.height,
+      dx=ir.left+ir.width*SCR.x0-fr.left,dy=ir.top+ir.height*SCR.y0-fr.top;
+  var k=1-t;first.style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px) scale('+(sx+(1-sx)*t)+','+(sy+(1-sy)*t)+')';
+  first.style.borderRadius=(4+12*t)+'px';first.style.opacity=Math.min(1,.15+t*3);
+  icon.style.transform='scale('+(1+t*1.9)+')';icon.style.opacity=String(1-ease(clamp(t*1.25)));
+  sec.classList.toggle('pre',t<.97);
+  track.style.transform='translateX('+(-u*geo.dist)+'px)';
+  var idx=Math.round(u*(N-1));dots.forEach(function(d,i){d.classList.toggle('on',i===idx)})}
+ addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',measure);
+ if(icon.complete)measure();else icon.onload=measure;setTimeout(measure,600);
 })();
 </script>
 <script src="../../assets/obra-track.js" data-page="lab-pendulo" defer></script>
