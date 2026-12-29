@@ -29,6 +29,30 @@
     setTimeout(finish, 9000);                          /* por si el video tarda en bajar */
   }
 
+  /* áreas: al bajar, cada objeto 3D se achica a la esquina y desde él se abre lo real (foto, portal o rodaje) */
+  const morphs = $$('[data-morph]');
+  if (morphs.length && !reduce) {
+    let ticking = false;
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const upd = () => {
+      ticking = false; const vh = innerHeight;
+      morphs.forEach(m => {
+        const r = m.getBoundingClientRect(), c = r.top + r.height / 2;
+        const raw = Math.min(1, Math.max(0, (vh * .85 - c) / (vh * .4)));   /* 0 al entrar, 1 cuando llega a la mitad de la pantalla */
+        const p = ease(raw); m.style.setProperty('--p', p.toFixed(3));
+        const v = m.querySelector('video');
+        if (v) { if (p > .3 && r.bottom > 0 && r.top < vh) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (!v.paused) v.pause(); }
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd();
+    /* en computadora la tarjeta se inclina un poco siguiendo el mouse */
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) morphs.forEach(m => {
+      m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; m.style.setProperty('--ry', (x * 10).toFixed(1) + 'deg'); m.style.setProperty('--rx', (-y * 8).toFixed(1) + 'deg'); });
+      m.addEventListener('pointerleave', () => { m.style.setProperty('--ry', '0deg'); m.style.setProperty('--rx', '0deg'); });
+    });
+  } else morphs.forEach(m => { const v = m.querySelector('video'); if (v) { v.src = v.dataset.src; } });
+
   /* portal de ejemplo: el anillo cuenta hasta 57 */
   new IntersectionObserver((es, o) => es.forEach(e => {
     if (!e.isIntersecting) return; o.disconnect();
