@@ -332,3 +332,14 @@ dialog.case[open]{animation:caseIn .45s cubic-bezier(.2,.8,.2,1)}
 .intro.dark video,.intro.dark .intro-brand,.intro.dark .intro-skip{opacity:0;transition:opacity .2s ease}
 .intro.dark{background:radial-gradient(70% 60% at 50% 46%,#1A1F22,#060708)}
 .pd-rope #pdLine{fill:none;stroke:#E6E8E4;stroke-width:1.7;stroke-linecap:round;opacity:.92}
+
+/* menos plantilla: una tarjeta grande (rodaje) y dos chicas, sin numeración */
+.areas{grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto}
+.area-big{grid-row:span 2;display:flex;flex-direction:column}
+.area-big .morph{aspect-ratio:auto;flex:1;min-height:340px}
+.area-big h3{font-size:clamp(26px,2.4vw,34px)}
+.steps li{padding-top:26px}
+.steps h3{margin-top:0}
+.steps .rec{position:absolute;top:-34px;left:0}
+@media (max-width:980px){.areas{grid-template-columns:1fr 1fr}.area-big{grid-column:span 2;grid-row:auto}.area-big .morph{min-height:280px;aspect-ratio:16/9;flex:none}}
+@media (max-width:640px){.areas{grid-template-columns:1fr}.area-big{grid-column:auto}}
