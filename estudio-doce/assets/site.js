@@ -187,18 +187,17 @@
       }
     };
     const amp = () => Afull * Math.PI / 180;
-    /* la soga barre: abajo pasa primero; cuando pasó la esquina de abajo, la de arriba la sigue hasta cubrir todo */
-    const edges = t => {
-      const tn = Math.tan(t), x0 = px + (0 - py) * tn, x1 = px + (H - py) * tn;
-      if (dir > 0) { const k = Math.max(0, Math.min(1, (x1 - W) / (W * .12))); return [x0 + (Math.max(x0, W) - x0) * k, x1, k]; }
-      const k = Math.max(0, Math.min(1, (0 - x1) / (W * .12))); return [x0 - (x0 - Math.min(x0, 0)) * k, x1, k];
+    /* el corte entre proyectos ES la soga: sigue su curva hasta la cámara y continúa derecho hasta el borde */
+    let cutPts = [], cutE = [0, 0], ropeD = '';
+    const clipFor = () => {
+      if (!cutPts.length) return 'none';
+      const s = dir > 0 ? -10 : W + 10, top = Math.min(cutPts[0][1], 0) - 10;
+      const pts = [[s, top], ...cutPts, cutE, [s, cutE[1]]];
+      return 'polygon(' + pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')';
     };
-    const clipFor = t => {
-      const [x0, x1] = edges(t);
-      return dir > 0 ? `polygon(-2px -2px,${x0}px -2px,${x1}px ${H + 2}px,-2px ${H + 2}px)` : `polygon(${x0}px -2px,${W + 2}px -2px,${W + 2}px ${H + 2}px,${x1}px ${H + 2}px)`;
-    };
-    const commitIfDone = () => {
-      if (edges(th)[2] < 1) return;
+    const commitIfDone = (bx) => {                   /* cambia de proyecto cuando la cámara llega a la esquina y empieza a volver */
+      const far = dir > 0 ? bx > W * .8 && om <= 0 : bx < W * .2 && om >= 0;
+      if (!far || ent) return;
       base = 1 - base; cur = (cur + 1) % order.length; dir = -dir; setLabel();
       fill(L[1 - base], order[(cur + 1) % order.length]); setRoles();
     };
@@ -220,7 +219,11 @@
       }
       let d = `M${x0.toFixed(1)} ${y0.toFixed(1)}`;
       for (let i = 1; i < RN; i++) { const mx = (rp[i][0] + rp[i + 1][0]) / 2, my = (rp[i][1] + rp[i + 1][1]) / 2; d += ` Q${rp[i][0].toFixed(1)} ${rp[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
-      line.setAttribute('d', d + ` L${x1.toFixed(1)} ${y1.toFixed(1)}`);
+      ropeD = d + ` L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      line.setAttribute('d', ropeD);
+      cutPts = rp.map(p => [p[0], p[1]]);
+      const ux = x1 - x0, uy = y1 - y0, ul = Math.hypot(ux, uy) || 1, far = (W + H) * 3;
+      cutE = [x1 + ux / ul * far, y1 + uy / ul * far];
     };
     const step = now => {
       if (!vis) { lastT = 0; return; }
@@ -249,17 +252,16 @@
         if (E > Et * 1.6) om *= .985;
       }
       if (om * dir < -0.05 && !drag) { /* invirtió antes de terminar: la barrida vuelve */ }
-      commitIfDone();
       const bx = px + R * Math.sin(th), by = py + R * Math.cos(th);
+      commitIfDone(bx);
       rope(px, py, eo ? eo.x : bx, eo ? eo.y : by, dt);
       line.style.opacity = eo ? (eo.rope || 0) : '';
       bob.style.transform = `translate(${bx - bob.offsetWidth / 2}px,${by}px) rotate(${(-th * 180 / Math.PI).toFixed(2)}deg)`;
-      const [e0, e1, ek] = edges(th), on = ek < 1 ? 1 : 0;   /* borde de luz donde la imagen nueva entra */
-      eg.setAttribute('x1', e0); eg.setAttribute('y1', 0); eg.setAttribute('x2', e1); eg.setAttribute('y2', H);
-      ec.setAttribute('x1', e0); ec.setAttribute('y1', 0); ec.setAttribute('x2', e1); ec.setAttribute('y2', H);
-      eg.style.opacity = on * .55; ec.style.opacity = on * .85;
+      const ed = ropeD + ` L${cutE[0].toFixed(1)} ${cutE[1].toFixed(1)}`;   /* la luz corre por la misma soga y sigue por el corte */
+      eg.setAttribute('d', ed); ec.setAttribute('d', ed);
+      eg.style.opacity = eo ? .55 * (eo.rope || 0) : ''; ec.style.opacity = eo ? .85 * (eo.rope || 0) : '';
       if (cam3d) eo ? cam3d.frame(eo.x, eo.y, 0, 0, now / 1000, eo) : cam3d.frame(bx, by, th, om, now / 1000);
-      L[1 - base].style.clipPath = clipFor(th);
+      L[1 - base].style.clipPath = clipFor();
       requestAnimationFrame(step);
     };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { size(); afterLoad(load3d); requestAnimationFrame(step); } }, { rootMargin: '100px' }).observe(pd);
@@ -284,7 +286,8 @@
     pd.addEventListener('click', e => {
       if (e.target.closest('.pd-bob')) return;
       const r = pd.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const [e0, e1] = edges(th), lx = e0 + (e1 - e0) * (y / H), onNext = dir > 0 ? x < lx : x > lx;
+      const bx2 = px + R * Math.sin(th), by2 = py + R * Math.cos(th), cr = (bx2 - px) * (y - py) - (by2 - py) * (x - px);
+      const onNext = dir > 0 ? cr > 0 : cr < 0;   /* de qué lado de la soga tocaste */
       const kk = L[onNext ? 1 - base : base].dataset.k;
       if (kk === 'reel') { const rb = document.querySelector('.hero-in [data-reel]'); rb && rb.click(); } else openCase(kk);
     });
