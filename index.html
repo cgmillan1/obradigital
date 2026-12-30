@@ -469,16 +469,37 @@ function rope(x0,y0,x1,y1,dt){
  line.setAttribute('d',s+' L'+x1.toFixed(1)+' '+y1.toFixed(1));
 }
 var last=performance.now();
+// celular: se detiene solo y se mueve al inclinar o agitar el telefono
+var MOB=matchMedia('(pointer: coarse)').matches&&innerWidth<820,idleUntil=performance.now()+9000,phi=0,phiT=0,needPerm=false,resting=false,motionOn=false;
+function wake(ms){idleUntil=performance.now()+(ms||6000);if(resting){resting=false;hint.classList.add('gone')}}
+function onMotion(e){var a=e.acceleration;if(!a||a.x==null)return;var m=Math.abs(a.x)+Math.abs(a.y)*.5;
+ if(m>9){motionOn=true;w+=(a.x>=0?-1:1)*Math.min(14,m*.55);wake(5000)}}
+function onTilt(e){if(e.gamma==null)return;motionOn=true;var g=Math.max(-50,Math.min(50,e.gamma));phiT=g*Math.PI/180*.85;if(Math.abs(phiT-phi)>.12)wake(3500)}
+function listen(){addEventListener('devicemotion',onMotion);addEventListener('deviceorientation',onTilt)}
+if(MOB&&!RM){
+ if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){needPerm=true;
+  var ask=function(){if(!needPerm)return;needPerm=false;
+   DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted')listen()}).catch(function(){});
+   if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(function(){});
+   hero.removeEventListener('pointerup',ask)};
+  hero.addEventListener('pointerup',ask)}
+ else listen();
+}
+function restHint(){resting=true;var es=needPerm?'Toca y mueve el celular':'Mueve o agita el celular',en=needPerm?'Tap, then move your phone':'Tilt or shake your phone';
+ hint.innerHTML='<span lang="en">'+en+'</span><span lang="es">'+es+'</span>';hint.classList.remove('gone')}
 function frame(now){
  var dt=Math.min(.033,(now-last)/1000);last=now;
  if(hold){th=0;w=0}
  if(!drag&&!RM&&!hold){
   var steps=4,h=dt/steps;
-  for(var i=0;i<steps;i++){var a=-(G/L)*Math.sin(th)-.22*w;w+=a*h;th+=w*h;
+  var idle=MOB&&now>idleUntil,dmp=idle?1.6:.22;
+  phi+=(phiT-phi)*Math.min(1,dt*6);
+  for(var i=0;i<steps;i++){var a=-(G/L)*Math.sin(th-phi)-dmp*w;w+=a*h;th+=w*h;
    if(th>Math.PI){th-=2*Math.PI;flip()}else if(th<-Math.PI){th+=2*Math.PI;flip()}}
   // keep a gentle idle swing
-  var E=.5*w*w+(G/L)*(1-Math.cos(th)),Emin=(G/L)*(1-Math.cos(W<820?.45:.42));
-  if(E<Emin)w+=(w>=0?1:-1)*2.2*dt;
+  var E=.5*w*w+(G/L)*(1-Math.cos(th-phi)),Emin=(G/L)*(1-Math.cos(W<820?.45:.42));
+  if(E<Emin&&!(MOB&&now>idleUntil))w+=(w>=0?1:-1)*2.2*dt;
+  if(MOB&&now>idleUntil&&!resting&&Math.abs(w)<.15&&touched!==null)restHint();
  }
  var dx=Math.sin(th),dy=Math.cos(th),bx=P.x+dx*L,by=P.y+dy*L;
  B.style.clipPath=clip(P.x,P.y,dx,dy);
@@ -490,12 +511,12 @@ function frame(now){
 }
 function flip(){theme=(theme+1)%THEMES.length;paint();if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
 function angleAt(e){var r=hero.getBoundingClientRect();return Math.atan2(e.clientX-r.left-P.x,e.clientY-r.top-P.y)}
-bob.addEventListener('pointerdown',function(e){drag=true;bob.setPointerCapture(e.pointerId);samples=[];acc=0;if(!touched){touched=true;hint.classList.add('gone')}});
+bob.addEventListener('pointerdown',function(e){drag=true;wake(8000);bob.setPointerCapture(e.pointerId);samples=[];acc=0;if(!touched){touched=true;hint.classList.add('gone')}});
 bob.addEventListener('pointermove',function(e){if(!drag)return;var a=angleAt(e),d=a-th;
  if(d>Math.PI)d-=2*Math.PI;else if(d<-Math.PI)d+=2*Math.PI;
  acc+=d;th=a;if(Math.abs(acc)>2*Math.PI){acc=0;flip()}
  samples.push([performance.now(),th,d]);if(samples.length>6)samples.shift();if(RM)frame(performance.now())});
-function release(){if(!drag)return;drag=false;
+function release(){if(!drag)return;drag=false;wake(8000);
  if(samples.length>1){var s0=samples[0],s1=samples[samples.length-1],dtt=(s1[0]-s0[0])/1000,sum=0;samples.forEach(function(s,i){if(i)sum+=s[2]});w=dtt>0?Math.max(-28,Math.min(28,sum/dtt)):0}else w=0;}
 bob.addEventListener('pointerup',release);bob.addEventListener('pointercancel',release);
 bob.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(RM){flip()}else{w+=(w>=0?1:-1)*9}}});
