@@ -273,7 +273,7 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
 <section class="hero" id="hero" aria-label="Obra Digital">
  <div class="layer a" id="A"></div>
  <div class="layer b" id="B" aria-hidden="true"></div>
- <svg id="rope" aria-hidden="true"><line id="line" stroke-width="2" stroke-linecap="round"/><circle id="pin" r="5"/></svg>
+ <svg id="rope" aria-hidden="true"><path id="line" d="" fill="none" stroke-width="2" stroke-linecap="round"/><circle id="pin" r="5"/></svg>
  <div id="bob" role="button" tabindex="0" aria-label="Obra Digital logo. Press Enter to give it a push."><svg viewBox="0 0 64 64"><rect x="5.5" y="19.5" width="53" height="25" rx="12.5" fill="none" stroke="#F26B1D" stroke-width="5"/><circle cx="32" cy="32" r="6.5" fill="#F26B1D"/><rect x="18" y="24" width="3" height="16" fill="#F26B1D"/><rect x="43" y="24" width="3" height="16" fill="#F26B1D"/></svg></div>
  <div class="hint" id="hint"><span lang="en">Drag &amp; throw me</span><span lang="es">Arrástrame y lánzame</span></div>
 </section>
@@ -452,6 +452,22 @@ function clip(px,py,dx,dy){ // half-plane on the right side of the line (directi
   if((sa>=0)!==(sb>=0)){var t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
  return out.length?'polygon('+out.map(function(p){return p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px'}).join(',')+')':'polygon(0 0,0 0,0 0)';
 }
+// soga con peso e inercia: se curva cuando el logo se mueve
+var RN=14,rp=[],rq=[];
+function rope(x0,y0,x1,y1,dt){
+ var len=Math.hypot(x1-x0,y1-y0)*1.035,seg=len/RN,i,k;
+ if(!rp.length||Math.abs(rp[0][0]-x0)>400)for(i=0;i<=RN;i++){var t=i/RN;rp[i]=[x0+(x1-x0)*t,y0+(y1-y0)*t];rq[i]=rp[i].slice()}
+ var gy=1400*dt*dt;
+ for(i=1;i<RN;i++){var p=rp[i],q=rq[i],vx=(p[0]-q[0])*.985,vy=(p[1]-q[1])*.985;q[0]=p[0];q[1]=p[1];p[0]+=vx;p[1]+=vy+gy}
+ rp[0]=[x0,y0];rp[RN]=[x1,y1];
+ for(k=0;k<10;k++)for(i=0;i<RN;i++){var a=rp[i],b=rp[i+1],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,f=(d-seg)/d/2;
+  if(i===0){b[0]-=dx*f*2;b[1]-=dy*f*2;continue}
+  a[0]+=dx*f;a[1]+=dy*f;
+  if(i+1<RN){b[0]-=dx*f;b[1]-=dy*f}else{a[0]+=dx*f;a[1]+=dy*f}}
+ var s='M'+x0.toFixed(1)+' '+y0.toFixed(1);
+ for(i=1;i<RN;i++){s+=' Q'+rp[i][0].toFixed(1)+' '+rp[i][1].toFixed(1)+' '+((rp[i][0]+rp[i+1][0])/2).toFixed(1)+' '+((rp[i][1]+rp[i+1][1])/2).toFixed(1)}
+ line.setAttribute('d',s+' L'+x1.toFixed(1)+' '+y1.toFixed(1));
+}
 var last=performance.now();
 function frame(now){
  var dt=Math.min(.033,(now-last)/1000);last=now;
@@ -466,7 +482,7 @@ function frame(now){
  }
  var dx=Math.sin(th),dy=Math.cos(th),bx=P.x+dx*L,by=P.y+dy*L;
  B.style.clipPath=clip(P.x,P.y,dx,dy);
- line.setAttribute('x1',P.x);line.setAttribute('y1',P.y);line.setAttribute('x2',bx);line.setAttribute('y2',by);
+ rope(P.x,P.y,bx,by,dt);
  pin.setAttribute('cx',P.x);pin.setAttribute('cy',P.y+3);
  bob.style.transform='translate('+bx+'px,'+by+'px) rotate('+(-th)+'rad)';
  hint.style.transform='translate('+(bx+44)+'px,'+(by-14)+'px)';
