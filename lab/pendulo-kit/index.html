@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pendulo Kit · prueba</title>
+<link rel="stylesheet" href="pendulo-kit.css"><link rel="stylesheet" href="morph-kit.css">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0d1012;color:#eee}
+#pk{height:100svh}
+.lbl{position:absolute;z-index:5;right:24px;top:24px;text-align:right}.lbl b{display:block;font-size:24px;font-weight:400}.lbl .pk-tag{color:#FF7A45;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+h1{position:absolute;z-index:5;left:24px;bottom:40px;margin:0;font-weight:300;font-size:clamp(36px,6vw,80px);pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding:80px 24px;max-width:1100px;margin:0 auto}</style></head><body>
+<div id="pk"><div class="lbl pk-label" id="lbl"></div><h1>Pendulo Kit</h1></div>
+<div class="cards">
+ <div class="morph" data-morph><img class="real" src="../../estudio-doce/v2/media/entrevista-s.webp" alt=""><img class="obj" src="../../estudio-doce/assets/img3d/comunicacion.webp" alt=""><span class="morph-cap"><i></i>Foto real</span></div>
+ <div class="morph" data-morph><video class="real" muted playsinline loop preload="none" data-src="../../estudio-doce/assets/photos/hero-l-m.mp4"></video><img class="obj" src="../../estudio-doce/assets/img3d/audiovisual.webp" alt=""><span class="morph-cap"><i></i>Video real</span></div>
+</div>
+<div style="height:60vh"></div>
+<script src="pendulo-kit.js"></script><script src="morph-kit.js"></script>
+<script>
+const M='../../estudio-doce/v2/media/';
+PenduloKit.mount(document.getElementById('pk'),{
+  items:[{img:M+'campera.webp',tag:'Minería',title:'Proyecto Altar',sub:'Perforistas'},{img:M+'fila.webp',tag:'Minería',title:'Los Azules',sub:'Comunidades'},{img:M+'nieve.webp',tag:'Cordillera',title:'Veladero',sub:'Registro'}],
+  model:'3d/camara.glb', three:new URL('3d/three-mount.js',location.href).href, labelEl:document.getElementById('lbl'),
+  onTap:it=>console.log('tap',it.title)
+});
+</script></body></html>

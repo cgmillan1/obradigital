@@ -1,0 +1,15 @@
+/* Pendulo Kit: colores con variables para cada cliente */
+.pk{--pk-rope:#E6E8E4;--pk-glow:#FF7A45;--pk-core:#FFE2D2;position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;background:#111}
+.pk-layer{position:absolute;inset:0;will-change:clip-path}
+.pk-layer img,.pk-layer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk-rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.pk-line{fill:none;stroke:var(--pk-rope);stroke-width:1.7;stroke-linecap:round;opacity:.92}
+.pk-glow{fill:none;stroke:var(--pk-glow);stroke-width:26;opacity:.55;filter:url(#pkBlur);mix-blend-mode:screen;stroke-linejoin:round}
+.pk-core{fill:none;stroke:var(--pk-core);stroke-width:2;opacity:.85;stroke-linejoin:round}
+.pk-bob{position:absolute;z-index:4;left:0;top:0;width:clamp(90px,10vw,140px);height:clamp(90px,10vw,140px);padding:0;border:0;background:none;cursor:grab;touch-action:none;transform-origin:50% 0}
+.pk-bob:active{cursor:grabbing}
+.pk-dot{display:block;width:60%;aspect-ratio:1;margin:0 auto;border-radius:18px;background:var(--pk-glow)}
+.pk.has3d .pk-bob>*{opacity:0}
+.pk canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+canvas.pk-lift{position:fixed;z-index:260;pointer-events:none;transition:opacity .3s}canvas.pk-lift.in{opacity:0}
+.pk-label{transition:opacity .18s}.pk-label.swap{opacity:0}
