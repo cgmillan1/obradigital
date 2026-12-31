@@ -85,7 +85,7 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const group=(id,items,html,get,set)=>{const el=$(id);el.innerHTML=items.map((x,i)=>`<button role="radio" data-i="${i}">${html(x)}</button>`).join('');const paint=()=>[...el.children].forEach((b,i)=>{const on=get()===items[i];b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
  el.onclick=e=>{const b=e.target.closest('button');if(b){set(items[+b.dataset.i],b);paint();label()}};el.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const k=(items.indexOf(get())+d+items.length)%items.length;el.children[k].click();el.children[k].focus()}};paint()};
 const label=()=>{const s=SV[S.sv];$('go').textContent=S.cut?`See you Friday at ${S.at}`:`${s[0]}, Friday ${S.at} with ${S.who}`;$('msg').textContent=`${s[0]} in ${S.sh}, Friday at ${S.at} with ${S.who}.`;$('bh').textContent=S.cut?'Snip. All booked.':'Ready for the snip?'};
-const tint=()=>{const r=document.documentElement.style;r.setProperty('--bg',SH[S.sh].bg);r.setProperty('--btn',SH[S.sh].b)};
+const tint=()=>{const r=document.documentElement.style;r.setProperty('--bg',SH[S.sh].bg);r.setProperty('--btn',SH[S.sh].b);if(!gl&&P.length)fallback()};
 let A=SH[S.sh].c.map(rgb),B=A,R=1e5,A0=0;
 group('sv',SV,s=>`${s[0]}<small>${s[1]}</small>`,()=>SV[S.sv],s=>{S.sv=SV.indexOf(s);kick(14)});
 group('sw',Object.keys(SH),k=>`<i style="background:linear-gradient(135deg,${SH[k].c[2]},${SH[k].c[1]} 45%,${SH[k].c[0]})"></i>${k}`,()=>S.sh,(k,b)=>{if(k===S.sh)return;S.sh=k;A=B;B=SH[k].c.map(rgb);const y=b.getBoundingClientRect().top+scrollY-innerHeight*.18;A0=arcAt(y);R=calm?1e5:0;tint()});
@@ -135,7 +135,7 @@ function mesh(){if(!gl)return fallback();const strips=[];for(let k=0;k<3;k++)str
  const V=[],I=[];let base=0;for(const[k,o,hw,M]of strips){for(let i=0;i<P.length;i++){const p=P[i],x=P[Math.max(0,i-2)],y=P[Math.min(P.length-1,i+2)],d=Math.hypot(y[0]-x[0],y[1]-x[1])||1,nx=-(y[1]-x[1])/d,ny=(y[0]-x[0])/d;for(let j=0;j<M;j++)V.push(p[0],p[1],p[2],i>cutI?1:0,nx,ny,p[3],p[4],k,o,j/(M-1)*2-1,hw);if(i&&i!==cutI+1)for(let j=0;j<M-1;j++){const a=base+(i-1)*M+j,b=a+M;I.push(a,b,a+1,b,b+1,a+1)}}base+=P.length*M}
  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);count=I.length;['c','n','q'].forEach((x,i)=>{const l=gl.getAttribLocation(pr,x);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,48,i*16)});size()}
 function size(){const c=$('hair'),d=Math.min(devicePixelRatio||1,2),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h)}}
-function fallback(){let s=$('fb');if(!s){document.body.insertAdjacentHTML('afterbegin','<svg id="fb" style="position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none"><path fill="none" stroke-linecap="round"/></svg>');s=$('fb')}s.style.height=P[P.length-1][1]+80+'px';const p=s.firstChild;p.setAttribute('d','M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));p.setAttribute('stroke-width',W*.24);p.setAttribute('stroke',SH[S.sh].c[1])}
+function fallback(){let s=$('fb');if(!s){document.body.insertAdjacentHTML('afterbegin','<svg id="fb" style="position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none"><path fill="none" style="transition:stroke .8s"/></svg>');s=$('fb')}s.style.height=P[P.length-1][1]+80+'px';const p=s.firstChild;p.setAttribute('d','M'+(S.cut?P.slice(0,cutI):P).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));p.setAttribute('stroke-width',W*.24);p.setAttribute('stroke',SH[S.sh].c[1])}
 
 // ---------- movement: finger, scroll, snip
 const ptr={x:-999,y:-999,px:0,py:0,dx:0,dy:0,vx:0,vy:0,on:0,f:0};let sv=0,svv=0,ls=scrollY,br=SV[S.sv][2],hi=SV[S.sv][3],fall=S.cut?9:0,cutT=0,t0=performance.now(),clock=0;
@@ -153,7 +153,7 @@ let open=0;function frame(now){const dt=Math.min(.04,(now-t0)/1000);t0=now;if(!c
  const d=calm?3:(q=>q<26?q:50-q)(Math.floor(clock*8)%50);if(d!==frame.d){frame.d=d;document.querySelectorAll('.dog').forEach(x=>x.style.backgroundPosition=`${d%7/6*100}% ${(d/7|0)/3*100}%`)}
  requestAnimationFrame(frame)}
 
-const shown=()=>{$('owner').classList.toggle('on',S.cut);$('go').disabled=S.cut;label()};
+const shown=()=>{$('owner').classList.toggle('on',S.cut);$('go').disabled=S.cut;label();if(!gl&&P.length)fallback()};
 $('go').onclick=()=>{if(S.cut)return;const r=$('scis').getBoundingClientRect(),far=r.top<20||r.bottom>innerHeight;const snip=()=>{$('scis').classList.add('in','cut');fall=0;S.cut=true;kick(6);shown();setTimeout(()=>$('scis').classList.remove('cut'),380)};if(far){scrollTo({top:scrollY+r.top-innerHeight*.2,behavior:calm?'auto':'smooth'});setTimeout(snip,calm?0:650)}else snip()};
 $('re').onclick=()=>{S.cut=false;fall=0;kick(-10);shown()};
 new IntersectionObserver(e=>{if(e[0].isIntersecting)$('scis').classList.add('in')},{threshold:.4}).observe($('scis').parentNode.querySelector('#gap'));
