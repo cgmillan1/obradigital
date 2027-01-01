@@ -53,6 +53,16 @@ h1 em{font-style:normal;color:var(--acc)}
 .hint{position:absolute;z-index:4;left:0;top:0;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(28,28,30,.8);padding:7px 11px;border-radius:99px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .hint.gone{opacity:0}
 .hint.rest{white-space:normal;max-width:150px;line-height:1.25;text-align:left}
+.foot .f27{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--fg);color:var(--bg);font:700 15px Inter,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}
+.foot:has(.f27){opacity:1}
+.p27{background:#fff;color:#1C1C1E;padding:clamp(56px,8vw,110px) max(5vw,18px)}
+.p27>div{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center}
+.p27 .z{font:900 clamp(150px,27vw,390px)/.74 Archivo,sans-serif;letter-spacing:-.07em;color:#F26B1D;padding-right:.05em}
+.p27 h2{font:900 clamp(32px,4.4vw,60px)/.97 Archivo,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.p27 p{margin:16px 0 24px;font-size:18px;color:#5E5A56;max-width:44ch}
+.p27 .btn{background:#1C1C1E;color:#F7F5F2}
+@media(max-width:820px){.p27>div{grid-template-columns:1fr}.layer .foot{order:1;padding-bottom:16px}.layer .tabs-m{order:2;padding-bottom:92px}}
+@media(max-width:820px) and (max-height:740px){.layer .foot{display:none}.layer .tabs-m{padding-bottom:14px}}
 .tabs-m{display:none;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
 @media(max-width:820px){.tabs{display:none}.tabs-m{display:flex}.nav{padding:14px 16px}.mid{padding:10vh 20px 4vh}.sub{margin-top:14px;max-width:30ch}h1{font-size:clamp(38px,12vw,64px)}#bob{width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:17px}#bob svg{width:42px;height:42px}}
 .tabs-m button{font:600 13px Inter,sans-serif;border:0;border-radius:99px;padding:8px 13px;min-height:38px;background:var(--chip);color:var(--fg);cursor:pointer}
@@ -278,6 +288,10 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
  <div id="bob" role="button" tabindex="0" aria-label="Obra Digital logo. Press Enter to give it a push."><svg viewBox="0 0 64 64"><rect x="5.5" y="19.5" width="53" height="25" rx="12.5" fill="none" stroke="#F26B1D" stroke-width="5"/><circle cx="32" cy="32" r="6.5" fill="#F26B1D"/><rect x="18" y="24" width="3" height="16" fill="#F26B1D"/><rect x="43" y="24" width="3" height="16" fill="#F26B1D"/></svg></div>
  <div class="hint" id="hint"><span lang="en">Drag &amp; throw me</span><span lang="es">Arrástrame y lánzame</span></div>
 </section>
+<section class="p27" id="gratis-2027"><div><div class="z" aria-hidden="true">$0</div><div>
+ <h2><span lang="en">In 2027 we build five free websites a month.</span><span lang="es">En 2027 hacemos cinco webs gratis al mes.</span></h2>
+ <p><span lang="en">Designed with your photos, in English and Spanish. You only pay for your domain, and the site carries a small badge that says we made it.</span><span lang="es">Diseñadas con tus fotos, en inglés y español. Solo pagas tu dominio, y el sitio lleva un sello pequeño que dice que lo hicimos nosotros.</span></p>
+ <a class="btn" href="free/" data-evt="home-free"><span lang="en">Apply for a free website</span><span lang="es">Pide tu web gratis</span></a></div></div></section>
 <section class="get" id="get">
  <h2><span lang="en">Everything your <em>business</em> runs on.</span><span lang="es">Todo lo que tu <em>negocio</em> necesita.</span></h2>
  <p class="lead"><span lang="en">Three tools that work together, with your name and colors.</span><span lang="es">Tres herramientas que trabajan juntas, con tu nombre y tus colores.</span></p>
@@ -382,6 +396,7 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
 </footer>
 
 
+<script src="assets/config.js"></script>
 <template id="tpl">
  <nav class="nav">
   <a class="brand" href="./" tabindex="-1"><svg viewBox="0 0 64 64"><rect x="5.5" y="19.5" width="53" height="25" rx="12.5" stroke-width="5"/><circle cx="32" cy="32" r="6.5"/><rect x="18" y="24" width="3" height="16"/><rect x="43" y="24" width="3" height="16"/></svg>OBRA DIGITAL</a>
@@ -397,7 +412,7 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
   </div>
  </div>
  <div class="tabs-m" role="group" aria-label="Trade"></div>
- <div class="foot"><span>Utah</span><span>EN · ES</span><span>obradigitalutah.com</span></div>
+ <div class="foot"><a class="f27" href="free/" data-evt="home-free-hero"><span lang="en">2027: your website, free. Apply</span><span lang="es">2027: tu web, gratis. Aplica</span></a></div>
 </template>
 
 <script>
@@ -628,7 +643,7 @@ paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('g
    LEAD_URL: la URL /exec del Apps Script con doPost (ver tools/leads-apps-script.gs). Mientras esté vacía,
    el formulario abre WhatsApp con el mensaje armado, para que ningún contacto se pierda. */
 (function(){
-  var LEAD_URL='';
+  var LEAD_URL=(window.OBRA||{}).LEAD_URL||'';
   var WA='18017194237';
   function es(){return (document.documentElement.lang||'en').indexOf('es')===0}
   document.querySelectorAll('form.qf').forEach(function(f){

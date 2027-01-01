@@ -1,0 +1,17 @@
+{
+ "slug": "ejemplo-limpieza", "look": "claro", "name": "Brillo Cleaning Co.", "accent": "#0E6B5C", "logo": "",
+ "phone": "801-555-0100", "phone_digits": "18015550100", "whatsapp": true, "email": "hola@example.com", "domain": "example.com",
+ "city": "Lehi, Utah", "area": ["Lehi", "Orem", "Provo", "Draper"],
+ "title": ["House cleaning in Lehi, Utah", "Limpieza de casas en Lehi, Utah"],
+ "h1": ["Come home to a clean house.", "Llega a una casa limpia."],
+ "lead": ["Weekly, biweekly and move-out cleaning across Utah County.", "Limpieza semanal, quincenal y de mudanza en Utah County."],
+ "cta": ["Get a quote", "Cotizar"],
+ "hero": "../lab/pendulo/img/c-deck.webp", "hero_alt": ["Clean patio", "Patio limpio"],
+ "services_h": ["What we clean", "Qué limpiamos"],
+ "services": [[["Regular cleaning","Limpieza regular"],["Kitchen, baths, floors and dusting, on your schedule.","Cocina, baños, pisos y polvo, con tu horario."]],[["Deep cleaning","Limpieza profunda"],["Ovens, baseboards and everything behind the sofa.","Hornos, zócalos y todo lo que hay detrás del sofá."]],[["Move-out","Mudanza"],["Leave it ready for the next family.","Déjala lista para la próxima familia."]]],
+ "gallery_h": ["Recent work", "Trabajos recientes"],
+ "gallery": [["../basement-demo/img/s4-s.webp",["Living room","Sala"]],["../basement-demo/img/s5-s.webp",["Basement","Sótano"]],["../lab/pendulo/img/c-land.webp",["Patio","Patio"]]],
+ "about_h": ["Who shows up", "Quién llega"],
+ "about": ["The same two people every time, so you always know who is in your home.", "Las mismas dos personas siempre, así sabes quién está en tu casa."],
+ "contact_h": ["Tell us about your house", "Cuéntanos de tu casa"]
+}
