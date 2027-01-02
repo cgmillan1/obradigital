@@ -81,7 +81,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .trades h2{font:900 clamp(30px,4.4vw,56px)/.95 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
 .trades h2 em{font-style:normal;color:#F26B1D}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
-.tile{border:0;background:#ECE8E2;border-radius:24px;padding:14px 14px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.tile{display:block;text-decoration:none;border:0;background:#ECE8E2;border-radius:24px;padding:14px 14px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:translate .3s cubic-bezier(.2,.8,.2,1),background .3s}
 .tile:hover{translate:0 -6px;background:#E6E0D8}
 .tile:focus-visible{outline:3px solid #F26B1D;outline-offset:3px}
 .tile img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);transition:scale .4s cubic-bezier(.2,.8,.2,1)}
@@ -308,10 +308,10 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
 <section class="trades" id="trades">
  <h2><span lang="en">Made for <em>your trade.</em></span><span lang="es">Hecho para <em>tu rubro.</em></span></h2>
  <div class="tgrid">
-  <button class="tile" type="button" data-trade="1"><img src="lab/pendulo/img/roof.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Roofing</span><span lang="es">Techos</span></b><span class="go"><span lang="en">See it for roofers ↑</span><span lang="es">Verlo para techistas ↑</span></span></button>
-  <button class="tile" type="button" data-trade="2"><img src="lab/pendulo/img/land.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Landscaping</span><span lang="es">Jardinería</span></b><span class="go"><span lang="en">See it for landscapers ↑</span><span lang="es">Verlo para paisajistas ↑</span></span></button>
-  <button class="tile" type="button" data-trade="3"><img src="lab/pendulo/img/remodel.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Remodels</span><span lang="es">Remodelación</span></b><span class="go"><span lang="en">See it for remodelers ↑</span><span lang="es">Verlo para remodeladores ↑</span></span></button>
-  <button class="tile" type="button" data-trade="4"><img src="lab/pendulo/img/hvac.webp" alt="" width="480" height="480" loading="lazy"><b>HVAC</b><span class="go"><span lang="en">See it for HVAC ↑</span><span lang="es">Verlo para HVAC ↑</span></span></button>
+  <a class="tile" href="websites-for/roofers/"><img src="lab/pendulo/img/roof.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Roofing</span><span lang="es">Techos</span></b><span class="go"><span lang="en">See it for roofers →</span><span lang="es">Verlo para techistas →</span></span></a>
+  <a class="tile" href="websites-for/landscapers/"><img src="lab/pendulo/img/land.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Landscaping</span><span lang="es">Jardinería</span></b><span class="go"><span lang="en">See it for landscapers →</span><span lang="es">Verlo para paisajistas →</span></span></a>
+  <a class="tile" href="websites-for/remodelers/"><img src="lab/pendulo/img/remodel.webp" alt="" width="480" height="480" loading="lazy"><b><span lang="en">Remodels</span><span lang="es">Remodelación</span></b><span class="go"><span lang="en">See it for remodelers →</span><span lang="es">Verlo para remodeladores →</span></span></a>
+  <a class="tile" href="websites-for/hvac/"><img src="lab/pendulo/img/hvac.webp" alt="" width="480" height="480" loading="lazy"><b>HVAC</b><span class="go"><span lang="en">See it for HVAC →</span><span lang="es">Verlo para HVAC →</span></span></a>
  </div>
 </section>
 <section class="show" id="show">
@@ -389,7 +389,7 @@ footer a{color:inherit;display:inline-block;padding:10px 2px}
 <footer>
   <div class="wrap">
     <img src="assets/obra-horizontal-dark.svg" alt="Obra Digital" width="146" height="22">
-    <span><span lang="en">Websites for:</span><span lang="es">Sitios para:</span> <a href="websites-for/landscapers/"><span lang="en">Landscapers</span><span lang="es">Paisajistas</span></a> · <a href="websites-for/roofers/"><span lang="en">Roofers</span><span lang="es">Techadores</span></a> · <a href="websites-for/basement-finishing/"><span lang="en">Basement finishers</span><span lang="es">Sótanos</span></a> · <a href="websites-for/deck-builders/"><span lang="en">Decks and fences</span><span lang="es">Decks y cercos</span></a> · <a href="websites-for/concrete-contractors/"><span lang="en">Concrete</span><span lang="es">Concreto</span></a> · <a href="websites-for/painters/"><span lang="en">Painters</span><span lang="es">Pintores</span></a></span>
+    <span><span lang="en">Websites for:</span><span lang="es">Sitios para:</span> <a href="websites-for/landscapers/"><span lang="en">Landscapers</span><span lang="es">Paisajistas</span></a> · <a href="websites-for/roofers/"><span lang="en">Roofers</span><span lang="es">Techadores</span></a> · <a href="websites-for/remodelers/"><span lang="en">Remodelers</span><span lang="es">Remodeladores</span></a> · <a href="websites-for/hvac/">HVAC</a> · <a href="websites-for/basement-finishing/"><span lang="en">Basement finishers</span><span lang="es">Sótanos</span></a> · <a href="websites-for/deck-builders/"><span lang="en">Decks and fences</span><span lang="es">Decks y cercos</span></a> · <a href="websites-for/concrete-contractors/"><span lang="en">Concrete</span><span lang="es">Concreto</span></a> · <a href="websites-for/painters/"><span lang="en">Painters</span><span lang="es">Pintores</span></a></span>
     <span><span lang="en">Cities:</span><span lang="es">Ciudades:</span> <a href="websites-in/lehi/">Lehi</a> · <a href="websites-in/orem/">Orem</a> · <a href="websites-in/provo/">Provo</a> · <a href="websites-in/draper/">Draper</a> · <a href="websites-in/eagle-mountain/">Eagle Mountain</a> · <span lang="en">and anywhere in the world, online</span><span lang="es">y cualquier parte del mundo, en línea</span></span>
     <span><span lang="en">Concept businesses on this page are fictional; real client work is labeled.</span><span lang="es">Los negocios de concepto son ficticios; el trabajo de clientes reales está marcado.</span></span>
   </div>
@@ -591,7 +591,6 @@ paint();requestAnimationFrame(frame);setTimeout(function(){hint.classList.add('g
   var best=0,bd=1e9;steps.forEach(function(s,k){var b=s.getBoundingClientRect(),d=Math.abs(b.top+b.height/2-vh*(innerWidth<820?.76:.5));if(d<bd){bd=d;best=k}});set(best);
   if(!RM){var y=-28+prog*56,x=10-prog*14,z=Math.sin(prog*Math.PI)*-6;ph.style.transform='rotateY('+y.toFixed(2)+'deg) rotateX('+x.toFixed(2)+'deg) rotateZ('+z.toFixed(2)+'deg)'}}
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
- document.querySelectorAll('.tile').forEach(function(t){t.addEventListener('click',function(){var b=document.querySelector('#A [data-t="'+t.dataset.trade+'"]');if(b)b.click();document.getElementById('hero').scrollIntoView({behavior:RM?'auto':'smooth'})})});
 })();
 
 (function(){var el=document.getElementById('intro'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
