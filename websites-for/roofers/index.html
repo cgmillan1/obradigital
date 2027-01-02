@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="../../lab/pendulo/img/c-roof.webp">
 <link rel="preload" as="image" href="../../lab/pendulo/img/c-roof.webp">
 <link rel="preload" as="image" href="../../lab/pendulo/img/c-roof.webp">
-<style>
+<script>document.documentElement.classList.add('js')</script><style>
 :root{--ch:#1C1C1E;--or:#F26B1D;--paper:#F7F5F2;--mut:#5B5752}
 *{box-sizing:border-box;min-width:0}html{color-scheme:light}body{margin:0;background:var(--paper);color:var(--ch);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=en] [lang=es]:not(html),html[lang=es] [lang=en]:not(html){display:none!important}
@@ -37,6 +37,7 @@ h1{font-size:clamp(38px,4.05vw,60px);line-height:.96}h2{font-size:clamp(32px,4.4
 .pm::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(12,12,14,.1) 20%,rgba(12,12,14,.88) 78%)}.pm>b,.pm>em{position:relative;z-index:2}.pm b{font:900 18px/1 Archivo,sans-serif;text-transform:uppercase}.pm em{text-align:center;padding:10px 6px}
 .note{margin-top:20px;font-size:14px;color:var(--mut);max-width:72%}
 @media(prefers-reduced-motion:no-preference){.roof{animation:land .95s cubic-bezier(.5,0,.85,.4) .15s both}.win{animation:hit .5s ease-out .78s both}.pm{animation:up .6s cubic-bezier(.2,.8,.2,1) 1.05s both}
+.js .house:not(.go) *{animation-play-state:paused}
 @keyframes land{0%{transform:translateY(-420px) rotate(-9deg);opacity:0}12%{opacity:1}66%{transform:none;animation-timing-function:ease-out}80%{transform:translateY(-16px) rotate(1.2deg);animation-timing-function:ease-in}100%{transform:none}}
 @keyframes hit{30%{transform:scaleY(.975)}65%{transform:scaleY(1.006)}}@keyframes up{from{opacity:0;transform:translateY(50px)}}}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.hero .lead{font-size:18px}.house{justify-self:center}.pm,.hero .ln{display:none}.note{max-width:none}.site{aspect-ratio:4/3.7}.sh{max-width:82%}.ss{padding-right:20px;gap:8px 16px}.acts .btn{flex:1 1 100%}}
@@ -105,6 +106,7 @@ h1{font-size:clamp(38px,4.05vw,60px);line-height:.96}h2{font-size:clamp(32px,4.4
  <p class="ot"><span><span lang="en">Other trades:</span><span lang="es">Otros oficios:</span></span><a href="../landscapers/"><span lang="en">Landscapers</span><span lang="es">Paisajistas</span></a><a href="../remodelers/"><span lang="en">Remodelers</span><span lang="es">Remodeladores</span></a><a href="../hvac/"><span lang="en">HVAC</span><span lang="es">Calefacción y aire</span></a><a href="../basement-finishing/"><span lang="en">Basement finishers</span><span lang="es">Sótanos</span></a><a href="../deck-builders/"><span lang="en">Decks and fences</span><span lang="es">Decks y cercos</span></a><a href="../concrete-contractors/"><span lang="en">Concrete</span><span lang="es">Concreto</span></a><a href="../painters/"><span lang="en">Painters</span><span lang="es">Pintores</span></a></p></div></section>
 </main><footer class="foot"><span>Obra Digital · <span lang="en">Websites and job apps for Utah contractors</span><span lang="es">Sitios web y apps de obra para contratistas de Utah</span></span><a href="../../">obradigitalutah.com</a></footer>
 <script>{
+const hs=document.getElementById('house');if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){hs.classList.add('go');io.disconnect()}},{rootMargin:'0px 0px -30% 0px'});io.observe(hs.querySelector('.win'))}else hs.classList.add('go');
 const $=s=>document.querySelectorAll(s),id=i=>document.getElementById(i);let L='en';
 try{L=localStorage.getItem('obraLang')||(/^es/i.test(navigator.language)?'es':'en')}catch(e){}
 const set=l=>{document.documentElement.lang=l;try{localStorage.setItem('obraLang',l)}catch(e){}$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))};
